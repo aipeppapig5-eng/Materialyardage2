@@ -8,6 +8,14 @@ export interface EditorialUpdateItem {
 
 export const EDITORIAL_UPDATES: EditorialUpdateItem[] = [
   {
+    date: 'December 14, 2026',
+    isoDate: '2026-12-14',
+    category: 'Guides & Technical SEO',
+    title: '10 New Field Guides Published & Sitemap/Pre-Render Expansion',
+    summary:
+      'Published 10 in-depth DIY and contractor guides covering raised bed soil ratios, retaining wall drainage chimneys, fence post frost depths, French drain gravel math, sod pallet prep, grass seed rates, pine straw bales, quilt backing seams, and wallpaper repeats across 76 pre-rendered static HTML routes.',
+  },
+  {
     date: 'November 21, 2026',
     isoDate: '2026-11-21',
     category: 'Architecture & Accuracy',

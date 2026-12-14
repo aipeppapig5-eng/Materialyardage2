@@ -24,7 +24,9 @@ export const GuidesHubPage: React.FC<GuidesHubPageProps> = ({
   const [filterCategory, setFilterCategory] = useState<'all' | 'construction' | 'fabric'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const guidesList = Object.values(GUIDES_DATA);
+  const guidesList = Array.from(
+    new Map(Object.values(GUIDES_DATA).map((g) => [g.slug, g])).values()
+  );
   const constructionCount = guidesList.filter((g) => g.category === 'construction').length;
   const fabricCount = guidesList.filter((g) => g.category === 'fabric').length;
 

@@ -15,7 +15,7 @@ declare global {
 }
 
 export const AdSlot: React.FC<AdSlotProps> = ({
-  slotId = '1234567890',
+  slotId,
   format = 'auto',
   className = '',
   adClient = 'ca-pub-2650221548917155',
@@ -25,7 +25,10 @@ export const AdSlot: React.FC<AdSlotProps> = ({
   const pushedRef = useRef(false);
   const [isAdFilled, setIsAdFilled] = useState(false);
 
+  const hasValidSlot = Boolean(slotId && /^\d{8,}$/.test(slotId));
+
   useEffect(() => {
+    if (!hasValidSlot) return;
     const el = adRef.current;
     if (!el) return;
 
@@ -62,7 +65,12 @@ export const AdSlot: React.FC<AdSlotProps> = ({
     checkFilled();
 
     return () => observer.disconnect();
-  }, [slotId]);
+  }, [hasValidSlot, slotId]);
+
+  // Rely on Google Auto Ads when no manual ad-unit slotId is configured
+  if (!hasValidSlot) {
+    return null;
+  }
 
   return (
     <div

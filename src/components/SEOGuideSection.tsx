@@ -23,8 +23,8 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({ seo, calculato
 
   return (
     <section className="mt-12 space-y-8 border-t border-slate-200 pt-10 text-slate-800">
-      {/* Mid-content AdSlot (AdSense ready) */}
-      <AdSlot slotId="3492817456" format="auto" label="Sponsored Construction & Textile Partners" />
+      {/* Mid-content AdSlot */}
+      <AdSlot format="auto" label="Advertisement" />
 
       {/* Guide Header */}
       <div className="space-y-2">
@@ -187,7 +187,7 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({ seo, calculato
       </div>
 
       {/* Bottom Leaderboard AdSlot */}
-      <AdSlot slotId="8923741029" format="horizontal" label="Advertisement" />
+      <AdSlot format="horizontal" label="Advertisement" />
     </section>
   );
 };

@@ -79,7 +79,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
               Published by <strong className="text-slate-700 font-semibold">Siva Kumar U (India)</strong>
             </span>
             <span aria-hidden="true">·</span>
-            <span className="tabular-nums">Updated November 2026</span>
+            <span className="tabular-nums">Updated December 2026</span>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight text-balance">
@@ -148,7 +148,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
         </section>
 
         {/* Mid-article Advertisement Placement */}
-        <AdSlot slotId="4819203948" format="auto" label="Sponsored Contractor Supplies" />
+        <AdSlot format="auto" label="Advertisement" />
 
         {/* Main Guide Content */}
         <div className="space-y-8 text-slate-800 text-sm leading-relaxed">
@@ -306,7 +306,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
         </aside>
 
         {/* Bottom Ad */}
-        <AdSlot slotId="8492019382" format="horizontal" label="Advertisement" />
+        <AdSlot format="horizontal" label="Advertisement" />
       </article>
     </main>
   );

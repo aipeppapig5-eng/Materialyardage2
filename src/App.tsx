@@ -891,8 +891,8 @@ export default function App() {
 
           {/* Main Workspace Viewport */}
           <main id="calculator-workspace" className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 scroll-mt-20">
-            {/* Top Responsive Leaderboard Ad Slot (Google AdSense) */}
-            <AdSlot slotId="5928371920" format="auto" label="Sponsored Suppliers & Equipment" />
+            {/* Top Responsive Leaderboard Ad Slot */}
+            <AdSlot format="auto" label="Advertisement" />
 
             {/* Active Calculator Component with Smooth Loading Skeleton */}
             {isCalculatorLoading ? (

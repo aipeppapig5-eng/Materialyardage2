@@ -487,7 +487,10 @@ export const HomePage: React.FC<HomePageProps> = ({
     ]
   );
 
-  const allGuides = useMemo(() => Object.values(GUIDES_DATA), []);
+  const allGuides = useMemo(
+    () => Array.from(new Map(Object.values(GUIDES_DATA).map((g) => [g.slug, g])).values()),
+    []
+  );
 
   const query = searchQuery.trim().toLowerCase();
 
@@ -805,9 +808,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             )}
 
             {/* Responsive Mid-Page AdSense Placement */}
-            <div className="pt-2">
-              <AdSlot slotId="5928371920" format="auto" label="Sponsored Suppliers & Equipment" />
-            </div>
+            <AdSlot format="auto" label="Advertisement" />
 
             {/* 7. Material Reference Centre */}
             <section id="reference-centre" className="border-t border-slate-200 pt-8 space-y-5">
@@ -958,13 +959,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                   }}
                   className="text-xs font-semibold text-emerald-800 hover:text-emerald-950 whitespace-nowrap flex items-center gap-1"
                 >
-                  <span>Browse all guides</span>
+                  <span>Browse all {allGuides.length} guides</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
 
               <div className="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
-                {allGuides.slice(0, 6).map((guide) => (
+                {allGuides.slice(0, 8).map((guide) => (
                   <a
                     key={guide.id}
                     href={`/guides/${guide.slug}`}

@@ -329,7 +329,7 @@ function renderHomeBody(): string {
     <main>
       <article>
         <h1>Free Material Calculators for Every Project</h1>
-        <p>Published by <strong>Siva Kumar U (India)</strong> · <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> · Updated November 2026</p>
+        <p>Published by <strong>Siva Kumar U (India)</strong> · <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> · Updated December 2026</p>
         <p>
           Material Yardage is a free engineering-calibrated estimation platform built for homeowners, landscape contractors, concrete finishers, quilters, and upholsterers. Rather than relying on flat rough averages, every calculator pairs real cubic volume geometry with supplier-verified bulk material densities, compaction allowances, pattern repeat multipliers, and an integrated multi-zone Bill of Materials (BOM) cost planner.
         </p>
@@ -498,7 +498,7 @@ function renderGuideBody(
     <main>
       <article>
         ${renderBreadcrumbsHtml(crumbs)}
-        <p>${escapeHtml(guide.categoryLabel)} · ${escapeHtml(guide.readTime)} · Published by <strong>Siva Kumar U (India)</strong> · Updated November 2026</p>
+        <p>${escapeHtml(guide.categoryLabel)} · ${escapeHtml(guide.readTime)} · Published by <strong>Siva Kumar U (India)</strong> · Updated December 2026</p>
         <h1>${escapeHtml(h1)}</h1>
         <p>${escapeHtml(summary)}</p>
         ${summary !== guide.summary ? `<p>${escapeHtml(guide.summary)}</p>` : ''}
