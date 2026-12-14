@@ -38,11 +38,31 @@ export const FabricYardageCalc: React.FC<FabricYardageCalcProps> = ({
   const [wastePercent, setWastePercent] = useState<number>(8);
   const [verticalRepeat, setVerticalRepeat] = useState<number>(0);
 
-  const [pieces, setPieces] = useState<FabricCutPiece[]>([
-    { id: '1', label: 'Main Body Panel', length: 32, width: 22, quantity: 2, allowRotation: false, color: '#2563EB' },
-    { id: '2', label: 'Seat Cushion Top', length: 24, width: 24, quantity: 2, allowRotation: true, color: '#059669' },
-    { id: '3', label: 'Side Boxing Strip', length: 18, width: 6, quantity: 4, allowRotation: true, color: '#D97706' },
-  ]);
+  const [pieces, setPieces] = useState<FabricCutPiece[]>(() => {
+    if (initialParams.preset === 'chair_cushions') {
+      return [
+        { id: '1', label: 'Chair Cushion', length: 22, width: 20, quantity: 6, allowRotation: true, color: '#2563EB' },
+      ];
+    }
+    if (initialParams.preset === 'tote_bag') {
+      return [
+        { id: '1', label: 'Tote Body', length: 18, width: 16, quantity: 2, allowRotation: false, color: '#2563EB' },
+        { id: '2', label: 'Lining Panel', length: 18, width: 16, quantity: 2, allowRotation: false, color: '#059669' },
+        { id: '3', label: 'Shoulder Strap', length: 30, width: 4, quantity: 2, allowRotation: true, color: '#D97706' },
+      ];
+    }
+    if (initialParams.preset === 'pillow_trio') {
+      return [
+        { id: '1', label: '20" Pillow Top', length: 20, width: 20, quantity: 2, allowRotation: true, color: '#2563EB' },
+        { id: '2', label: '18" Accent Pillow', length: 18, width: 18, quantity: 4, allowRotation: true, color: '#7C3AED' },
+      ];
+    }
+    return [
+      { id: '1', label: 'Main Body Panel', length: 32, width: 22, quantity: 2, allowRotation: false, color: '#2563EB' },
+      { id: '2', label: 'Seat Cushion Top', length: 24, width: 24, quantity: 2, allowRotation: true, color: '#059669' },
+      { id: '3', label: 'Side Boxing Strip', length: 18, width: 6, quantity: 4, allowRotation: true, color: '#D97706' },
+    ];
+  });
 
   const [newLabel, setNewLabel] = useState<string>('');
   const [newLength, setNewLength] = useState<number>(20);

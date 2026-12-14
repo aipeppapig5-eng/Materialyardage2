@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
-import { GuideArticle } from '../../data/guidesData';
+import React, { useState, useMemo } from 'react';
+import { GuideArticle, GUIDES_DATA } from '../../data/guidesData';
 import {
   BookOpen,
   ArrowLeft,
+  ArrowRight,
   Calculator,
   HelpCircle,
   ChevronDown,
@@ -17,12 +18,14 @@ interface GuideDetailPageProps {
   guide: GuideArticle;
   onBackToGuides: () => void;
   onOpenCalculator: (calculatorId: string, slug?: string) => void;
+  onSelectGuide?: (slug: string) => void;
 }
 
 export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
   guide,
   onBackToGuides,
   onOpenCalculator,
+  onSelectGuide,
 }) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
@@ -36,6 +39,16 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
   };
 
   const heroImage = CALCULATOR_IMAGES[guide.calculatorId];
+
+  const relatedGuides = useMemo(() => {
+    const unique = Array.from(
+      new Map(Object.values(GUIDES_DATA).map((g) => [g.slug, g])).values()
+    ).filter((g) => g.slug !== guide.slug);
+
+    const sameCategory = unique.filter((g) => g.category === guide.category);
+    const otherCategory = unique.filter((g) => g.category !== guide.category);
+    return [...sameCategory, ...otherCategory].slice(0, 3);
+  }, [guide.slug, guide.category]);
 
   return (
     <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8 text-slate-800">
@@ -268,6 +281,59 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
             Open {guide.calculatorName}
           </button>
         </div>
+
+        {/* Related Field Guides */}
+        {relatedGuides.length > 0 && (
+          <section className="pt-6 border-t border-slate-200 space-y-4">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-lg font-bold text-slate-900 tracking-tight">
+                Related Field Guides
+              </h2>
+              <a
+                href="/guides"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onBackToGuides();
+                }}
+                className="text-xs font-semibold text-emerald-800 hover:underline whitespace-nowrap"
+              >
+                Browse all guides &rarr;
+              </a>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {relatedGuides.map((rel) => (
+                <a
+                  key={rel.id}
+                  href={`/guides/${rel.slug}`}
+                  onClick={(e) => {
+                    if (onSelectGuide) {
+                      e.preventDefault();
+                      onSelectGuide(rel.slug);
+                    }
+                  }}
+                  className="group bg-white border border-slate-200 hover:border-emerald-600 rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors"
+                >
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-semibold text-emerald-800">{rel.categoryLabel}</span>
+                      <span className="text-slate-400 tabular-nums">{rel.readTime}</span>
+                    </div>
+                    <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-900 leading-snug">
+                      {rel.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                      {rel.summary}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 group-hover:translate-x-0.5 transition-transform">
+                    <span>Read Guide</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Publisher & Calculation Verification Block */}
         <aside className="p-5 bg-white border border-slate-200 rounded-xl text-xs text-slate-600 space-y-1.5">

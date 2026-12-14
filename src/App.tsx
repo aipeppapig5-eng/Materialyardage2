@@ -499,14 +499,27 @@ export default function App() {
       width: ['width', 'w', 'dim2'],
       thickness: ['thickness', 't'],
       depth: ['depth'],
+      d: ['d'],
       area: ['area'],
       shape: ['shape', 'type'],
+      type: ['type'],
       height: ['height', 'h'],
       linearFeet: ['linearFeet', 'l'],
       spacing: ['spacing'],
       mode: ['mode'],
       dim1: ['dim1', 'l'],
       dim2: ['dim2', 'w'],
+      rod: ['rod'],
+      drop: ['drop'],
+      fullness: ['fullness'],
+      bolt: ['bolt'],
+      yield: ['yield'],
+      count: ['count'],
+      paver: ['paver'],
+      wl: ['wl'],
+      wh: ['wh'],
+      m: ['m'],
+      preset: ['preset'],
     };
     Object.entries(params).forEach(([k, v]) => {
       const mapped = keyMap[k] || [k];
@@ -550,11 +563,29 @@ export default function App() {
       return;
     }
 
-    setIsCalculatorLoading(true);
-    setActiveCalculator(tabId);
-    setActiveSubType(subType);
+    const SUB_ROUTE_ALIASES: Record<string, { id: string; path: string; subType?: string }> = {
+      crushed_stone: { id: 'gravel_aggregate', path: 'crushed-stone-calculator', subType: 'crushed_stone' },
+      topsoil_calc: { id: 'mulch_soil', path: 'topsoil-calculator', subType: 'topsoil' },
+      compost_calc: { id: 'mulch_soil', path: 'compost-calculator', subType: 'compost' },
+      fill_dirt: { id: 'mulch_soil', path: 'fill-dirt-calculator', subType: 'fill_dirt' },
+      lawn_leveling_sand: { id: 'gravel_aggregate', path: 'lawn-leveling-sand-calculator', subType: 'lawn_sand' },
+      pea_gravel: { id: 'gravel_aggregate', path: 'pea-gravel-calculator', subType: 'pea_gravel' },
+      decomposed_granite: { id: 'gravel_aggregate', path: 'decomposed-granite-calculator', subType: 'decomposed_granite' },
+      river_rock: { id: 'gravel_aggregate', path: 'river-rock-calculator', subType: 'river_rock' },
+      paver_base: { id: 'paver_masonry', path: 'paver-base-calculator', subType: 'paver_base' },
+      playground_mulch: { id: 'mulch_soil', path: 'playground-mulch-calculator', subType: 'playground' },
+    };
 
-    const gscMatch = customRoutePath !== undefined ? resolveGSCPath(customRoutePath) : null;
+    const alias = SUB_ROUTE_ALIASES[tabId];
+    const resolvedTabId = alias ? alias.id : tabId;
+    const resolvedRoutePath = customRoutePath !== undefined ? customRoutePath : alias?.path;
+    const resolvedSubType = subType !== undefined ? subType : alias?.subType;
+
+    setIsCalculatorLoading(true);
+    setActiveCalculator(resolvedTabId);
+    setActiveSubType(resolvedSubType);
+
+    const gscMatch = resolvedRoutePath !== undefined ? resolveGSCPath(resolvedRoutePath) : null;
     setActiveGSCRoute(gscMatch);
 
     let targetPath = '/';
@@ -563,24 +594,24 @@ export default function App() {
       if (gscMatch.category === 'fabric' || gscMatch.category === 'construction') {
         setCategoryMode(gscMatch.category);
       }
-    } else if (tabId === 'privacy') {
+    } else if (resolvedTabId === 'privacy') {
       targetPath = '/privacy-policy';
-    } else if (tabId === 'terms') {
+    } else if (resolvedTabId === 'terms') {
       targetPath = '/terms-of-service';
-    } else if (tabId === 'disclaimer') {
+    } else if (resolvedTabId === 'disclaimer') {
       targetPath = '/disclaimer';
-    } else if (tabId === 'about') {
+    } else if (resolvedTabId === 'about') {
       targetPath = '/about';
-    } else if (tabId === 'contact') {
+    } else if (resolvedTabId === 'contact') {
       targetPath = '/contact';
-    } else if (tabId === 'guides') {
+    } else if (resolvedTabId === 'guides') {
       targetPath = '/guides';
     } else {
-      const tool = tools.find(t => t.id === tabId);
+      const tool = tools.find(t => t.id === resolvedTabId);
       if (tool) {
         setCategoryMode(tool.category as CategoryMode);
       }
-      const seo = SEO_PAGES[tabId];
+      const seo = SEO_PAGES[resolvedTabId];
       if (seo) {
         targetPath = `/${seo.slug}`;
       }
@@ -665,6 +696,7 @@ export default function App() {
           onOpenEmbed={() => setIsEmbedModalOpen(true)}
           bomCount={bomItems.length}
           projectsCount={projects.length}
+          activeProjectName={activeProject.name}
         />
       )}
 
@@ -687,6 +719,7 @@ export default function App() {
           guide={GUIDES_DATA[activeGuideSlug]}
           onBackToGuides={() => handleSelectTab('guides')}
           onOpenCalculator={handleSelectTab}
+          onSelectGuide={handleSelectGuide}
         />
       )}
 
@@ -717,11 +750,11 @@ export default function App() {
                       <ArrowLeft className="w-3.5 h-3.5" />
                       <span>All Calculators</span>
                     </a>
-                    {CALCULATOR_IMAGES[activeCalculator] && (
+                    {(CALCULATOR_IMAGES[activeGSCRoute?.seoKey || ''] || CALCULATOR_IMAGES[activeCalculator]) && (
                       <>
                         <span aria-hidden="true">/</span>
                         <span className="font-medium text-slate-600">
-                          {CALCULATOR_IMAGES[activeCalculator].badge}
+                          {(CALCULATOR_IMAGES[activeGSCRoute?.seoKey || ''] || CALCULATOR_IMAGES[activeCalculator]).badge}
                         </span>
                       </>
                     )}
@@ -986,7 +1019,14 @@ export default function App() {
 
             {/* On-Page SEO Guide, Formulas, Worked Example, and Rich FAQ Accordion */}
             {activeSeo && (
-              <SEOGuideSection seo={activeSeo} calculatorId={activeCalculator} />
+              <SEOGuideSection
+                seo={activeSeo}
+                calculatorId={activeCalculator}
+                seoKey={activeGSCRoute?.seoKey}
+                subType={activeSubType}
+                onSelectGuide={handleSelectGuide}
+                onNavigate={handleSelectTab}
+              />
             )}
 
             {/* Up Next & Related Calculators */}
@@ -1078,6 +1118,16 @@ export default function App() {
                   Topsoil
                 </a>
                 <a
+                  href="/raised-bed-soil-calculator"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectTab('raised_bed_soil', 'raised-bed-soil-calculator');
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Raised Bed Soil
+                </a>
+                <a
                   href="/mulch-calculator"
                   onClick={(e) => {
                     e.preventDefault();
@@ -1098,6 +1148,36 @@ export default function App() {
                   Gravel
                 </a>
                 <a
+                  href="/paving/paver"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectTab('paver_masonry', 'paving/paver', 'pavers');
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Pavers
+                </a>
+                <a
+                  href="/retaining-wall-calculator"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectTab('retaining_wall', 'retaining-wall-calculator');
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Retaining Wall
+                </a>
+                <a
+                  href="/sod-calculator"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectTab('sod_turf', 'sod-calculator');
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Sod
+                </a>
+                <a
                   href="/concrete-calculator"
                   onClick={(e) => {
                     e.preventDefault();
@@ -1116,6 +1196,26 @@ export default function App() {
                   className="hover:text-white transition-colors"
                 >
                   Fabric Yardage
+                </a>
+                <a
+                  href="/curtain-fabric-calculator"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectTab('curtains_drapery', 'curtain-fabric-calculator');
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Curtains
+                </a>
+                <a
+                  href="/quilt-backing-binding-calculator"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleSelectTab('quilt_backing', 'quilt-backing-binding-calculator');
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Quilt Backing
                 </a>
                 <a href="/sitemap.xml" className="hover:text-white transition-colors">
                   XML Sitemap

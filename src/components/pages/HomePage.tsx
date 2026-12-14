@@ -29,6 +29,7 @@ export interface HomePageProps {
   onOpenEmbed: () => void;
   bomCount: number;
   projectsCount: number;
+  activeProjectName?: string;
 }
 
 interface HomeCardItem {
@@ -58,6 +59,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenEmbed,
   bomCount,
   projectsCount,
+  activeProjectName = 'My Material Estimate',
 }) => {
   type CategoryFilter =
     | 'all'
@@ -635,6 +637,39 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             )}
           </div>
+
+          {bomCount > 0 && !query && (
+            <div className="max-w-3xl mx-auto pt-2">
+              <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-left">
+                <div className="flex items-center gap-2 min-w-0">
+                  <ShoppingBag className="w-4 h-4 text-emerald-800 shrink-0" />
+                  <span className="text-slate-700 truncate">
+                    Active project: <strong className="text-slate-900">{activeProjectName}</strong>{' '}
+                    <span className="text-emerald-800 font-semibold tabular-nums">
+                      ({bomCount} {bomCount === 1 ? 'item' : 'items'} in BOM)
+                    </span>
+                  </span>
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <button
+                    type="button"
+                    onClick={onOpenBOM}
+                    className="font-semibold text-emerald-900 hover:underline cursor-pointer"
+                  >
+                    Review BOM
+                  </button>
+                  <span aria-hidden="true" className="text-emerald-300">·</span>
+                  <button
+                    type="button"
+                    onClick={onOpenPrintSheet}
+                    className="font-semibold text-slate-700 hover:text-slate-900 hover:underline cursor-pointer"
+                  >
+                    Print Spec Sheet
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Live Search Results Mode */}
@@ -809,6 +844,89 @@ export const HomePage: React.FC<HomePageProps> = ({
 
             {/* Responsive Mid-Page AdSense Placement */}
             <AdSlot format="auto" label="Advertisement" />
+
+            {/* Multi-Zone Project Starter Workflows */}
+            <section id="project-workflows" className="border-t border-slate-200 pt-8 space-y-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+                  Common Multi-Material Project Workflows
+                </h2>
+                <button
+                  type="button"
+                  onClick={onOpenBOM}
+                  className="text-xs font-semibold text-emerald-800 hover:text-emerald-950 whitespace-nowrap flex items-center gap-1 cursor-pointer"
+                >
+                  <span>Open Project BOM</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  {
+                    title: 'Backyard Paver Patio & Fire Pit',
+                    summary: 'Size patio pavers, 4" compacted gravel base, bedding sand, and wall blocks together.',
+                    steps: [
+                      { label: 'Pavers', id: 'paver_masonry', path: 'paving/paver', subType: 'pavers' },
+                      { label: 'Gravel Base', id: 'gravel_aggregate', path: 'crushed-stone-calculator', subType: 'crushed_stone' },
+                      { label: 'Retaining Wall', id: 'retaining_wall', path: 'retaining-wall-calculator' },
+                    ],
+                  },
+                  {
+                    title: 'Raised Bed Vegetable Garden',
+                    summary: 'Combine Mel’s Mix soil ratios, compost top-ups, and surrounding bark mulch paths.',
+                    steps: [
+                      { label: 'Raised Bed', id: 'raised_bed_soil', path: 'raised-bed-soil-calculator' },
+                      { label: 'Compost', id: 'mulch_soil', path: 'compost-calculator', subType: 'compost' },
+                      { label: 'Mulch Paths', id: 'mulch_soil', path: 'mulch-calculator', subType: 'mulch' },
+                    ],
+                  },
+                  {
+                    title: 'Privacy Fence & Full Lawn Prep',
+                    summary: 'Plan fence posts, 50/80-lb concrete bags, leveling topsoil, and sod or grass seed.',
+                    steps: [
+                      { label: 'Fence & Bags', id: 'fence_post', path: 'fence-post-calculator' },
+                      { label: 'Topsoil', id: 'mulch_soil', path: 'topsoil-calculator', subType: 'topsoil' },
+                      { label: 'Sod Pallets', id: 'sod_turf', path: 'sod-calculator' },
+                    ],
+                  },
+                  {
+                    title: 'Living Room Drapery & Seating',
+                    summary: 'Calculate double-hem curtains, box sofa cushions with welt piping, and accent walls.',
+                    steps: [
+                      { label: 'Curtains', id: 'curtains_drapery', path: 'curtain-fabric-calculator' },
+                      { label: 'Cushions', id: 'upholstery_cushions', path: 'upholstery-cushion-calculator' },
+                      { label: 'Wallpaper', id: 'wallpaper_calc', path: 'wallpaper-calculator' },
+                    ],
+                  },
+                ].map((workflow) => (
+                  <div
+                    key={workflow.title}
+                    className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-1.5">
+                      <h3 className="text-sm font-bold text-slate-900">{workflow.title}</h3>
+                      <p className="text-xs text-slate-600 leading-relaxed">{workflow.summary}</p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/80">
+                      {workflow.steps.map((step) => (
+                        <a
+                          key={step.label}
+                          href={`/${step.path}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onSelectCalculator(step.id, step.path, step.subType);
+                          }}
+                          className="px-2.5 py-1 text-[11px] font-semibold bg-white border border-slate-200 hover:border-emerald-600 hover:text-emerald-800 text-slate-700 rounded-md transition-colors"
+                        >
+                          {step.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
 
             {/* 7. Material Reference Centre */}
             <section id="reference-centre" className="border-t border-slate-200 pt-8 space-y-5">

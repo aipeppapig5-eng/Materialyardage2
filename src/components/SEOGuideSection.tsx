@@ -1,25 +1,94 @@
-import React, { useState } from 'react';
-import { PageSEO } from '../data/seoData';
-import { ChevronDown, ChevronUp, BookOpen, Calculator, HelpCircle, CheckCircle2 } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import { PageSEO, SEO_PAGES } from '../data/seoData';
+import { ChevronDown, ChevronUp, BookOpen, Calculator, HelpCircle, CheckCircle2, ArrowRight } from 'lucide-react';
 import { AdSlot } from './AdSlot';
 import { CALCULATOR_IMAGES } from '../data/uiImages';
-import { SEO_PAGES } from '../data/seoData';
+import { GUIDES_DATA, GuideArticle } from '../data/guidesData';
 
 interface SEOGuideSectionProps {
   seo: PageSEO;
   calculatorId?: string;
+  seoKey?: string;
+  subType?: string;
+  onSelectGuide?: (slug: string) => void;
+  onNavigate?: (calculatorId: string, slug?: string) => void;
 }
 
-export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({ seo, calculatorId }) => {
-  const [openFaq, setOpenFaq] = useState<number | null>(0); // First FAQ open by default
+const RELATED_CALC_GUIDE_FALLBACKS: Record<string, string[]> = {
+  mulch_soil: ['mulch_soil', 'topsoil_calc', 'pine_straw'],
+  topsoil_calc: ['topsoil_calc', 'raised_bed_soil', 'mulch_soil'],
+  compost_calc: ['topsoil_calc', 'raised_bed_soil', 'mulch_soil'],
+  fill_dirt: ['topsoil_calc', 'gravel_aggregate', 'retaining_wall'],
+  raised_bed_soil: ['raised_bed_soil', 'topsoil_calc', 'mulch_soil'],
+  potting_soil: ['raised_bed_soil', 'topsoil_calc', 'mulch_soil'],
+  gravel_aggregate: ['gravel_aggregate', 'crushed_stone', 'paver_masonry'],
+  crushed_stone: ['crushed_stone', 'gravel_aggregate', 'retaining_wall'],
+  pea_gravel: ['gravel_aggregate', 'crushed_stone', 'paver_masonry'],
+  decomposed_granite: ['gravel_aggregate', 'paver_masonry', 'crushed_stone'],
+  river_rock: ['gravel_aggregate', 'crushed_stone', 'mulch_soil'],
+  lawn_leveling_sand: ['topsoil_calc', 'sod_turf', 'grass_seed'],
+  concrete_calc: ['concrete_calc', 'fence_post', 'paver_masonry'],
+  paver_masonry: ['paver_masonry', 'gravel_aggregate', 'retaining_wall'],
+  paver_base: ['paver_masonry', 'gravel_aggregate', 'crushed_stone'],
+  retaining_wall: ['retaining_wall', 'crushed_stone', 'paver_masonry'],
+  sod_turf: ['sod_turf', 'grass_seed', 'topsoil_calc'],
+  grass_seed: ['grass_seed', 'sod_turf', 'topsoil_calc'],
+  fence_post: ['fence_post', 'concrete_calc', 'crushed_stone'],
+  pine_straw: ['pine_straw', 'mulch_soil', 'raised_bed_soil'],
+  playground_mulch: ['mulch_soil', 'pine_straw', 'gravel_aggregate'],
+  fabric_cut: ['fabric_cut', 'upholstery_cushions', 'quilt_backing'],
+  curtains_drapery: ['curtains_drapery', 'wallpaper_calc', 'fabric_cut'],
+  quilt_backing: ['quilt_backing', 'fabric_cut', 'curtains_drapery'],
+  upholstery_cushions: ['upholstery_cushions', 'fabric_cut', 'curtains_drapery'],
+  wallpaper_calc: ['wallpaper_calc', 'curtains_drapery', 'fabric_cut'],
+};
+
+export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({
+  seo,
+  calculatorId,
+  seoKey,
+  subType,
+  onSelectGuide,
+  onNavigate,
+}) => {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const toggleFaq = (idx: number) => {
-    setOpenFaq(prev => prev === idx ? null : idx);
+    setOpenFaq(prev => (prev === idx ? null : idx));
   };
 
   const matchingEntry = Object.entries(SEO_PAGES).find(([_, p]) => p.slug === seo.slug);
-  const calcId = matchingEntry ? matchingEntry[0] : '';
-  const imgMeta = CALCULATOR_IMAGES[calcId] || (calculatorId ? CALCULATOR_IMAGES[calculatorId] : undefined);
+  const resolvedSeoKey = seoKey || (matchingEntry ? matchingEntry[0] : '') || calculatorId || '';
+  const imgMeta =
+    CALCULATOR_IMAGES[resolvedSeoKey] ||
+    (calculatorId ? CALCULATOR_IMAGES[calculatorId] : undefined);
+
+  const matchingGuides: GuideArticle[] = useMemo(() => {
+    const uniqueGuides = Array.from(
+      new Map(Object.values(GUIDES_DATA).map((g) => [g.slug, g])).values()
+    );
+    const targetKeys = [
+      resolvedSeoKey,
+      subType || '',
+      calculatorId || '',
+      ...(RELATED_CALC_GUIDE_FALLBACKS[resolvedSeoKey] || []),
+      ...(calculatorId ? RELATED_CALC_GUIDE_FALLBACKS[calculatorId] || [] : []),
+    ].filter(Boolean);
+
+    const ordered: GuideArticle[] = [];
+    const seen = new Set<string>();
+    for (const key of targetKeys) {
+      for (const guide of uniqueGuides) {
+        if (!seen.has(guide.slug) && guide.calculatorId === key) {
+          ordered.push(guide);
+          seen.add(guide.slug);
+          if (ordered.length >= 3) break;
+        }
+      }
+      if (ordered.length >= 3) break;
+    }
+    return ordered;
+  }, [resolvedSeoKey, subType, calculatorId]);
 
   return (
     <section className="mt-12 space-y-8 border-t border-slate-200 pt-10 text-slate-800">
@@ -35,6 +104,12 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({ seo, calculato
           </div>
           <a
             href="/guides"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('guides', 'guides');
+              }
+            }}
             className="text-xs font-semibold text-emerald-800 hover:text-emerald-950 hover:underline flex items-center gap-1 whitespace-nowrap"
           >
             <span>Browse all guides &rarr;</span>
@@ -53,11 +128,29 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({ seo, calculato
           <span aria-hidden="true">·</span>
           <span>ASTM &amp; ACI Reference Standards</span>
           <span aria-hidden="true">·</span>
-          <a href="/about" className="text-emerald-800 hover:underline font-medium">
+          <a
+            href="/about"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('about', 'about');
+              }
+            }}
+            className="text-emerald-800 hover:underline font-medium"
+          >
             Methodology
           </a>
           <span aria-hidden="true">·</span>
-          <a href="/disclaimer" className="text-emerald-800 hover:underline font-medium">
+          <a
+            href="/disclaimer"
+            onClick={(e) => {
+              if (onNavigate) {
+                e.preventDefault();
+                onNavigate('disclaimer', 'disclaimer');
+              }
+            }}
+            className="text-emerald-800 hover:underline font-medium"
+          >
             Disclaimer
           </a>
         </div>
@@ -125,6 +218,62 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({ seo, calculato
         </div>
       </div>
 
+      {/* Matching Step-by-Step Field Guides */}
+      {matchingGuides.length > 0 && (
+        <div className="space-y-3 pt-2">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
+              <BookOpen className="w-4 h-4 text-emerald-700" />
+              <span>Recommended Deep-Dive Field Guides</span>
+            </div>
+            <a
+              href="/guides"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('guides', 'guides');
+                }
+              }}
+              className="text-xs font-semibold text-emerald-800 hover:underline"
+            >
+              All Guides &rarr;
+            </a>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {matchingGuides.map((guide) => (
+              <a
+                key={guide.id}
+                href={`/guides/${guide.slug}`}
+                onClick={(e) => {
+                  if (onSelectGuide) {
+                    e.preventDefault();
+                    onSelectGuide(guide.slug);
+                  }
+                }}
+                className="group bg-white border border-slate-200 hover:border-emerald-600 rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors shadow-2xs"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-semibold text-emerald-800">{guide.categoryLabel}</span>
+                    <span className="text-slate-400 tabular-nums">{guide.readTime}</span>
+                  </div>
+                  <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-900 leading-snug">
+                    {guide.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                    {guide.summary}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-800 group-hover:translate-x-0.5 transition-transform">
+                  <span>Read Field Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Frequently Asked Questions (FAQPage Schema target for Google Rich Snippets) */}
       {seo.faqs && seo.faqs.length > 0 && (
         <script
@@ -166,7 +315,7 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({ seo, calculato
                 <button
                   type="button"
                   onClick={() => toggleFaq(idx)}
-                  className="w-full py-3.5 px-4 text-left flex items-center justify-between gap-4 font-semibold text-xs sm:text-sm text-slate-900 hover:text-emerald-800 transition-colors"
+                  className="w-full py-3.5 px-4 text-left flex items-center justify-between gap-4 font-semibold text-xs sm:text-sm text-slate-900 hover:text-emerald-800 transition-colors cursor-pointer"
                 >
                   <span>{faq.question}</span>
                   {isOpen ? (
