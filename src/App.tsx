@@ -385,7 +385,7 @@ export default function App() {
     } else if (activeCalculator === 'privacy') {
       updateDocumentSEO({
         title: 'Privacy Policy',
-        metaDescription: 'Material Yardage privacy policy covering browser storage, Google AdSense DART cookies, GDPR, and CCPA rights.',
+        metaDescription: 'Material Yardage privacy policy covering local browser storage, Google Analytics, Google AdSense consent controls, GDPR, and CCPA rights.',
         h1: 'Privacy Policy',
       }, 'https://www.materialyardage.com/privacy-policy');
       targetPath = '/privacy-policy';

@@ -104,7 +104,7 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigate }) =>
           <span>4. Advertising Disclosure</span>
         </h2>
         <p>
-          Material Yardage is supported in part by third-party display advertisements served through Google AdSense. Advertisements are separated from editorial formulas and calculator outputs and do not influence our engineering density presets or calculations. See our{' '}
+          Material Yardage may display third-party advertisements through Google AdSense when advertising is enabled and active on this domain. Any advertisements shown are separated from editorial formulas and calculator outputs and do not influence our engineering density presets or calculations. See our{' '}
           <a
             href="/privacy-policy"
             onClick={(e) => handleLink(e, 'privacy', 'privacy-policy')}

@@ -149,24 +149,6 @@ export const GSC_INDEXED_ROUTES: Record<string, GSCIndexedRoute> = {
     ],
   },
 
-  // 9. Guide Alias: Mulch Depth Guide
-  'guides/mulch-depth-guide': {
-    path: 'guides/mulch-depth-guide',
-    fullUrl: 'https://www.materialyardage.com/guides/mulch-depth-guide',
-    lastCrawled: '2026-11-04',
-    title: 'Mulch Depth Guide — Recommended Thickness for Landscape Beds',
-    metaDescription: 'How deep should mulch be? Expert guidance on 2" vs 3" vs 4" depth for weed prevention, tree root safety, and moisture retention.',
-    h1: 'Mulch Depth & Thickness Guide',
-    targetCalculator: 'guide_detail',
-    guideSlug: 'mulch-depth-and-coverage-guide',
-    category: 'guide',
-    breadcrumbs: [
-      { name: 'Home', url: '/' },
-      { name: 'Guides', url: '/guides' },
-      { name: 'Mulch Depth Guide', url: '/guides/mulch-depth-guide' },
-    ],
-  },
-
   // 10. Landscaping Compost Mix
   'landscaping/compost-mix': {
     path: 'landscaping/compost-mix',
@@ -236,21 +218,21 @@ export const GSC_INDEXED_ROUTES: Record<string, GSCIndexedRoute> = {
     ],
   },
 
-  // 14. Guide Alias: Paver Calculator Guide
-  'guides/paver-calculator-guide': {
-    path: 'guides/paver-calculator-guide',
-    fullUrl: 'https://www.materialyardage.com/guides/paver-calculator-guide',
-    lastCrawled: '2026-11-04',
-    title: 'Paver Patio Calculator Guide — Sub-base, Sand & Edge Restraint',
+  // 14. Canonical Guide: Paver Patio Base & Sand Depth Guide
+  'guides/paver-patio-base-and-sand-depth-guide': {
+    path: 'guides/paver-patio-base-and-sand-depth-guide',
+    fullUrl: 'https://www.materialyardage.com/guides/paver-patio-base-and-sand-depth-guide',
+    lastCrawled: '2026-12-15',
+    title: 'Paver Patio Base Depth: Compacted Gravel, Bedding Sand & Polymeric Joints',
     metaDescription: 'Step-by-step guide to calculating patio pavers, 4" crushed stone road base, 1" setting bed sand, and polymeric jointing sand bags.',
-    h1: 'Paver Patio & Walkway Calculation Guide',
+    h1: 'Paver Patio Base Depth: Compacted Gravel, Bedding Sand & Polymeric Joints',
     targetCalculator: 'guide_detail',
     guideSlug: 'paver-patio-base-and-sand-depth-guide',
     category: 'guide',
     breadcrumbs: [
       { name: 'Home', url: '/' },
-      { name: 'Guides', url: '/guides' },
-      { name: 'Paver Guide', url: '/guides/paver-calculator-guide' },
+      { name: 'Guides Library', url: '/guides' },
+      { name: 'Paver Patio Base Guide', url: '/guides/paver-patio-base-and-sand-depth-guide' },
     ],
   },
 
@@ -848,14 +830,14 @@ export function resolveGSCPath(pathname: string): GSCIndexedRoute | null {
     }
   }
 
-  // 3. Fallback matching for partial directory matches
+  // 3. Canonical redirects for retired duplicate guide aliases
   if (clean.startsWith('guides/')) {
     const slug = clean.replace(/^guides\//, '');
     if (slug === 'mulch-depth-guide') {
-      return GSC_INDEXED_ROUTES['guides/mulch-depth-guide'];
+      return GSC_INDEXED_ROUTES['guides/mulch-depth-and-coverage-guide'];
     }
     if (slug === 'paver-calculator-guide') {
-      return GSC_INDEXED_ROUTES['guides/paver-calculator-guide'];
+      return GSC_INDEXED_ROUTES['guides/paver-patio-base-and-sand-depth-guide'];
     }
   }
 

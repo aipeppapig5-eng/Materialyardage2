@@ -21,6 +21,13 @@ export interface GuideCompanionCalculator {
   subType?: string;
 }
 
+export interface GuideReference {
+  title: string;
+  source: string;
+  detail: string;
+  url?: string;
+}
+
 export interface GuideArticle {
   id: string;
   slug: string;
@@ -47,6 +54,7 @@ export interface GuideArticle {
   workedExample: GuideWorkedExample;
   companionCalculators: GuideCompanionCalculator[];
   relatedGuideSlugs: string[];
+  references?: GuideReference[];
   content: {
     heading: string;
     text: string[];
@@ -211,7 +219,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       },
       {
         question: 'How many tons is 1 cubic yard of gravel or topsoil?',
-        answer: 'Weight varies by material density and moisture: 1 cubic yard of dry shredded mulch weighs 0.35–0.45 tons, screened topsoil weighs ~1.10–1.15 tons, and crushed limestone #57 weighs ~1.40 tons.',
+        answer: 'Weight varies by material density, moisture, and compaction: 1 cubic yard of dry shredded mulch averages 0.35–0.45 tons, screened loam topsoil defaults to ~1.10 US tons dry (varying ~1.05–1.35 tons when damp or clay-heavy), and crushed limestone #57 weighs ~1.40 tons.',
       },
       {
         question: 'Why does the shortcut formula divide by 324?',
@@ -1650,17 +1658,43 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       'potting-soil-container-volume-guide',
       'how-to-calculate-cubic-yards',
     ],
+    references: [
+      {
+        title: 'Soil to Fill Raised Beds (Topsoil-to-Compost Ratios)',
+        source: 'University of Maryland Extension',
+        detail: 'Recommends 1:1 to 2:1 mineral topsoil-to-compost blends for open-ground raised beds and advises against exceeding 50% compost to avoid excessive settling; recommends soil-less mixes on hard surfaces.',
+        url: 'https://extension.umd.edu/',
+      },
+      {
+        title: 'Raised Bed Gardening: Depth & Rootzone Guidelines',
+        source: 'University of Georgia Cooperative Extension & UMN Extension',
+        detail: 'Notes 6–8 inches supports shallow greens, 10–12 inches suffices for most annual vegetables over open ground, and deeper beds or loosened native subsoil aid taproot crops.',
+        url: 'https://extension.uga.edu/',
+      },
+      {
+        title: "Mel's Mix™ Official Volumetric Formula",
+        source: 'Square Foot Gardening Foundation',
+        detail: 'Defines soil-less Mel’s Mix as equal thirds (33.3% each by volume) of blended compost, sphagnum peat moss or coconut coir, and coarse horticultural vermiculite.',
+        url: 'https://squarefootgardening.org/',
+      },
+      {
+        title: 'Soil Bulk Density & Pore Space Standards',
+        source: 'USDA Natural Resources Conservation Service (NRCS)',
+        detail: 'Identifies ~1.30–1.33 g/cm³ (~83 lb/ft³ or ~1.10 US tons/yd³ dry) as optimal uncompacted loam bulk density for root oxygen and water infiltration.',
+        url: 'https://www.nrcs.usda.gov/',
+      },
+    ],
     content: [
       {
-        heading: '1. Standard Raised Bed Volume Reference Table',
+        heading: '1. Standard Raised Bed Volume & Root Depth Reference',
         text: [
-          'Always measure inside wall dimensions and leave 1 to 1.5 inches below the top rail for seasonal straw mulch and hose watering.',
+          'Always measure inside wall dimensions and leave 1 to 1.5 inches below the top rail for seasonal mulch and hose watering. Cooperative Extension guidelines note that open-bottom beds resting on loosened native soil allow roots to grow downward below the timber frame.',
         ],
         subsections: [
           {
             subheading: 'Minimum Root Depth by Vegetable Crop',
             text: [
-              'Leafy greens and radishes thrive in 6–8 inches of soil; bush beans and peppers prefer 10–12 inches; indeterminate tomatoes, carrots, and parsnips yield best in 14–18 inches of loose blend.',
+              'Per University of Georgia and Minnesota Extension raised-bed guidelines, shallow-rooted leafy greens, radishes, and scallions grow well in 6–8 inches of media; medium-rooted bush beans, peppers, and brassicas perform well in 10–12 inches; and deep-rooted indeterminate tomatoes, long carrots, and parsnips benefit from 14–18 inches (or loosening the underlying native earth 6–8 inches first).',
             ],
           },
         ],
@@ -1682,13 +1716,19 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         heading: '2. Topsoil-Compost Blends vs. Soil-Less Mel’s Mix',
         text: [
-          'Your bed height and whether the bottom sits on bare ground or patio concrete determine which recipe wins on both drainage and budget.',
+          'University of Maryland Extension guidance distinguishes between open-ground beds and beds built on concrete or decks: open-ground frames perform well with mineral loam + compost (typically 1:1 to 2:1 topsoil-to-compost, or a 50/30/20 blend adding 20% coarse aeration), whereas beds isolated on pavement or balconies benefit from lightweight soil-less blends.',
         ],
         subsections: [
           {
-            subheading: 'Save Money on Tall 24" Metal Planters (Hugelkultur Fill)',
+            subheading: 'Comparing Component Cost & Weight by Bed Size',
             text: [
-              'In beds taller than 18 inches sitting over soil, fill the bottom 6–8 inches with untreated logs, hardwood branches, and coarse wood chips before topping with 12–16 inches of rich 50/30/20 vegetable mix.',
+              'In large ground-contact beds (such as two 4×8×12" beds requiring ~67 cu ft / 2.5 yd³), sourcing bulk screened topsoil and bulk compost typically costs significantly less per cubic foot than buying retail bagged peat/coir and coarse vermiculite for soil-less Mel’s Mix—especially once coarse vermiculite (~22+ cu ft for 2.5 yd³) is priced at retail garden-center rates. Actual savings depend on regional bulk delivery fees vs. nursery bag pricing.',
+            ],
+          },
+          {
+            subheading: 'Reducing Fill Volume in Tall 24" Planters',
+            text: [
+              'In open-bottom beds taller than 18 inches sitting over native soil, layering untreated branches and coarse wood chips in the bottom 6–8 inches—and topping with 12–16 inches of 50/30/20 garden blend—reduces purchased topsoil volume while supplying ample active root depth for annual crops.',
             ],
           },
         ],
@@ -1697,15 +1737,15 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
     faq: [
       {
         question: 'Can I fill a raised garden bed with 100% topsoil?',
-        answer: 'No. Pure mineral topsoil packs dense inside wooden frames under frequent watering, starving plant roots of oxygen. Blend at least 30% aged compost and 15%–20% coarse aeration.',
+        answer: 'No. University extension soil guides advise against 100% topsoil or 100% compost inside enclosed frames: pure mineral topsoil compacts under frequent watering, while pure compost shrinks rapidly as organic matter decomposes. Blend mineral loam with 30%–50% aged compost and 15%–20% coarse aeration.',
       },
       {
         question: 'How many bags of soil do I need for two 4×8 raised beds at 12 inches deep?',
         answer: 'Two 4×8×1 ft beds hold 64 cu ft raw (67.2 cu ft with 5% settling)—requiring 32 to 34 bags of 2 cu ft garden soil or 2.5 cubic yards bulk.',
       },
       {
-        question: 'Is Mel’s Mix worth the higher cost?',
-        answer: 'For shallow 6–10 inch beds on balconies, decks, or hard clay, soil-less Mel’s Mix stays ultra-lightweight and weed-free. For deep ground-contact 4×8 beds, a 50/30/20 topsoil blend typically cuts cost by 40%–60%.',
+        question: 'When is Mel’s Mix worth the higher material cost?',
+        answer: 'For shallow 6–10 inch beds on balconies, decks, concrete patios, or over weed-choked or contaminated native soil, soil-less Mel’s Mix (equal thirds compost, peat/coir, and coarse vermiculite) stays lightweight and weed-free. For deep ground-contact 4×8 beds, a bulk 50/30/20 topsoil-compost blend is usually much more economical per cubic yard.',
       },
     ],
   },
@@ -1890,7 +1930,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
             ['Leveling Trench Base', 'Crusher Run / Road Base (21A)', 'Block Depth + 8" W × 6" D', '~1.55 – 1.60 tons/yd³'],
             ['Drainage Pipe', '4" Perforated Drain Tile', 'Installed at base heel, holes down', 'Slope 1% to daylight'],
             ['Drainage Zone', 'Washed #57 Angular Stone', '12" wide behind full wall height', '~1.40 tons/yd³'],
-            ['Soil Cap & Separation', 'Non-woven Geotextile + Clay', 'Top 4"–6" over fabric wrap', '~1.15 tons/yd³'],
+            ['Soil Cap & Separation', 'Non-woven Geotextile + Loam/Clay', 'Top 4"–6" over fabric wrap', '~1.10 – 1.25 tons/yd³'],
           ],
         },
       },
@@ -2383,7 +2423,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
     summary: 'Dumping 6 inches of pure compost into a deep yard depression guarantees future sinkholes as organic fibers rot away, while spreading subsoil fill dirt on flower beds starves roots. Pairing the right layer prevents both.',
     keyTakeaways: [
       'Clean Fill Dirt (~1.22–1.30 tons/yd³): Dense mineral subsoil for holes >6" deep and foundation grading (+15%–20% compaction).',
-      'Screened Topsoil (~1.10–1.15 tons/yd³): Mineral loam + silt/sand for seeding lawns, pre-sod grading, and gardens (+10% settling).',
+      'Screened Topsoil (~1.10 tons/yd³ default dry; ~1.05–1.35 tons/yd³ depending on moisture and compaction): Mineral loam + silt/sand for seeding lawns, pre-sod grading, and gardens (+10% settling).',
       'Aged Compost (~0.55–0.75 tons/yd³): Decomposed organic humus for 0.25"–0.5" lawn topdressing or 30% bed blending.',
       '40-lb Retail Topsoil Bags: Yield 0.50 to 0.75 cu ft depending on pack—requiring 36 to 54 bags per cubic yard.',
     ],
@@ -2426,7 +2466,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
           headers: ['Soil Material', 'Typical Bulk Density', 'Compaction Buffer', 'Bags / Cu Yd', 'Primary Jobsite Layer'],
           rows: [
             ['Clean Fill Dirt (Subsoil)', '1.22 – 1.30 tons/yd³', '+15% to 20%', 'Bulk delivery best', 'Holes >6", slope build-up, backfill'],
-            ['Screened Loam Topsoil', '1.10 – 1.15 tons/yd³', '+10%', '36–54 (40-lb bags)', 'Top 3"–6" turf base & garden loam'],
+            ['Screened Loam Topsoil', '1.10 tons/yd³ default (1.05–1.35 range)', '+10%', '36–54 (40-lb bags)', 'Top 3"–6" turf base & garden loam'],
             ['50/50 Topsoil-Compost', '0.85 tons/yd³', '+10% to 12%', '14–18 (1.5–2 cf bags)', 'Perennial borders, raised beds'],
             ['Aged Organic Compost', '0.55 – 0.75 tons/yd³', '+10% to 15%', '14 (2 cu ft bags)', '0.25"–0.5" lawn topdress & soil mix'],
           ],
@@ -3003,6 +3043,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
   },
 };
 
-// Canonical GSC URL Aliases (resolve old indexed guide URLs cleanly)
-GUIDES_DATA['mulch-depth-guide'] = GUIDES_DATA['mulch-depth-and-coverage-guide'];
-GUIDES_DATA['paver-calculator-guide'] = GUIDES_DATA['paver-patio-base-and-sand-depth-guide'];
+export const GUIDE_SLUG_ALIASES: Record<string, string> = {
+  'mulch-depth-guide': 'mulch-depth-and-coverage-guide',
+  'paver-calculator-guide': 'paver-patio-base-and-sand-depth-guide',
+};

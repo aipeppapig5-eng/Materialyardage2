@@ -39,102 +39,148 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
           Privacy Policy
         </h1>
         <p className="text-xs text-slate-500 tabular-nums">
-          Last Updated: November 5, 2026 · Effective Date: January 1, 2026 · Published by Siva Kumar U (India)
+          Last Updated: December 15, 2026 · Effective Date: January 1, 2026 · Published by Siva Kumar U (India)
         </p>
       </header>
 
       {/* Introduction */}
       <section className="space-y-3 text-sm leading-relaxed text-slate-600">
         <p>
-          At <strong>Material Yardage</strong> (<span className="font-mono text-xs text-emerald-800">https://www.materialyardage.com</span>), published by <strong>Siva Kumar U (India)</strong>, protecting visitor privacy is a foundational priority. This Privacy Policy explains what limited browser and analytics data may be processed when you use our calculators and guides.
+          At <strong>Material Yardage</strong> (<span className="font-mono text-xs text-emerald-800">https://www.materialyardage.com</span>), published by <strong>Siva Kumar U (India)</strong>, protecting visitor privacy and maintaining clear disclosures is a priority. This Privacy Policy explains what information is processed locally in your browser, how analytics and optional advertising technologies operate, and how you can manage your privacy preferences.
         </p>
       </section>
 
       {/* Core Highlights */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 border-y border-slate-200 py-6">
         <div className="space-y-1.5">
-          <h2 className="font-bold text-slate-900 text-sm">No Account Required</h2>
+          <h2 className="font-bold text-slate-900 text-sm">Local Browser Processing</h2>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Calculations run locally in your web browser. We do not collect, store on remote servers, or sell your project dimensions.
+            No account or registration is required. Calculator inputs and saved project lists stay inside your own browser&apos;s local storage and are never uploaded to our servers.
           </p>
         </div>
 
         <div className="space-y-1.5">
-          <h2 className="font-bold text-slate-900 text-sm">Advertising Disclosures</h2>
+          <h2 className="font-bold text-slate-900 text-sm">Consent Mode &amp; Ad Controls</h2>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Operates in accordance with Google AdSense third-party vendor policies, Consent Mode v2 controls, and ad cookie preferences.
+            Google Analytics and any future Google AdSense advertising cookies are governed by Google Consent Mode v2 and your saved Cookie &amp; Privacy Preferences.
           </p>
         </div>
 
         <div className="space-y-1.5">
-          <h2 className="font-bold text-slate-900 text-sm">GDPR &amp; CCPA Rights</h2>
+          <h2 className="font-bold text-slate-900 text-sm">Global Privacy Rights</h2>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Respects California Consumer Privacy Act and European General Data Protection Regulation disclosure, deletion, and consent choices.
+            Respects EEA/UK/Swiss GDPR, California CCPA/CPRA, and India DPDP transparency, consent withdrawal, access, and deletion requests.
           </p>
         </div>
       </section>
 
-      {/* Log Files */}
+      {/* Section 1: Personal Data Collection & Processing */}
       <section className="space-y-3 text-sm leading-relaxed text-slate-600">
-        <h2 className="text-lg font-bold text-slate-900">1. Log Files &amp; Anonymous Analytics</h2>
+        <h2 className="text-lg font-bold text-slate-900">1. Personal Data Collection &amp; Local Browser Storage</h2>
         <p>
-          Material Yardage follows standard web hosting log practices and uses Google Analytics (GA4) to measure aggregate traffic trends and popular calculators. Technical metrics may include anonymized IP information, browser type, device viewport, timestamps, referring pages, and interaction events. These metrics are used solely to maintain site reliability and improve tool usability.
-        </p>
-      </section>
-
-      {/* Cookies and Web Beacons */}
-      <section className="space-y-3 text-sm leading-relaxed text-slate-600">
-        <h2 className="text-lg font-bold text-slate-900">2. Browser LocalStorage &amp; Cookies</h2>
-        <p>
-          Browser <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> is used solely on your device to preserve selected measurement units (US Imperial vs. Metric), cookie consent choices, and saved Bill of Materials (BOM) project estimates. Clearing your browser storage removes these saved preferences immediately.
-        </p>
-      </section>
-
-      {/* Google DoubleClick DART Cookie & AdSense */}
-      <section className="space-y-3 text-sm leading-relaxed text-slate-600 bg-slate-50 p-6 rounded-xl border border-slate-200">
-        <h2 className="text-lg font-bold text-slate-900">3. Google AdSense &amp; Advertising Partners</h2>
-        <p>
-          Google is a third-party vendor on Material Yardage and uses cookies (such as DART cookies, subject to regional consent settings) to serve advertisements based on your visit to www.materialyardage.com and other websites.
+          Material Yardage does not require user accounts, login forms, or payment details. All dimension calculations, unit selections (US Imperial vs. Metric), and saved Bill of Materials (BOM) project estimates are processed client-side and stored exclusively in your browser&apos;s <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">localStorage</code> on your device. Clearing your browser storage removes those saved entries immediately.
         </p>
         <p>
-          Visitors may manage or opt out of personalized advertising by visiting Google&apos;s Ad Settings or reading the Google Ad and Content Network Privacy Policy at{' '}
-          <a
-            href="https://policies.google.com/technologies/ads"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-emerald-800 underline font-semibold hover:text-emerald-950 break-all"
-          >
-            https://policies.google.com/technologies/ads
+          If you voluntarily contact us by email at{' '}
+          <a href="mailto:okezonne@gmail.com" className="font-mono text-emerald-800 underline hover:text-emerald-950">
+            okezonne@gmail.com
           </a>
-          .
-        </p>
-        <p className="text-xs text-slate-500">
-          Third-party ad networks use standard cookies or web technologies solely to deliver and measure ad performance in compliance with publisher and regional consent rules.
+          , we receive your email address and message content solely for the purpose of replying to your support, editorial, or privacy inquiry. We do not sell, rent, or use contact correspondence for marketing lists.
         </p>
       </section>
 
-      {/* CCPA Privacy Rights */}
+      {/* Section 2: Google Analytics & Server Logs */}
       <section className="space-y-3 text-sm leading-relaxed text-slate-600">
-        <h2 className="text-lg font-bold text-slate-900">4. CCPA Privacy Rights (Do Not Sell My Personal Information)</h2>
-        <p>Under the California Consumer Privacy Act (CCPA), California residents have the right to:</p>
-        <ul className="list-disc list-inside space-y-1.5 pl-2">
-          <li>Request disclosure of any personal data categories collected.</li>
-          <li>Request deletion of personal data collected from you.</li>
-          <li>Opt out of the sale of personal data. <strong>Material Yardage does not sell personal information.</strong></li>
+        <h2 className="text-lg font-bold text-slate-900">2. Google Analytics (GA4) &amp; Standard Hosting Logs</h2>
+        <p>
+          Material Yardage uses <strong>Google Analytics 4</strong> (Measurement ID <code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">G-08MTZ3F4Q1</code>) together with standard web hosting access logs to monitor site reliability and understand aggregate traffic trends (such as which calculators and guides are most helpful).
+        </p>
+        <p>
+          Depending on your consent choices, Google Analytics may process technical interaction data including pages visited, approximate region, browser type, screen size, referring URLs, and truncated or anonymized IP information. For visitors in the EEA, UK, and Switzerland, analytics cookies remain denied by default until you explicitly accept analytics cookies via our consent banner.
+        </p>
+      </section>
+
+      {/* Section 3: Google AdSense & Third-Party Advertising Cookies */}
+      <section className="space-y-3 text-sm leading-relaxed text-slate-600 bg-slate-50 p-6 rounded-xl border border-slate-200">
+        <h2 className="text-lg font-bold text-slate-900">3. Google AdSense &amp; Third-Party Advertising Disclosures</h2>
+        <p>
+          Material Yardage includes publisher integration for <strong>Google AdSense</strong> (<code className="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">ca-pub-2650221548917155</code>) to support free access to our calculators. Display advertisements only appear if and when our Google AdSense account is active and approved for ad serving on this domain.
+        </p>
+        <p>
+          When Google AdSense is enabled, Google and approved third-party ad networks may use cookies, web beacons, or similar device identifiers to measure ad delivery, prevent invalid traffic, and—where permitted by law and your consent preferences—serve personalized or non-personalized advertisements based on your visits to this and other websites.
+        </p>
+        <p>
+          You can review how Google uses information from sites or apps that use its services, adjust ad personalization, or opt out of personalized advertising through:
+        </p>
+        <ul className="list-disc list-inside space-y-1.5 pl-2 text-xs sm:text-sm">
+          <li>
+            <strong>Google My Ad Center / Ad Settings:</strong>{' '}
+            <a
+              href="https://myadcenter.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-800 underline font-semibold hover:text-emerald-950 break-all"
+            >
+              https://myadcenter.google.com/
+            </a>
+          </li>
+          <li>
+            <strong>Google Advertising &amp; Privacy Technologies:</strong>{' '}
+            <a
+              href="https://policies.google.com/technologies/ads"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-800 underline font-semibold hover:text-emerald-950 break-all"
+            >
+              https://policies.google.com/technologies/ads
+            </a>
+          </li>
+          <li>
+            <strong>Digital Advertising Alliance (US Opt-Out Portal):</strong>{' '}
+            <a
+              href="https://optout.aboutads.info/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-emerald-800 underline font-semibold hover:text-emerald-950 break-all"
+            >
+              https://optout.aboutads.info/
+            </a>
+          </li>
         </ul>
       </section>
 
-      {/* GDPR Data Protection Rights */}
+      {/* Section 4: Consent & Cookie Preferences */}
       <section className="space-y-3 text-sm leading-relaxed text-slate-600">
-        <h2 className="text-lg font-bold text-slate-900">5. GDPR Data Protection Rights</h2>
-        <p>Visitors in the EEA, UK, and Switzerland retain the right to access, rectify, erase, restrict processing of, or export personal data, as well as withdraw cookie consent at any time via the Cookie Settings link in the footer.</p>
+        <h2 className="text-lg font-bold text-slate-900">4. Consent Management &amp; Cookie Preferences</h2>
+        <p>
+          Material Yardage implements <strong>Google Consent Mode v2</strong>. On first visit, you can accept all optional cookies, limit processing to essential local storage only, or customize Analytics and Advertising cookie permissions independently.
+        </p>
+        <p>
+          You may update or withdraw your consent choices at any time by clicking <strong>Cookie Settings</strong> in the website footer, or by clearing or blocking cookies directly in your web browser settings.
+        </p>
       </section>
 
-      {/* Children's Information */}
+      {/* Section 5: Applicable Privacy Rights */}
       <section className="space-y-3 text-sm leading-relaxed text-slate-600">
-        <h2 className="text-lg font-bold text-slate-900">6. Children&apos;s Information</h2>
+        <h2 className="text-lg font-bold text-slate-900">5. Applicable Privacy Rights (GDPR, CCPA/CPRA &amp; Regional Laws)</h2>
+        <ul className="list-disc list-inside space-y-2 pl-2">
+          <li>
+            <strong>EEA, UK &amp; Switzerland (GDPR / UK GDPR):</strong> You have the right to request access to, correction of, erasure of, restriction of, or portability of personal data processed about you, as well as the right to withdraw cookie consent at any time without affecting prior lawful processing.
+          </li>
+          <li>
+            <strong>California Residents (CCPA / CPRA):</strong> You have the right to know what categories of data may be collected, request deletion of personal data, and opt out of the sale or sharing of personal information for cross-context behavioral advertising. <strong>Material Yardage does not sell personal information.</strong>
+          </li>
+          <li>
+            <strong>India (DPDP Act) &amp; International Visitors:</strong> You may contact the publisher at any time to request clarification, correction, or deletion of any direct email correspondence or inquiry details you have submitted.
+          </li>
+        </ul>
+      </section>
+
+      {/* Section 6: Children's Information */}
+      <section className="space-y-3 text-sm leading-relaxed text-slate-600">
+        <h2 className="text-lg font-bold text-slate-900">6. Children&apos;s Privacy</h2>
         <p>
-          Material Yardage does not knowingly collect Personal Identifiable Information from children under the age of 13. If you believe any such information was transmitted inadvertently, please contact us immediately so it can be promptly removed.
+          Material Yardage is a general-audience estimation and reference website and does not knowingly collect Personal Identifiable Information from children under 13 (or the applicable minimum age in your jurisdiction). If you believe such information was sent to us via email, please contact us so we can delete it promptly.
         </p>
       </section>
 
@@ -145,7 +191,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
           <strong>Published by:</strong> Siva Kumar U (India)
         </p>
         <p>
-          If you have questions about this Privacy Policy or wish to exercise your privacy rights, email{' '}
+          To ask questions about this Privacy Policy, request deletion of email correspondence, or exercise applicable privacy rights, email{' '}
           <a
             href="mailto:okezonne@gmail.com"
             className="font-mono font-semibold text-emerald-800 underline hover:text-emerald-950"

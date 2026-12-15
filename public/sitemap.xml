@@ -224,21 +224,6 @@
     <priority>0.85</priority>
   </url>
 
-  <!-- 28. GSC Indexed Guide Alias: Mulch Depth Guide -->
-  <url>
-    <loc>https://www.materialyardage.com/guides/mulch-depth-guide</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
-
-  <!-- 29. GSC Indexed Guide Alias: Paver Calculator Guide -->
-  <url>
-    <loc>https://www.materialyardage.com/guides/paver-calculator-guide</loc>
-    <lastmod>2026-12-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.80</priority>
-  </url>
 
   <!-- 30. GSC Indexed: About Page -->
   <url>

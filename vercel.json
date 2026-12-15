@@ -5,6 +5,18 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/guides/mulch-depth-guide",
+      "destination": "/guides/mulch-depth-and-coverage-guide",
+      "permanent": true
+    },
+    {
+      "source": "/guides/paver-calculator-guide",
+      "destination": "/guides/paver-patio-base-and-sand-depth-guide",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

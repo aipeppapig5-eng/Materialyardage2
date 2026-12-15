@@ -123,7 +123,7 @@ export const TermsOfServicePage: React.FC<TermsOfServicePageProps> = ({ onNaviga
       <section className="space-y-3 text-sm leading-relaxed text-slate-600">
         <h2 className="text-lg font-bold text-slate-900">5. Third-Party Links &amp; Advertising</h2>
         <p>
-          Material Yardage displays third-party advertisements (including Google AdSense) and references industry standards organizations. We do not control the content or pricing of external websites. Ad cookie practices are described in our{' '}
+          Material Yardage may display third-party advertisements (such as Google AdSense when enabled) and references industry standards organizations. We do not control the content or pricing of external websites. Ad cookie and consent practices are described in our{' '}
           <a
             href="/privacy-policy"
             onClick={(e) => handleLink(e, 'privacy', 'privacy-policy')}

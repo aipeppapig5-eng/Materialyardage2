@@ -290,7 +290,7 @@ export const CALCULATOR_IMAGES: Record<string, CalculatorImageMeta> = {
     badge: 'Screened Loam Soil',
     category: 'construction',
     materialTips: [
-      'Standard topsoil weighs roughly 1.15 tons (2,300 lbs) per cubic yard dry, or 1.30 tons damp.',
+      'Default screened loam density is 1.10 US tons (2,200 lbs) per cubic yard dry; delivered weight varies (~1.05–1.35 tons/yd³) with moisture, mineral composition, and compaction.',
       'Topdressing an existing lawn should stay at 0.25" to 0.5" so grass blades stay exposed.',
       '1 cubic yard equals 27 cubic feet and covers 108 sq ft at 3 inches deep.'
     ]

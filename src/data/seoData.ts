@@ -505,7 +505,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
     formula: {
       title: 'Topsoil Volume & Weight Formula',
       expression: 'Cubic Yards = [Area (sq ft) × (Depth (in) ÷ 12)] ÷ 27 × (1 + Compaction %)',
-      explanation: 'Screened loam weighs ~1.10 US tons (2,200 lbs) per cubic yard. One cubic yard equals ~36 bags of 40-lb topsoil (0.75 cu ft each).',
+      explanation: 'Screened loam defaults to 1.10 US tons (2,200 lbs) per cubic yard dry (~1.30 tonnes/m³). Actual delivered weight shifts (~1.05–1.35 tons/yd³) depending on moisture, clay/sand composition, and compaction. One cubic yard equals ~36 bags of 40-lb topsoil (0.75 cu ft each).',
     },
     workedExample: {
       title: 'Worked Example: 20 ft × 15 ft Lawn Grade @ 4" Topsoil',
@@ -526,7 +526,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
       },
       {
         question: 'How much does a cubic yard of topsoil weigh?',
-        answer: 'Dry screened loam topsoil weighs approximately 2,000 to 2,200 lbs (1.0 to 1.1 US tons) per cubic yard. Damp or clay-heavy topsoil can weigh up to 2,600 lbs (1.3 tons).',
+        answer: 'Our calculator uses a consistent default of 1.10 US tons (2,200 lbs) per cubic yard for loose, dry screened loam. Actual weight varies noticeably with moisture content, sand-to-clay composition, and compaction—damp or clay-rich loam commonly weighs 1.20 to 1.35 tons (2,400–2,700 lbs) per cubic yard.',
       },
     ],
   },

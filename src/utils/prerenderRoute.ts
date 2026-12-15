@@ -311,7 +311,7 @@ function renderRouteSpecificTradeBlock(routePath: string, gscRoute?: GSCIndexedR
             <tr><td>Crushed Limestone (#57)</td><td>1.40 US Tons (2,800 lbs)</td><td>1.66 Metric Tonnes</td><td>3"–6" (Drives &amp; Drains)</td></tr>
             <tr><td>Pea Gravel (3/8" Washed)</td><td>1.35 US Tons (2,700 lbs)</td><td>1.60 Metric Tonnes</td><td>2"–4" (Walkways &amp; Dog Runs)</td></tr>
             <tr><td>Decomposed Granite (DG)</td><td>1.50 US Tons (3,000 lbs)</td><td>1.78 Metric Tonnes</td><td>3"–4" (+15–20% compaction)</td></tr>
-            <tr><td>Screened Loam Topsoil</td><td>1.15 US Tons (2,300 lbs)</td><td>1.36 Metric Tonnes</td><td>2"–6" (Lawn &amp; Beds)</td></tr>
+            <tr><td>Screened Loam Topsoil</td><td>1.10 US Tons (2,200 lbs dry default; ~1.05–1.35 tons/yd³ w/ moisture &amp; compaction)</td><td>1.30 Metric Tonnes / m³</td><td>2"&ndash;6" (Lawn &amp; Beds)</td></tr>
             <tr><td>Shredded Hardwood Mulch</td><td>0.40 US Tons (800 lbs)</td><td>0.47 Metric Tonnes</td><td>2"–3" (Garden Beds)</td></tr>
             <tr><td>Washed Masonry Sand</td><td>1.35 US Tons (2,700 lbs)</td><td>1.60 Metric Tonnes</td><td>0.25"–1" (Leveling / Paver Bed)</td></tr>
           </tbody>
@@ -613,6 +613,27 @@ function renderGuideBody(
             : ''
         }
 
+        ${
+          guide.references && guide.references.length > 0
+            ? `
+          <section>
+            <h2>Sources &amp; Supporting References</h2>
+            <ul>
+              ${guide.references
+                .map(
+                  (ref) =>
+                    `<li><strong>${escapeHtml(ref.source)} — ${escapeHtml(ref.title)}:</strong> ${escapeHtml(ref.detail)}${
+                      ref.url
+                        ? ` (<a href="${escapeHtml(ref.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.url)}</a>)`
+                        : ''
+                    }</li>`
+                )
+                .join('\n              ')}
+            </ul>
+          </section>`
+            : ''
+        }
+
         ${relatedGuidesSection}
         ${renderRelatedLinksHtml(guide.category, `guides/${guide.slug}`)}
       </article>
@@ -743,18 +764,18 @@ function renderPrivacyBody(): string {
           { name: 'Privacy Policy', url: '/privacy-policy' },
         ])}
         <h1>Privacy Policy</h1>
-        <p>Last Updated: November 5, 2026 · Effective Date: January 1, 2026 · Published by Siva Kumar U (India)</p>
-        <p>At Material Yardage (https://www.materialyardage.com), published by Siva Kumar U (India), protecting visitor privacy is a foundational priority. This Privacy Policy details how browser storage, analytics, and ad partner cookies are used.</p>
-        <h2>1. Log Files &amp; Anonymous Analytics</h2>
-        <p>Material Yardage follows standard hosting log procedures and uses Google Analytics (GA4) to measure aggregate traffic trends. Information collected includes anonymized IP metrics, browser type, device viewport, date and time stamps, and referring pages. None of these metrics are linked to personally identifiable profiles.</p>
-        <h2>2. Cookies, LocalStorage &amp; Web Beacons</h2>
-        <p>Calculations run locally in your web browser without required registration. Browser storage is used to preserve selected measurement units (Imperial vs. Metric), cookie consent choices, and saved Bill of Materials (BOM) project items.</p>
-        <h2>3. Google DoubleClick DART Cookie &amp; Advertising Partners</h2>
-        <p>Google is a third-party vendor on our site and uses DART cookies to serve advertisements based on your visit to www.materialyardage.com and other websites. Visitors may choose to decline DART cookies by visiting the Google ad and content network Privacy Policy at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">https://policies.google.com/technologies/ads</a>.</p>
-        <h2>4. CCPA Privacy Rights (Do Not Sell My Personal Information)</h2>
-        <p>Under the CCPA, California consumers have the right to request disclosure of collected categories, request deletion of personal data, and opt out of data sales. Material Yardage does not sell consumer personal information.</p>
-        <h2>5. GDPR Data Protection Rights &amp; Children's Information</h2>
-        <p>European users retain full rights of access, rectification, erasure, restriction of processing, and data portability. Material Yardage does not knowingly collect Personal Identifiable Information from children under 13. For privacy inquiries, email <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a>.</p>
+        <p>Last Updated: December 15, 2026 · Effective Date: January 1, 2026 · Published by Siva Kumar U (India)</p>
+        <p>At Material Yardage (https://www.materialyardage.com), published by Siva Kumar U (India), protecting visitor privacy is a priority. This Privacy Policy explains local browser storage, analytics, optional advertising disclosures, and your privacy rights.</p>
+        <h2>1. Personal Data Collection &amp; Local Browser Storage</h2>
+        <p>Material Yardage requires no registration or user accounts. Calculations run locally in your web browser, and unit selections, consent preferences, and saved Bill of Materials (BOM) project items stay exclusively in browser localStorage on your device. Email messages sent to <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> are used solely to respond to inquiries and are never sold or shared for marketing.</p>
+        <h2>2. Google Analytics (GA4) &amp; Standard Hosting Logs</h2>
+        <p>Material Yardage uses Google Analytics 4 (Measurement ID G-08MTZ3F4Q1) and standard hosting logs to measure aggregate site reliability and calculator traffic trends, governed by Google Consent Mode v2 and your consent preferences.</p>
+        <h2>3. Google AdSense &amp; Third-Party Advertising Disclosures</h2>
+        <p>Material Yardage integrates Google AdSense publisher code (ca-pub-2650221548917155). Display ads only appear if and when AdSense is active and approved on this domain. When enabled and subject to your regional consent settings, Google and approved third-party vendors may use cookies or device identifiers to deliver and measure personalized or non-personalized advertising. Manage ad personalization via <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer">Google My Ad Center</a>, read <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Advertising &amp; Privacy Technologies</a>, or visit <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">optout.aboutads.info</a>.</p>
+        <h2>4. Consent Management &amp; Cookie Preferences</h2>
+        <p>Visitors can accept all cookies, keep essential local storage only, or customize Analytics and Advertising cookie permissions on first visit and at any time via the Cookie Settings control in the footer or browser settings.</p>
+        <h2>5. Applicable Privacy Rights (GDPR, CCPA/CPRA &amp; Regional Laws) &amp; Children's Privacy</h2>
+        <p>EEA, UK, and Swiss visitors retain rights of access, correction, erasure, restriction, portability, and consent withdrawal. California residents retain CCPA/CPRA rights to disclosure, deletion, and opting out of sale/sharing—Material Yardage does not sell personal information. Material Yardage does not knowingly collect Personal Identifiable Information from children under 13. For privacy inquiries, email <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a>.</p>
       </article>
     </main>
     ${renderFooter()}
@@ -771,7 +792,7 @@ function renderTermsBody(): string {
           { name: 'Terms of Service', url: '/terms-of-service' },
         ])}
         <h1>Terms of Service</h1>
-        <p>Last Updated: November 19, 2026 · Effective Date: January 1, 2026 · Published by Siva Kumar U (India)</p>
+        <p>Last Updated: December 15, 2026 · Effective Date: January 1, 2026 · Published by Siva Kumar U (India)</p>
         <p>Welcome to Material Yardage (https://www.materialyardage.com), published by Siva Kumar U (India). By accessing or using our online material calculators, 2D cutting planners, reference guides, Bill of Materials (BOM) exporter, or embeddable widgets, you agree to be bound by these Terms of Service.</p>
         <h2>1. Use of Calculators &amp; Tools</h2>
         <p>You may use Material Yardage calculators, unit converters, printable job specification sheets, and CSV BOM exports for personal DIY projects, residential remodeling, landscaping, textile workrooms, and commercial bid preparation. Automated scraping, server abuse, or fraudulent ad interaction is prohibited.</p>
@@ -780,7 +801,7 @@ function renderTermsBody(): string {
         <h2>3. Accuracy &amp; No Engineering Warranty</h2>
         <p>While formulas are calibrated against ASTM and ACI engineering references, all tools are provided &ldquo;AS IS&rdquo; without express or implied warranties. Always confirm final order quantities against local supplier specs and our <a href="/disclaimer">Engineering &amp; Estimation Disclaimer</a>.</p>
         <h2>4. Limitation of Liability &amp; Advertising</h2>
-        <p>Material Yardage, its publisher (Siva Kumar U), and contributors shall not be liable for surplus material costs, freight fees, or construction delays arising from calculation reliance. Third-party ad disclosures are detailed in our <a href="/privacy-policy">Privacy Policy</a>. Contact <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> for questions.</p>
+        <p>Material Yardage, its publisher (Siva Kumar U), and contributors shall not be liable for surplus material costs, freight fees, or construction delays arising from calculation reliance. Optional Google AdSense disclosures and consent controls are detailed in our <a href="/privacy-policy">Privacy Policy</a>. Contact <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> for questions.</p>
       </article>
     </main>
     ${renderFooter()}
@@ -797,7 +818,7 @@ function renderDisclaimerBody(): string {
           { name: 'Disclaimer', url: '/disclaimer' },
         ])}
         <h1>Disclaimer</h1>
-        <p>Last Updated: November 19, 2026 · Published by Siva Kumar U (India)</p>
+        <p>Last Updated: December 15, 2026 · Published by Siva Kumar U (India)</p>
         <p>All calculators, 2D cutting planners, volume-to-tonnage conversions, and instructional guides published on Material Yardage (https://www.materialyardage.com) are provided strictly for informational, budgeting, and preliminary project planning purposes.</p>
         <h2>1. Not Licensed Engineering Advice</h2>
         <p>Results for concrete slabs, footings, retaining walls, geogrid reinforcement, and fence post embeds do not replace site-specific soil testing, structural blueprints, or local building code inspections. Always consult a licensed structural engineer or building official for load-bearing structures.</p>
@@ -806,7 +827,7 @@ function renderDisclaimerBody(): string {
         <h2>3. Textile, Upholstery &amp; Wallpaper Tolerances</h2>
         <p>Our 2D fabric cutting diagrams assume accurate measurements of usable fabric width inside selvedges. Manufacturers may vary bolt width by ±0.5 to 1 inch, and natural fibers may shrink upon pre-washing.</p>
         <h2>4. Cost Estimates &amp; Advertising Disclosure</h2>
-        <p>Unit prices entered in the Bill of Materials are user-editable placeholders. Display advertisements served via Google AdSense are clearly separated from editorial formulas and have no influence over default engineering density presets. See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-of-service">Terms of Service</a>, or email <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> with formula feedback.</p>
+        <p>Unit prices entered in the Bill of Materials are user-editable placeholders. When Google AdSense advertising is active on this domain, advertisements are separated from editorial formulas and have no influence over default engineering density presets. See our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms-of-service">Terms of Service</a>, or email <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> with formula feedback.</p>
       </article>
     </main>
     ${renderFooter()}

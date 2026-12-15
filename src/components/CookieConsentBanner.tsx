@@ -141,7 +141,7 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
       </div>
 
       <p className="mt-2 text-xs text-slate-600 leading-relaxed">
-        We use essential browser storage for unit preferences and saved BOM projects, plus optional cookies for analytics and Google AdSense advertising. Read our{' '}
+        We use essential browser storage for unit preferences and saved BOM projects, plus optional cookies for Google Analytics and, when enabled, Google AdSense advertising. Read our{' '}
         <a
           href="/privacy-policy"
           onClick={(e) => {

@@ -877,6 +877,10 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         />
       </div>
 
+      <p className="text-[11px] text-slate-500 leading-relaxed -mt-2">
+        <strong>Weight Note:</strong> Estimates use a default dry-to-lightly-moist bulk density ({activeMaterial.tonsPerCuYd.toFixed(2)} US tons/yd³ for {activeMaterial.name}). Actual delivered weight varies with moisture content, sand/clay/organic composition, and compaction.
+      </p>
+
       {/* Coverage Depth Matrix Table */}
       <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs">
         <h3 className="text-sm font-bold text-slate-900 mb-1">

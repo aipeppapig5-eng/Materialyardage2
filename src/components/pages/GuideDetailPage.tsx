@@ -402,6 +402,35 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
           </section>
         )}
 
+        {/* Sources & Supporting References */}
+        {guide.references && guide.references.length > 0 && (
+          <section className="pt-6 border-t border-slate-200 space-y-3" aria-label="Supporting References">
+            <h2 className="text-base font-bold text-slate-900 tracking-tight">
+              Sources &amp; Supporting References
+            </h2>
+            <ul className="space-y-2.5 text-xs text-slate-600">
+              {guide.references.map((ref, idx) => (
+                <li key={idx} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+                  <div className="font-bold text-slate-900">
+                    {ref.source} — {ref.title}
+                  </div>
+                  <p className="leading-relaxed text-slate-600">{ref.detail}</p>
+                  {ref.url && (
+                    <a
+                      href={ref.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block font-mono text-[11px] text-emerald-800 underline hover:text-emerald-950 break-all"
+                    >
+                      {ref.url}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Bottom Tool CTA Card */}
         <div className="p-6 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">

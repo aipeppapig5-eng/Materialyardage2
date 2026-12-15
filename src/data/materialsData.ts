@@ -60,7 +60,7 @@ export const LANDSCAPE_MATERIALS: MaterialDensity[] = [
     category: 'soil',
     tonsPerCuYd: 1.10,
     tonnesPerCuM: 1.30,
-    description: 'Rich organic loam free of stones, ideal for lawn seeding and grade fill.',
+    description: 'Rich organic loam free of stones (~1.10 tons/yd³ default dry); actual weight varies from ~1.05 to 1.35 tons/yd³ with moisture, clay/sand composition, and compaction.',
     recommendedDepthInches: 4,
   },
   {
