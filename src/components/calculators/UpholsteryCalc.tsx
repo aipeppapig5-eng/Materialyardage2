@@ -137,7 +137,7 @@ export const UpholsteryCalc: React.FC<UpholsteryCalcProps> = ({
       <DynamicSEOPresets
         presetsTitle="Common Long-Tail Box Cushion Sizes"
         presets={presets}
-        canonicalPath="/upholstery-calculator"
+        canonicalPath="/upholstery-cushion-calculator"
         currentQuery={dynamicSEO?.queryString}
         currentSummary={dynamicSEO?.h1Context}
       />

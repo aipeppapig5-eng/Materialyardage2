@@ -54,7 +54,8 @@ export const AdSlot: React.FC<AdSlotProps> = ({
     if (!pushedRef.current) {
       pushedRef.current = true;
       try {
-        if (typeof window !== 'undefined' && window.adsbygoogle) {
+        if (typeof window !== 'undefined') {
+          window.adsbygoogle = window.adsbygoogle || [];
           window.adsbygoogle.push({});
         }
       } catch {
@@ -74,7 +75,7 @@ export const AdSlot: React.FC<AdSlotProps> = ({
 
   return (
     <div
-      className={`w-full text-center overflow-hidden ${isAdFilled ? 'my-6' : 'my-0'} ${className}`}
+      className={`w-full text-center overflow-hidden ${isAdFilled ? 'my-6' : 'my-0 h-0'} ${className}`}
       aria-hidden={!isAdFilled}
     >
       {isAdFilled && (

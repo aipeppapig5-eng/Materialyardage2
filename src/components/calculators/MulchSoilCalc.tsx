@@ -20,12 +20,14 @@ interface MulchSoilCalcProps {
   system: MeasurementSystem;
   onAddToBOM: (item: Omit<BOMItem, 'id' | 'timestamp'>) => void;
   initialSubType?: string;
+  routePath?: string;
 }
 
 export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
   system,
   onAddToBOM,
   initialSubType,
+  routePath,
 }) => {
   const initialParams = useMemo(() => readCalculatorQueryParams(), []);
   const defaultMaterialFromSubType =
@@ -84,9 +86,81 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
     return calculateMulch(areaSqFt, depthInches, activeMaterial.tonsPerCuYd, compactionPercent);
   }, [areaSqFt, depthInches, activeMaterial, compactionPercent]);
 
+  const subTypeConfig = useMemo(() => {
+    switch (initialSubType) {
+      case 'topsoil':
+        return {
+          seoKey: 'topsoil_calc',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/topsoil-calculator',
+          materialLabel: 'Topsoil',
+          calcType: 'Topsoil Calculator',
+          presetsTitle: 'Common Topsoil & Lawn Grading Projects',
+          previewTitle: 'Topsoil Area & Field Photo',
+          compareLabel: 'Compare Soil, Compost & Mulch',
+          bomButtonLabel: 'Add Topsoil to Project BOM',
+          selectLabel: 'Topsoil or Landscape Soil Blend (with typical bulk density)',
+          geometryTitle: 'Lawn or Garden Bed Dimensions',
+        };
+      case 'compost':
+        return {
+          seoKey: 'compost_calc',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/compost-calculator',
+          materialLabel: 'Compost',
+          calcType: 'Compost Calculator',
+          presetsTitle: 'Common Compost Topdressing & Bed Sizes',
+          previewTitle: 'Compost Bed & Field Photo',
+          compareLabel: 'Compare Compost, Topsoil & Mulch',
+          bomButtonLabel: 'Add Compost to Project BOM',
+          selectLabel: 'Compost or Organic Soil Blend (with typical bulk density)',
+          geometryTitle: 'Bed or Lawn Area Dimensions',
+        };
+      case 'fill_dirt':
+        return {
+          seoKey: 'fill_dirt',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/fill-dirt-calculator',
+          materialLabel: 'Fill Dirt',
+          calcType: 'Fill Dirt Calculator',
+          presetsTitle: 'Common Fill Dirt Grading & Backfill Sizes',
+          previewTitle: 'Grading Zone & Field Photo',
+          compareLabel: 'Compare Fill Dirt, Topsoil & Gravel',
+          bomButtonLabel: 'Add Fill Dirt to Project BOM',
+          selectLabel: 'Fill Dirt or Soil Type (with typical bulk density)',
+          geometryTitle: 'Excavation or Grading Dimensions',
+        };
+      case 'playground':
+        return {
+          seoKey: 'playground_mulch',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/playground-mulch-calculator',
+          materialLabel: 'Playground Mulch',
+          calcType: 'Playground Mulch Calculator',
+          presetsTitle: 'Common Playground Surfacing & Fall-Depth Sizes',
+          previewTitle: 'Playground Pit & Field Photo',
+          compareLabel: 'Compare Wood Chips, Rubber Mulch & Pea Gravel',
+          bomButtonLabel: 'Add Playground Mulch to Project BOM',
+          selectLabel: 'Playground Surfacing Type (with typical bulk density)',
+          geometryTitle: 'Playground Pit Dimensions',
+        };
+      default:
+        return {
+          seoKey: 'mulch_soil',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/mulch-calculator',
+          materialLabel: 'Mulch',
+          calcType: 'Mulch & Soil Calculator',
+          presetsTitle: 'Common Mulch Bed & Landscaping Sizes',
+          previewTitle: 'Bed Shape & Field Photo',
+          compareLabel: 'Compare Materials (Pine vs Cedar vs Topsoil)',
+          bomButtonLabel: 'Add Mulch to Project BOM',
+          selectLabel: 'Mulch or Soil Type (with typical bulk density)',
+          geometryTitle: 'Bed Geometry & Dimensions',
+        };
+    }
+  }, [initialSubType, routePath]);
+
   const dynamicSEO = useDynamicCalculatorSEO(
     {
       calculatorId: 'mulch_soil',
+      canonicalPathOverride: subTypeConfig.canonicalPath,
+      seoKeyOverride: subTypeConfig.seoKey,
       materialName: activeMaterial.name,
       shape,
       dim1,
@@ -101,63 +175,272 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
     { updateUrlQuery: true }
   );
 
-  const presets = [
-    {
-      label: '100 Sq Ft Flowerbed',
-      sublabel: '3" depth · 0.9 yd³',
-      active: shape === 'rectangle' && dim1 === 10 && dim2 === 10 && depthInches === 3,
-      onClick: () => {
-        setShape('rectangle');
-        setDim1(10);
-        setDim2(10);
-        setDepthInches(3);
+  const presets = useMemo(() => {
+    if (initialSubType === 'topsoil') {
+      return [
+        {
+          label: "4' × 8' Raised Bed",
+          sublabel: '8" depth · 0.8 yd³',
+          active: shape === 'rectangle' && dim1 === 8 && dim2 === 4 && depthInches === 8,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(8);
+            setDim2(4);
+            setDepthInches(8);
+          },
+        },
+        {
+          label: '100 Sq Ft Lawn Patch',
+          sublabel: '3" depth · 0.9 yd³',
+          active: shape === 'rectangle' && dim1 === 10 && dim2 === 10 && depthInches === 3,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(10);
+            setDim2(10);
+            setDepthInches(3);
+          },
+        },
+        {
+          label: '300 Sq Ft Garden Bed',
+          sublabel: '4" depth · 3.7 yd³',
+          active: shape === 'rectangle' && dim1 === 20 && dim2 === 15 && depthInches === 4,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(20);
+            setDim2(15);
+            setDepthInches(4);
+          },
+        },
+        {
+          label: '500 Sq Ft Topdress',
+          sublabel: '2" depth · 3.1 yd³',
+          active: shape === 'rectangle' && dim1 === 25 && dim2 === 20 && depthInches === 2,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(25);
+            setDim2(20);
+            setDepthInches(2);
+          },
+        },
+        {
+          label: '1,000 Sq Ft Yard Grade',
+          sublabel: '4" depth · 12.3 yd³',
+          active: shape === 'rectangle' && dim1 === 50 && dim2 === 20 && depthInches === 4,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(50);
+            setDim2(20);
+            setDepthInches(4);
+          },
+        },
+      ];
+    }
+
+    if (initialSubType === 'compost') {
+      return [
+        {
+          label: '500 Sq Ft Lawn Topdress',
+          sublabel: '0.5" depth · 0.8 yd³',
+          active: shape === 'rectangle' && dim1 === 25 && dim2 === 20 && depthInches === 0.5,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(25);
+            setDim2(20);
+            setDepthInches(0.5);
+          },
+        },
+        {
+          label: "4' × 8' Bed Amendment",
+          sublabel: '3" depth · 0.3 yd³',
+          active: shape === 'rectangle' && dim1 === 8 && dim2 === 4 && depthInches === 3,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(8);
+            setDim2(4);
+            setDepthInches(3);
+          },
+        },
+        {
+          label: '300 Sq Ft Veggie Plot',
+          sublabel: '2" depth · 1.9 yd³',
+          active: shape === 'rectangle' && dim1 === 20 && dim2 === 15 && depthInches === 2,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(20);
+            setDim2(15);
+            setDepthInches(2);
+          },
+        },
+        {
+          label: '1,000 Sq Ft Turf Aerate',
+          sublabel: '0.5" depth · 1.5 yd³',
+          active: shape === 'rectangle' && dim1 === 50 && dim2 === 20 && depthInches === 0.5,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(50);
+            setDim2(20);
+            setDepthInches(0.5);
+          },
+        },
+      ];
+    }
+
+    if (initialSubType === 'fill_dirt') {
+      return [
+        {
+          label: "10' × 10' Low Spot Fill",
+          sublabel: '6" depth · 1.9 yd³',
+          active: shape === 'rectangle' && dim1 === 10 && dim2 === 10 && depthInches === 6,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(10);
+            setDim2(10);
+            setDepthInches(6);
+          },
+        },
+        {
+          label: "20' × 15' Lawn Regrade",
+          sublabel: '6" depth · 5.6 yd³',
+          active: shape === 'rectangle' && dim1 === 20 && dim2 === 15 && depthInches === 6,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(20);
+            setDim2(15);
+            setDepthInches(6);
+          },
+        },
+        {
+          label: "20' × 20' Pool Backfill",
+          sublabel: '12" depth · 14.8 yd³',
+          active: shape === 'rectangle' && dim1 === 20 && dim2 === 20 && depthInches === 12,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(20);
+            setDim2(20);
+            setDepthInches(12);
+          },
+        },
+        {
+          label: "50' × 10' Trench Fill",
+          sublabel: '8" depth · 12.3 yd³',
+          active: shape === 'rectangle' && dim1 === 50 && dim2 === 10 && depthInches === 8,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(50);
+            setDim2(10);
+            setDepthInches(8);
+          },
+        },
+      ];
+    }
+
+    if (initialSubType === 'playground') {
+      return [
+        {
+          label: "12' × 12' Swing Pit",
+          sublabel: '9" depth · 4.0 yd³',
+          active: shape === 'rectangle' && dim1 === 12 && dim2 === 12 && depthInches === 9,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(12);
+            setDim2(12);
+            setDepthInches(9);
+          },
+        },
+        {
+          label: "20' × 15' Backyard Play",
+          sublabel: '9" depth · 8.3 yd³',
+          active: shape === 'rectangle' && dim1 === 20 && dim2 === 15 && depthInches === 9,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(20);
+            setDim2(15);
+            setDepthInches(9);
+          },
+        },
+        {
+          label: "20' × 20' Tall Fall Zone",
+          sublabel: '12" depth · 14.8 yd³',
+          active: shape === 'rectangle' && dim1 === 20 && dim2 === 20 && depthInches === 12,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(20);
+            setDim2(20);
+            setDepthInches(12);
+          },
+        },
+        {
+          label: "30' × 20' Park Zone",
+          sublabel: '9" depth · 16.7 yd³',
+          active: shape === 'rectangle' && dim1 === 30 && dim2 === 20 && depthInches === 9,
+          onClick: () => {
+            setShape('rectangle');
+            setDim1(30);
+            setDim2(20);
+            setDepthInches(9);
+          },
+        },
+      ];
+    }
+
+    return [
+      {
+        label: '100 Sq Ft Flowerbed',
+        sublabel: '3" depth · 0.9 yd³',
+        active: shape === 'rectangle' && dim1 === 10 && dim2 === 10 && depthInches === 3,
+        onClick: () => {
+          setShape('rectangle');
+          setDim1(10);
+          setDim2(10);
+          setDepthInches(3);
+        },
       },
-    },
-    {
-      label: '250 Sq Ft Island Bed',
-      sublabel: '3" depth · 2.3 yd³',
-      active: shape === 'rectangle' && dim1 === 25 && dim2 === 10 && depthInches === 3,
-      onClick: () => {
-        setShape('rectangle');
-        setDim1(25);
-        setDim2(10);
-        setDepthInches(3);
+      {
+        label: '250 Sq Ft Island Bed',
+        sublabel: '3" depth · 2.3 yd³',
+        active: shape === 'rectangle' && dim1 === 25 && dim2 === 10 && depthInches === 3,
+        onClick: () => {
+          setShape('rectangle');
+          setDim1(25);
+          setDim2(10);
+          setDepthInches(3);
+        },
       },
-    },
-    {
-      label: '500 Sq Ft Yard Border',
-      sublabel: '3" depth · 4.6 yd³',
-      active: shape === 'rectangle' && dim1 === 50 && dim2 === 10 && depthInches === 3,
-      onClick: () => {
-        setShape('rectangle');
-        setDim1(50);
-        setDim2(10);
-        setDepthInches(3);
+      {
+        label: '500 Sq Ft Yard Border',
+        sublabel: '3" depth · 4.6 yd³',
+        active: shape === 'rectangle' && dim1 === 50 && dim2 === 10 && depthInches === 3,
+        onClick: () => {
+          setShape('rectangle');
+          setDim1(50);
+          setDim2(10);
+          setDepthInches(3);
+        },
       },
-    },
-    {
-      label: '1,000 Sq Ft Landscape',
-      sublabel: '2" depth · 6.2 yd³',
-      active: shape === 'rectangle' && dim1 === 50 && dim2 === 20 && depthInches === 2,
-      onClick: () => {
-        setShape('rectangle');
-        setDim1(50);
-        setDim2(20);
-        setDepthInches(2);
+      {
+        label: '1,000 Sq Ft Landscape',
+        sublabel: '2" depth · 6.2 yd³',
+        active: shape === 'rectangle' && dim1 === 50 && dim2 === 20 && depthInches === 2,
+        onClick: () => {
+          setShape('rectangle');
+          setDim1(50);
+          setDim2(20);
+          setDepthInches(2);
+        },
       },
-    },
-    {
-      label: '14 Ft Tree Ring Bed',
-      sublabel: 'Outer Ø 14\', Inner Ø 4\'',
-      active: shape === 'ring' && dim1 === 14 && dim2 === 4,
-      onClick: () => {
-        setShape('ring');
-        setDim1(14);
-        setDim2(4);
-        setDepthInches(3);
+      {
+        label: '14 Ft Tree Ring Bed',
+        sublabel: "Outer Ø 14', Inner Ø 4'",
+        active: shape === 'ring' && dim1 === 14 && dim2 === 4,
+        onClick: () => {
+          setShape('ring');
+          setDim1(14);
+          setDim2(4);
+          setDepthInches(3);
+        },
       },
-    },
-  ];
+    ];
+  }, [initialSubType, shape, dim1, dim2, depthInches]);
 
   const coverageMatrix = useMemo(() => {
     return generateCoverageMatrix(areaSqFt, activeMaterial.tonsPerCuYd);
@@ -167,7 +450,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
     onAddToBOM({
       name: `${activeMaterial.name} (${areaSqFt.toFixed(0)} sq ft @ ${depthInches}" depth)`,
       category: 'construction',
-      calculatorType: 'Mulch & Soil Calculator',
+      calculatorType: subTypeConfig.calcType,
       primaryQuantity: Number(res.volumeCuYd.toFixed(2)),
       primaryUnit: 'cu yards',
       secondarySummary: `${res.bags2CuFt} bags (2 cu ft) · ${res.weightTons.toFixed(2)} tons · ${res.volumeCuM.toFixed(2)} m³`,
@@ -179,9 +462,9 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
   return (
     <div className="space-y-6">
       <DynamicSEOPresets
-        presetsTitle="Common Long-Tail Mulch & Soil Projects"
+        presetsTitle={subTypeConfig.presetsTitle}
         presets={presets}
-        canonicalPath="/mulch-calculator"
+        canonicalPath={subTypeConfig.canonicalPath}
         currentQuery={dynamicSEO?.queryString}
         currentSummary={dynamicSEO?.h1Context}
       />
@@ -192,7 +475,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
               <h2 className="text-base font-bold text-slate-900 tracking-tight">
-                Bed Geometry &amp; Dimensions
+                {subTypeConfig.geometryTitle}
               </h2>
               <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
                 {[
@@ -364,12 +647,40 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
             {/* Quick Depth Presets */}
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs text-slate-500 font-medium">Standard Depths:</span>
-              {[
-                { d: 2, label: '2" Top Dressing' },
-                { d: 3, label: '3" Standard Beds' },
-                { d: 4, label: '4" Weed Barrier' },
-                { d: 6, label: '6" Playground/Fill' },
-              ].map(dp => (
+              {(initialSubType === 'topsoil'
+                ? [
+                    { d: 1, label: '1" Topdress' },
+                    { d: 2, label: '2" Lawn Seed' },
+                    { d: 4, label: '4" Garden Bed' },
+                    { d: 6, label: '6" Deep Regrade' },
+                  ]
+                : initialSubType === 'compost'
+                ? [
+                    { d: 0.5, label: '0.5" Lawn Topdress' },
+                    { d: 1, label: '1" Soil Boost' },
+                    { d: 2, label: '2" Bed Blend' },
+                    { d: 3, label: '3" Heavy Amendment' },
+                  ]
+                : initialSubType === 'fill_dirt'
+                ? [
+                    { d: 4, label: '4" Light Grade' },
+                    { d: 6, label: '6" Standard Lift' },
+                    { d: 8, label: '8" Trench Fill' },
+                    { d: 12, label: '12" Deep Backfill' },
+                  ]
+                : initialSubType === 'playground'
+                ? [
+                    { d: 6, label: '6" (4 ft fall)' },
+                    { d: 9, label: '9" (7 ft fall)' },
+                    { d: 12, label: '12" (10 ft fall)' },
+                  ]
+                : [
+                    { d: 2, label: '2" Top Dressing' },
+                    { d: 3, label: '3" Standard Beds' },
+                    { d: 4, label: '4" Weed Barrier' },
+                    { d: 6, label: '6" Deep Cover' },
+                  ]
+              ).map(dp => (
                 <button
                   key={dp.d}
                   type="button"
@@ -390,7 +701,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
             <div className="sm:col-span-2">
               <label className="block text-xs font-medium text-slate-700 mb-1">
-                Mulch or Soil Type (with typical bulk density)
+                {subTypeConfig.selectLabel}
               </label>
               <select
                 value={selectedMaterialId}
@@ -431,18 +742,8 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 shadow-2xs flex flex-col justify-between gap-4">
           <div className="space-y-4">
             <ProjectPhotoPreview
-              calculatorId={
-                initialSubType === 'topsoil'
-                  ? 'topsoil_calc'
-                  : initialSubType === 'compost'
-                  ? 'compost_calc'
-                  : initialSubType === 'fill_dirt'
-                  ? 'fill_dirt'
-                  : initialSubType === 'playground'
-                  ? 'playground_mulch'
-                  : 'mulch_soil'
-              }
-              title="Bed Shape & Field Photo"
+              calculatorId={subTypeConfig.seoKey}
+              title={subTypeConfig.previewTitle}
               metricsOverlay={{
                 primaryValue: `${res.volumeCuYd.toFixed(2)} yd³`,
                 primaryLabel: 'Required Volume',
@@ -536,7 +837,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
               title="Compare Pine Bark vs Cedar vs Topsoil costs & volume adjustments"
             >
               <Scale className="w-3.5 h-3.5 text-emerald-700" />
-              <span>Compare Materials (Pine vs Cedar vs Topsoil)</span>
+              <span>{subTypeConfig.compareLabel}</span>
             </button>
 
             <button
@@ -545,7 +846,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
               className={CALC_PRIMARY_BTN_CLASS}
             >
               <ShoppingCart className="w-3.5 h-3.5" />
-              <span>Add Mulch to Project BOM</span>
+              <span>{subTypeConfig.bomButtonLabel}</span>
             </button>
           </div>
         </div>

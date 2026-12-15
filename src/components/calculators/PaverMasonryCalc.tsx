@@ -18,11 +18,13 @@ interface PaverMasonryCalcProps {
   system: MeasurementSystem;
   onAddToBOM: (item: Omit<BOMItem, 'id' | 'timestamp'>) => void;
   initialSubType?: string;
+  routePath?: string;
 }
 
 export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
   onAddToBOM,
   initialSubType,
+  routePath,
 }) => {
   const initialParams = useMemo(() => readCalculatorQueryParams(), []);
   const isMasonrySubType = initialSubType === 'mortar' || initialSubType === 'cmu' || initialSubType === 'brick';
@@ -78,9 +80,26 @@ export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
     return calculateMasonry(wallLength, wallHeight, masonryType, masonryWaste);
   }, [wallLength, wallHeight, masonryType, masonryWaste]);
 
+  const resolvedCanonicalPath = routePath
+    ? `/${routePath.replace(/^\/+|\/+$/g, '')}`
+    : initialSubType === 'paver_base'
+    ? '/paver-base-calculator'
+    : activeTab === 'masonry'
+    ? '/masonry/block'
+    : '/paving/paver';
+
+  const resolvedSeoKey =
+    initialSubType === 'paver_base'
+      ? 'paver_base'
+      : activeTab === 'masonry'
+      ? 'paver_masonry'
+      : 'paver_masonry';
+
   const dynamicSEO = useDynamicCalculatorSEO(
     {
       calculatorId: 'paver_masonry',
+      canonicalPathOverride: resolvedCanonicalPath,
+      seoKeyOverride: resolvedSeoKey,
       subType: activeTab,
       patioLength,
       patioWidth,
@@ -182,9 +201,15 @@ export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
   return (
     <div className="space-y-6">
       <DynamicSEOPresets
-        presetsTitle="Common Long-Tail Paver & Wall Sizes"
+        presetsTitle={
+          initialSubType === 'paver_base'
+            ? 'Common Paver Patio & Sub-Base Sizes'
+            : activeTab === 'masonry'
+            ? 'Common CMU Block & Brick Wall Sizes'
+            : 'Common Paver Patio & Wall Sizes'
+        }
         presets={presets}
-        canonicalPath="/paver-calculator"
+        canonicalPath={resolvedCanonicalPath}
         currentQuery={dynamicSEO?.queryString}
         currentSummary={dynamicSEO?.h1Context}
       />

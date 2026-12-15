@@ -123,7 +123,7 @@ export const QuiltBackingCalc: React.FC<QuiltBackingCalcProps> = ({
       <DynamicSEOPresets
         presetsTitle="Standard Quilt Size Dimensions"
         presets={presets}
-        canonicalPath="/quilt-backing-calculator"
+        canonicalPath="/quilt-backing-binding-calculator"
         currentQuery={dynamicSEO?.queryString}
         currentSummary={dynamicSEO?.h1Context}
       />

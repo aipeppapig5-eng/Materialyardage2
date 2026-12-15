@@ -118,13 +118,20 @@ export const FabricCutVisualizer: React.FC<FabricCutVisualizerProps> = ({
       </div>
 
       {/* SVG Canvas Viewport */}
-      <div className="relative overflow-auto max-h-[520px] bg-slate-900/5 p-4 flex justify-center">
-        <div style={{ transform: `scale(${zoom})`, transformOrigin: 'top center', transition: 'transform 0.15s ease' }}>
+      <div className="relative overflow-auto max-h-[520px] bg-slate-900/5 p-3 sm:p-4 flex justify-center">
+        <div
+          style={{
+            width: zoom === 1 ? '100%' : `${svgWidth * 3.8 * zoom}px`,
+            maxWidth: zoom === 1 ? `${svgWidth * 3.8}px` : 'none',
+          }}
+        >
           <svg
-            width={svgWidth * 3.8}
-            height={svgHeight * 3.8}
             viewBox={`0 0 ${svgWidth} ${svgHeight}`}
-            className="drop-shadow-sm select-none"
+            style={{
+              width: '100%',
+              height: 'auto',
+            }}
+            className="drop-shadow-sm select-none block"
           >
             <defs>
               {/* Pattern for offcut waste material */}
@@ -254,6 +261,7 @@ export const FabricCutVisualizer: React.FC<FabricCutVisualizerProps> = ({
                   key={piece.pieceId}
                   onMouseEnter={() => setHoveredPiece(piece)}
                   onMouseLeave={() => setHoveredPiece(null)}
+                  onClick={() => setHoveredPiece(prev => (prev?.pieceId === piece.pieceId ? null : piece))}
                   className="cursor-pointer transition-all duration-100"
                 >
                   <rect
@@ -306,28 +314,28 @@ export const FabricCutVisualizer: React.FC<FabricCutVisualizerProps> = ({
       </div>
 
       {/* Piece Tooltip / Info Bar */}
-      <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between text-xs text-slate-600 min-h-[36px]">
+      <div className="px-4 py-2 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 min-h-[36px]">
         {hoveredPiece ? (
-          <div className="flex items-center gap-3">
-            <span className="inline-block w-3 h-3 rounded-xs" style={{ backgroundColor: hoveredPiece.color }} />
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+            <span className="inline-block w-3 h-3 rounded-xs shrink-0" style={{ backgroundColor: hoveredPiece.color }} />
             <span className="font-semibold text-slate-900">{hoveredPiece.label}</span>
             <span className="text-slate-400">·</span>
             <span className="font-mono tabular-nums">
-              Width: {hoveredPiece.width}{units} | Length: {hoveredPiece.height}{units}
+              {hoveredPiece.width}{units} × {hoveredPiece.height}{units}
             </span>
             {hoveredPiece.rotated && (
               <span className="text-amber-700 bg-amber-100/80 px-1.5 py-0.5 rounded text-[10px] font-medium">
                 Rotated 90°
               </span>
             )}
-            <span className="text-slate-400">·</span>
-            <span className="text-slate-500 font-mono">
+            <span className="text-slate-400 hidden sm:inline">·</span>
+            <span className="text-slate-500 font-mono hidden sm:inline">
               Position: ({hoveredPiece.x.toFixed(1)}, {hoveredPiece.y.toFixed(1)})
             </span>
           </div>
         ) : (
           <span className="text-slate-500">
-            Hover over any cut piece in the diagram to inspect its exact cut dimensions and orientation.
+            Hover or tap any cut piece in the diagram to inspect its exact dimensions and orientation.
           </span>
         )}
         <div className="flex items-center gap-3">

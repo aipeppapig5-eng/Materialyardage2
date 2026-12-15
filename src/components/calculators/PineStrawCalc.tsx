@@ -5,7 +5,7 @@ import { ShoppingCart } from 'lucide-react';
 import { DynamicSEOPresets } from '../DynamicSEOPresets';
 import { ProjectPhotoPreview } from '../ProjectPhotoPreview';
 import { VisualShapePreview } from '../VisualShapePreview';
-import { readCalculatorQueryParams } from '../../utils/dynamicSEO';
+import { readCalculatorQueryParams, useDynamicCalculatorSEO } from '../../utils/dynamicSEO';
 import {
   CALC_INPUT_CLASS,
   CALC_SELECT_CLASS,
@@ -78,6 +78,19 @@ export const PineStrawCalc: React.FC<PineStrawCalcProps> = ({
     },
   ];
 
+  const dynamicSEO = useDynamicCalculatorSEO(
+    {
+      calculatorId: 'pine_straw',
+      areaSqFt,
+      depthInches,
+      baleType,
+      totalBales: res.totalBales,
+      totalWeightLbs: res.totalWeightLbs,
+      unitPrice: pricePerBale,
+    },
+    { updateUrlQuery: true }
+  );
+
   const handleAddToBOM = () => {
     onAddToBOM({
       name: `Pine Straw (${baleType === 'longleaf_jumbo' ? 'Longleaf Jumbo' : 'Standard Square'} Bales)`,
@@ -97,6 +110,7 @@ export const PineStrawCalc: React.FC<PineStrawCalcProps> = ({
         presetsTitle="Common Pine Needle Bed Presets"
         presets={presets}
         canonicalPath="/pine-straw-calculator"
+        currentQuery={dynamicSEO?.queryString}
         currentSummary={`${areaSqFt.toFixed(0)} sq ft = ${res.totalBales} Bales`}
       />
 

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { BOMItem } from '../types';
-import { X, Trash2, Printer, Download, Copy, Check, ShoppingBag, FileDown, Scale, TrendingUp, TrendingDown, Layers, Weight, Sparkles, ArrowRight, FolderKanban } from 'lucide-react';
+import { X, Trash2, Printer, Download, Copy, Check, ShoppingBag, FileDown, Scale, ArrowRight, FolderKanban } from 'lucide-react';
 import { generateBOMPDF } from '../utils/pdfGenerator';
-import { MATERIAL_COMPARISONS, MaterialComparisonOption, calculateMaterialComparisonMetrics } from '../data/materialComparisonData';
+import { MATERIAL_COMPARISONS } from '../data/materialComparisonData';
 
 interface ProjectBOMModalProps {
   isOpen: boolean;
@@ -117,47 +117,51 @@ export const ProjectBOMModal: React.FC<ProjectBOMModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in duration-150">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-emerald-100 text-emerald-800 rounded-lg">
+        <div className="px-4 sm:px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50/80">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <div className="p-2 bg-emerald-100 text-emerald-800 rounded-lg shrink-0">
               <ShoppingBag className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0 flex-1">
               <input
                 type="text"
                 value={projectName}
                 onChange={e => setProjectName(e.target.value)}
-                className="text-base font-bold text-slate-900 bg-transparent border-b border-dashed border-slate-300 hover:border-slate-500 focus:border-emerald-600 focus:outline-hidden pb-0.5"
+                className="w-full text-sm sm:text-base font-bold text-slate-900 bg-transparent border-b border-dashed border-slate-300 hover:border-slate-500 focus:border-emerald-600 focus:outline-hidden pb-0.5"
               />
-              <p className="text-xs text-slate-500">
-                Consolidated Bill of Materials, supplier order quantities & cost breakdown
+              <p className="text-xs text-slate-500 truncate">
+                Consolidated Bill of Materials &amp; cost breakdown
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             {onOpenProjectManager && (
               <button
+                type="button"
                 onClick={onOpenProjectManager}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white border border-slate-300 text-slate-800 rounded-lg hover:bg-slate-50 transition-colors shadow-2xs"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold bg-white border border-slate-300 text-slate-800 rounded-lg hover:bg-slate-50 transition-colors shadow-2xs cursor-pointer"
                 title="Manage projects, templates, and backups"
               >
                 <FolderKanban className="w-3.5 h-3.5 text-emerald-700" />
-                <span>Projects</span>
+                <span className="hidden sm:inline">Projects</span>
               </button>
             )}
             {onOpenComparisonModal && (
               <button
+                type="button"
                 onClick={() => onOpenComparisonModal()}
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-lg hover:bg-emerald-100 transition-colors shadow-2xs"
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-xs font-semibold bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-lg hover:bg-emerald-100 transition-colors shadow-2xs cursor-pointer"
                 title="Open side-by-side Material Comparison tool"
               >
                 <Scale className="w-3.5 h-3.5 text-emerald-700" />
-                <span>Compare Materials</span>
+                <span className="hidden sm:inline">Compare Materials</span>
               </button>
             )}
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-lg transition-colors"
+              aria-label="Close BOM modal"
+              className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-lg transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -165,7 +169,7 @@ export const ProjectBOMModal: React.FC<ProjectBOMModalProps> = ({
         </div>
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-6 flex-1">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-6 flex-1">
           {items.length === 0 ? (
             <div className="text-center py-12 px-4 space-y-3">
               <div className="w-12 h-12 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto">
@@ -179,8 +183,8 @@ export const ProjectBOMModal: React.FC<ProjectBOMModalProps> = ({
           ) : (
             <>
               {/* Item List Table with Inline Material Comparison */}
-              <div className="border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
-                <table className="w-full text-xs text-left">
+              <div className="border border-slate-200 rounded-xl overflow-x-auto shadow-2xs">
+                <table className="w-full min-w-[560px] text-xs text-left">
                   <thead className="bg-slate-50 text-slate-600 border-b border-slate-200 font-semibold">
                     <tr>
                       <th className="py-2.5 px-3">Item & Category</th>

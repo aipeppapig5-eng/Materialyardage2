@@ -307,7 +307,7 @@ export const CALCULATOR_IMAGES: Record<string, CalculatorImageMeta> = {
     materialTips: [
       'Topdress lawns with 0.25" to 0.5" of screened fine compost after core aeration.',
       'Blend 20% to 30% compost into native garden soil rather than planting in 100% pure compost.',
-      'Finished compost weighs approximately 0.75 to 0.85 US tons per cubic yard.'
+      'Finished compost weighs approximately 0.55 to 0.75 US tons per cubic yard (1,100–1,500 lbs depending on moisture).'
     ]
   },
   fill_dirt: {

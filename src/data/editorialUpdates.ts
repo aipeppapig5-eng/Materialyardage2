@@ -8,6 +8,14 @@ export interface EditorialUpdateItem {
 
 export const EDITORIAL_UPDATES: EditorialUpdateItem[] = [
   {
+    date: 'December 15, 2026',
+    isoDate: '2026-12-15',
+    category: '5-Cluster Editorial Audit',
+    title: '27-Guide Content Cluster Expansion, Worked Math & Technical Fact-Check',
+    summary:
+      'Expanded the Guides Library to 27 structured tutorials organized into five topic clusters (Soil & Lawns, Mulch & Landscaping, Concrete & Masonry, Gravel & Drainage, and Fabric & Decor) with H1–H3 subheadings, worked calculations, ASTM/ACI math verification, companion calculator links, and 1024×572 image SEO metadata.',
+  },
+  {
     date: 'December 14, 2026',
     isoDate: '2026-12-14',
     category: 'Guides & Technical SEO',

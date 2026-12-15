@@ -8,6 +8,20 @@ interface PDFEstimateData {
   taxRatePercent: number;
 }
 
+/**
+ * Standard built-in PDF Helvetica uses Latin-1/WinAnsi single-byte mapping.
+ * Normalize common Unicode punctuation (> 0xFF) so jsPDF never emits garbled glyphs.
+ */
+function sanitizePdfText(text: string): string {
+  return String(text || '')
+    .replace(/\u2022/g, '-') // bullet
+    .replace(/[\u2013\u2014]/g, '-') // en/em dash
+    .replace(/[\u2018\u2019]/g, "'") // smart single quotes
+    .replace(/[\u201C\u201D]/g, '"') // smart double quotes
+    .replace(/\u2026/g, '...') // ellipsis
+    .replace(/[^\x00-\xFF]/g, '');
+}
+
 export function generateBOMPDF({
   projectName,
   items,
@@ -25,13 +39,11 @@ export function generateBOMPDF({
   const margin = 40;
   const contentWidth = pageWidth - margin * 2;
 
-  // Colors
-  const emeraldPrimary = [6, 95, 70]; // #065f46
-  const emeraldLight = [236, 253, 245]; // #ecfdf5
-  const slate900 = [15, 23, 42]; // #0f172a
-  const slate600 = [71, 85, 105]; // #475569
-  const slate400 = [148, 163, 184]; // #94a3b8
-  const tableHeaderBg = [15, 23, 42]; // #0f172a
+  const emeraldPrimary = [6, 95, 70] as const; // #065f46
+  const slate900 = [15, 23, 42] as const; // #0f172a
+  const slate600 = [71, 85, 105] as const; // #475569
+  const slate400 = [148, 163, 184] as const; // #94a3b8
+  const tableHeaderBg = [15, 23, 42] as const; // #0f172a
 
   let currentY = 0;
 
@@ -39,7 +51,6 @@ export function generateBOMPDF({
   doc.setFillColor(emeraldPrimary[0], emeraldPrimary[1], emeraldPrimary[2]);
   doc.rect(0, 0, pageWidth, 90, 'F');
 
-  // Brand Name
   doc.setTextColor(255, 255, 255);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(22);
@@ -51,7 +62,6 @@ export function generateBOMPDF({
   doc.text('Professional Material Estimation & Project Bill of Materials', margin, 58);
   doc.text('www.materialyardage.com', margin, 70);
 
-  // Estimate badge on right
   const dateStr = new Date().toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'short',
@@ -80,20 +90,19 @@ export function generateBOMPDF({
   doc.setTextColor(slate900[0], slate900[1], slate900[2]);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(13);
-  doc.text(projectName || 'Project Material Estimate', margin + 14, currentY + 22);
+  doc.text(sanitizePdfText(projectName || 'Project Material Estimate'), margin + 14, currentY + 22);
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9);
   doc.setTextColor(slate600[0], slate600[1], slate600[2]);
   doc.text(
-    `Total Line Items: ${items.length} · Pricing basis: Delivered / Jobsite Quote`,
+    sanitizePdfText(`Total Line Items: ${items.length} · Pricing basis: Delivered / Jobsite Quote`),
     margin + 14,
     currentY + 38
   );
 
   currentY += 75;
 
-  // 3. Table Column Headers
   const colX = {
     idx: margin + 8,
     desc: margin + 30,
@@ -102,20 +111,25 @@ export function generateBOMPDF({
     subtotal: margin + contentWidth - 14,
   };
 
-  doc.setFillColor(tableHeaderBg[0], tableHeaderBg[1], tableHeaderBg[2]);
-  doc.rect(margin, currentY, contentWidth, 24, 'F');
+  const drawTableHeader = () => {
+    doc.setFillColor(tableHeaderBg[0], tableHeaderBg[1], tableHeaderBg[2]);
+    doc.rect(margin, currentY, contentWidth, 24, 'F');
 
-  doc.setTextColor(255, 255, 255);
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
 
-  doc.text('#', colX.idx, currentY + 16);
-  doc.text('Item Description & Details', colX.desc, currentY + 16);
-  doc.text('Quantity', colX.qty, currentY + 16);
-  doc.text('Unit Price', colX.price, currentY + 16);
-  doc.text('Total ($)', colX.subtotal, currentY + 16, { align: 'right' });
+    doc.text('#', colX.idx, currentY + 16);
+    doc.text('Item Description & Details', colX.desc, currentY + 16);
+    doc.text('Quantity', colX.qty, currentY + 16);
+    doc.text('Unit Price', colX.price, currentY + 16);
+    doc.text('Total ($)', colX.subtotal, currentY + 16, { align: 'right' });
 
-  currentY += 24;
+    currentY += 24;
+  };
+
+  // 3. Table Column Headers
+  drawTableHeader();
 
   // 4. Item Rows
   doc.setFont('helvetica', 'normal');
@@ -129,13 +143,14 @@ export function generateBOMPDF({
 
     const rowHeight = item.notes || item.secondarySummary ? 32 : 24;
 
-    // Check if new page is needed
-    if (currentY + rowHeight > pageHeight - 160) {
+    if (currentY + rowHeight > pageHeight - 70) {
       doc.addPage();
-      currentY = 40;
+      currentY = 44;
+      drawTableHeader();
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
     }
 
-    // Zebra striping
     if (idx % 2 === 0) {
       doc.setFillColor(255, 255, 255);
     } else {
@@ -143,41 +158,34 @@ export function generateBOMPDF({
     }
     doc.rect(margin, currentY, contentWidth, rowHeight, 'F');
 
-    // Bottom row border line
     doc.setDrawColor(241, 245, 249);
     doc.line(margin, currentY + rowHeight, margin + contentWidth, currentY + rowHeight);
 
-    // Index
     doc.setTextColor(slate400[0], slate400[1], slate400[2]);
     doc.text(`${idx + 1}`, colX.idx, currentY + 15);
 
-    // Name & Sub-details
     doc.setTextColor(slate900[0], slate900[1], slate900[2]);
     doc.setFont('helvetica', 'bold');
 
-    // Truncate name if too long
-    const cleanName = doc.splitTextToSize(item.name, 235);
+    const cleanName = doc.splitTextToSize(sanitizePdfText(item.name), 235);
     doc.text(cleanName[0], colX.desc, currentY + 14);
 
     doc.setFont('helvetica', 'normal');
     if (item.secondarySummary || item.notes) {
       doc.setFontSize(7.5);
       doc.setTextColor(slate600[0], slate600[1], slate600[2]);
-      const subText = item.secondarySummary || item.notes || '';
+      const subText = sanitizePdfText(item.secondarySummary || item.notes || '');
       const cleanSub = doc.splitTextToSize(subText, 235);
       doc.text(cleanSub[0], colX.desc, currentY + 25);
       doc.setFontSize(9);
     }
 
-    // Quantity
     doc.setTextColor(slate900[0], slate900[1], slate900[2]);
-    doc.text(`${item.primaryQuantity} ${item.primaryUnit}`, colX.qty, currentY + 15);
+    doc.text(sanitizePdfText(`${item.primaryQuantity} ${item.primaryUnit}`), colX.qty, currentY + 15);
 
-    // Unit Price
     doc.setTextColor(slate600[0], slate600[1], slate600[2]);
     doc.text(`$${item.unitPrice.toFixed(2)}`, colX.price, currentY + 15);
 
-    // Subtotal
     doc.setTextColor(emeraldPrimary[0], emeraldPrimary[1], emeraldPrimary[2]);
     doc.setFont('helvetica', 'bold');
     doc.text(`$${itemTotal.toFixed(2)}`, colX.subtotal, currentY + 15, { align: 'right' });
@@ -186,11 +194,16 @@ export function generateBOMPDF({
     currentY += rowHeight;
   });
 
-  // Table bottom border
   doc.setDrawColor(203, 213, 225);
   doc.line(margin, currentY, margin + contentWidth, currentY);
 
   currentY += 20;
+
+  // Ensure Totals Box + Field Notes fit above the footer
+  if (currentY + 110 > pageHeight - 55) {
+    doc.addPage();
+    currentY = 44;
+  }
 
   // 5. Totals & Financial Box
   const taxAmount = (subtotal + deliveryFee) * (taxRatePercent / 100);
@@ -199,7 +212,6 @@ export function generateBOMPDF({
   const totalsBoxWidth = 240;
   const totalsBoxX = margin + contentWidth - totalsBoxWidth;
 
-  // Background box for totals
   doc.setFillColor(248, 250, 252);
   doc.setDrawColor(226, 232, 240);
   doc.roundedRect(totalsBoxX, currentY, totalsBoxWidth, 90, 4, 4, 'FD');
@@ -220,7 +232,6 @@ export function generateBOMPDF({
   doc.setTextColor(slate900[0], slate900[1], slate900[2]);
   doc.text(`$${taxAmount.toFixed(2)}`, totalsBoxX + totalsBoxWidth - 14, currentY + 50, { align: 'right' });
 
-  // Total highlight bar
   doc.setFillColor(emeraldPrimary[0], emeraldPrimary[1], emeraldPrimary[2]);
   doc.roundedRect(totalsBoxX + 6, currentY + 60, totalsBoxWidth - 12, 24, 3, 3, 'F');
 
@@ -238,26 +249,35 @@ export function generateBOMPDF({
   doc.setFontSize(7.5);
   doc.setTextColor(slate400[0], slate400[1], slate400[2]);
   const notesText = [
-    '• Quantities include stated jobsite loss margins & fabric repeat allowances.',
-    '• Confirm bulk access path clearance for tandem/tri-axle delivery trucks.',
-    '• Soil & gravel tonnage is estimated based on standard dry-to-damp density.',
-    '• Fabric cuts exclude outer woven selvedge edges (trim before assembly).',
+    '- Quantities include stated jobsite loss margins & fabric repeat allowances.',
+    '- Confirm bulk access path clearance for tandem/tri-axle delivery trucks.',
+    '- Soil & gravel tonnage is estimated based on standard dry-to-damp density.',
+    '- Fabric cuts exclude outer woven selvedge edges (trim before assembly).',
   ];
   notesText.forEach((note, nIdx) => {
-    doc.text(note, margin, currentY + 32 + nIdx * 12);
+    doc.text(sanitizePdfText(note), margin, currentY + 32 + nIdx * 12);
   });
 
-  // 7. Footer
+  // 7. Page Footers across all pages
+  const totalPages = doc.getNumberOfPages();
   const footerY = pageHeight - 30;
-  doc.setDrawColor(226, 232, 240);
-  doc.line(margin, footerY - 10, margin + contentWidth, footerY - 10);
+  for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+    doc.setPage(pageNum);
+    doc.setDrawColor(226, 232, 240);
+    doc.line(margin, footerY - 10, margin + contentWidth, footerY - 10);
 
-  doc.setFontSize(7.5);
-  doc.setTextColor(slate400[0], slate400[1], slate400[2]);
-  doc.text('Generated with Material Yardage — www.materialyardage.com', margin, footerY);
-  doc.text(`Page 1 of 1 · Reference #${estimateNo}`, margin + contentWidth, footerY, { align: 'right' });
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(slate400[0], slate400[1], slate400[2]);
+    doc.text('Generated with Material Yardage - www.materialyardage.com', margin, footerY);
+    doc.text(
+      sanitizePdfText(`Page ${pageNum} of ${totalPages} · Reference #${estimateNo}`),
+      margin + contentWidth,
+      footerY,
+      { align: 'right' }
+    );
+  }
 
-  // Trigger download
   const cleanFilename = (projectName || 'Material_Yardage_Estimate')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '_')
@@ -285,6 +305,7 @@ export interface JobSheetPDFData {
     total: number;
   };
   jobSiteNotes?: string;
+  includeSignatures?: boolean;
 }
 
 export function generateJobSheetPDF(data: JobSheetPDFData) {
@@ -299,10 +320,10 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
   const margin = 36;
   const contentWidth = pageWidth - margin * 2;
 
-  const emeraldPrimary = [6, 95, 70];
-  const slate900 = [15, 23, 42];
-  const slate600 = [71, 85, 105];
-  const slate400 = [148, 163, 184];
+  const emeraldPrimary = [6, 95, 70] as const;
+  const slate900 = [15, 23, 42] as const;
+  const slate600 = [71, 85, 105] as const;
+  const slate400 = [148, 163, 184] as const;
 
   // 1. Header Banner
   doc.setFillColor(emeraldPrimary[0], emeraldPrimary[1], emeraldPrimary[2]);
@@ -327,10 +348,17 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
   doc.setFontSize(8.5);
   doc.setFont('helvetica', 'normal');
   doc.setTextColor(209, 250, 229);
-  doc.text(`Ref: ${data.referenceNo}`, pageWidth - margin, 50, { align: 'right' });
-  doc.text(`Date: ${data.workDate}`, pageWidth - margin, 62, { align: 'right' });
+  doc.text(sanitizePdfText(`Ref: ${data.referenceNo}`), pageWidth - margin, 50, { align: 'right' });
+  doc.text(sanitizePdfText(`Date: ${data.workDate}`), pageWidth - margin, 62, { align: 'right' });
 
   let currentY = 100;
+
+  const ensureSpace = (neededHeight: number) => {
+    if (currentY + neededHeight > pageHeight - 60) {
+      doc.addPage();
+      currentY = 44;
+    }
+  };
 
   // 2. Project & Site Info Box
   doc.setFillColor(248, 250, 252);
@@ -348,10 +376,10 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
   doc.setTextColor(slate900[0], slate900[1], slate900[2]);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
-  doc.text(data.clientName || 'General Project', margin + 12, currentY + 28);
-  doc.text(data.siteAddress || 'Job Site Location', margin + 12, currentY + 48);
-  doc.text(data.contractorName || 'Material Yardage User', margin + halfWidth + 8, currentY + 28);
-  doc.text(data.category.toUpperCase(), margin + halfWidth + 8, currentY + 48);
+  doc.text(sanitizePdfText(data.clientName || 'General Project'), margin + 12, currentY + 28);
+  doc.text(sanitizePdfText(data.siteAddress || 'Job Site Location'), margin + 12, currentY + 48);
+  doc.text(sanitizePdfText(data.contractorName || 'Material Yardage User'), margin + halfWidth + 8, currentY + 28);
+  doc.text(sanitizePdfText(data.category.toUpperCase()), margin + halfWidth + 8, currentY + 48);
 
   currentY += 70;
 
@@ -359,8 +387,9 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(13);
   doc.setTextColor(slate900[0], slate900[1], slate900[2]);
-  doc.text(data.jobTitle, margin, currentY);
-  currentY += 16;
+  const titleLines = doc.splitTextToSize(sanitizePdfText(data.jobTitle), contentWidth);
+  doc.text(titleLines, margin, currentY);
+  currentY += titleLines.length * 16;
 
   // 4. Primary Quantity Highlight Box
   doc.setFillColor(236, 253, 245);
@@ -374,18 +403,20 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
 
   doc.setFontSize(18);
   doc.setTextColor(emeraldPrimary[0], emeraldPrimary[1], emeraldPrimary[2]);
-  doc.text(`${data.primaryQuantity.value} ${data.primaryQuantity.unit}`, margin + 14, currentY + 40);
+  doc.text(sanitizePdfText(`${data.primaryQuantity.value} ${data.primaryQuantity.unit}`), margin + 14, currentY + 40);
 
   if (data.allowanceNote) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(slate600[0], slate600[1], slate600[2]);
-    doc.text(data.allowanceNote, margin + contentWidth - 14, currentY + 36, { align: 'right' });
+    const noteLines = doc.splitTextToSize(sanitizePdfText(data.allowanceNote), 240);
+    doc.text(noteLines[0], margin + contentWidth - 14, currentY + 36, { align: 'right' });
   }
 
   currentY += 66;
 
   // 5. Dimension Specifications Table
+  ensureSpace(40 + data.dimensions.length * 18);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);
   doc.setTextColor(slate900[0], slate900[1], slate900[2]);
@@ -401,6 +432,7 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
   currentY += 20;
 
   data.dimensions.forEach((dim, idx) => {
+    ensureSpace(22);
     doc.setFillColor(idx % 2 === 0 ? 255 : 248, idx % 2 === 0 ? 255 : 250, idx % 2 === 0 ? 255 : 252);
     doc.rect(margin, currentY, contentWidth, 18, 'F');
     doc.setDrawColor(226, 232, 240);
@@ -409,11 +441,11 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
     doc.setTextColor(slate600[0], slate600[1], slate600[2]);
-    doc.text(dim.label, margin + 12, currentY + 12);
+    doc.text(sanitizePdfText(dim.label), margin + 12, currentY + 12);
 
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(slate900[0], slate900[1], slate900[2]);
-    doc.text(dim.value, margin + contentWidth - 14, currentY + 12, { align: 'right' });
+    doc.text(sanitizePdfText(dim.value), margin + contentWidth - 14, currentY + 12, { align: 'right' });
     currentY += 18;
   });
 
@@ -421,6 +453,7 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
 
   // 6. Packaging & Unit Breakdown
   if (data.secondaryBreakdown.length > 0) {
+    ensureSpace(40 + data.secondaryBreakdown.length * 18);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.5);
     doc.setTextColor(slate900[0], slate900[1], slate900[2]);
@@ -436,6 +469,7 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
     currentY += 20;
 
     data.secondaryBreakdown.forEach((sec, idx) => {
+      ensureSpace(22);
       doc.setFillColor(idx % 2 === 0 ? 255 : 248, idx % 2 === 0 ? 255 : 250, idx % 2 === 0 ? 255 : 252);
       doc.rect(margin, currentY, contentWidth, 18, 'F');
       doc.setDrawColor(226, 232, 240);
@@ -444,11 +478,11 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
       doc.setTextColor(slate600[0], slate600[1], slate600[2]);
-      doc.text(sec.label, margin + 12, currentY + 12);
+      doc.text(sanitizePdfText(sec.label), margin + 12, currentY + 12);
 
       doc.setFont('helvetica', 'bold');
       doc.setTextColor(slate900[0], slate900[1], slate900[2]);
-      doc.text(sec.value, margin + contentWidth - 14, currentY + 12, { align: 'right' });
+      doc.text(sanitizePdfText(sec.value), margin + contentWidth - 14, currentY + 12, { align: 'right' });
       currentY += 18;
     });
 
@@ -457,6 +491,7 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
 
   // 7. Cost Breakdown (if included)
   if (data.costEstimate && data.costEstimate.total > 0) {
+    ensureSpace(58);
     doc.setFillColor(248, 250, 252);
     doc.setDrawColor(226, 232, 240);
     doc.roundedRect(margin, currentY, contentWidth, 42, 3, 3, 'FD');
@@ -465,7 +500,11 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
     doc.setFontSize(8);
     doc.setTextColor(slate600[0], slate600[1], slate600[2]);
     doc.text(`Unit Price: $${data.costEstimate.unitPrice.toFixed(2)} / unit`, margin + 14, currentY + 16);
-    doc.text(`Subtotal: $${data.costEstimate.subtotal.toFixed(2)}  ·  Tax (8%): $${data.costEstimate.tax.toFixed(2)}`, margin + 14, currentY + 30);
+    doc.text(
+      sanitizePdfText(`Subtotal: $${data.costEstimate.subtotal.toFixed(2)}  ·  Tax (8%): $${data.costEstimate.tax.toFixed(2)}`),
+      margin + 14,
+      currentY + 30
+    );
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(11);
@@ -475,8 +514,12 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
     currentY += 52;
   }
 
-  // 8. Job Site Notes
+  // 8. Job Site Notes (wrapped safely)
   if (data.jobSiteNotes) {
+    const noteLines = doc.splitTextToSize(sanitizePdfText(data.jobSiteNotes), contentWidth);
+    const notesHeight = 20 + noteLines.length * 11;
+    ensureSpace(notesHeight);
+
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.5);
     doc.setTextColor(slate900[0], slate900[1], slate900[2]);
@@ -484,31 +527,47 @@ export function generateJobSheetPDF(data: JobSheetPDFData) {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(slate600[0], slate600[1], slate600[2]);
-    doc.text(data.jobSiteNotes, margin, currentY + 12);
-    currentY += 28;
+    doc.text(noteLines, margin, currentY + 12);
+    currentY += notesHeight;
   }
 
-  // 9. Signatures Block
-  const sigBoxY = pageHeight - 95;
-  doc.setDrawColor(203, 213, 225);
-  doc.line(margin, sigBoxY, margin + 220, sigBoxY);
-  doc.line(margin + contentWidth - 220, sigBoxY, margin + contentWidth, sigBoxY);
+  // 9. Signatures Block (when enabled)
+  if (data.includeSignatures !== false) {
+    if (currentY > pageHeight - 105) {
+      doc.addPage();
+      currentY = 44;
+    }
+    const sigBoxY = Math.max(currentY + 24, pageHeight - 95);
+    doc.setDrawColor(203, 213, 225);
+    doc.line(margin, sigBoxY, margin + 220, sigBoxY);
+    doc.line(margin + contentWidth - 220, sigBoxY, margin + contentWidth, sigBoxY);
 
-  doc.setFontSize(8);
-  doc.setFont('helvetica', 'normal');
-  doc.setTextColor(slate600[0], slate600[1], slate600[2]);
-  doc.text('Authorized By (Contractor / Foreman)', margin, sigBoxY + 12);
-  doc.text('Date', margin + 180, sigBoxY + 12);
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(slate600[0], slate600[1], slate600[2]);
+    doc.text('Authorized By (Contractor / Foreman)', margin, sigBoxY + 12);
+    doc.text('Date', margin + 180, sigBoxY + 12);
 
-  doc.text('Accepted / Verified By (Owner / Client)', margin + contentWidth - 220, sigBoxY + 12);
-  doc.text('Date', margin + contentWidth - 40, sigBoxY + 12);
+    doc.text('Accepted / Verified By (Owner / Client)', margin + contentWidth - 220, sigBoxY + 12);
+    doc.text('Date', margin + contentWidth - 40, sigBoxY + 12);
+  }
 
-  // 10. Footer
+  // 10. Footer across all pages
+  const totalPages = doc.getNumberOfPages();
   const footerY = pageHeight - 20;
-  doc.setFontSize(7.5);
-  doc.setTextColor(slate400[0], slate400[1], slate400[2]);
-  doc.text('Generated with Material Yardage — www.materialyardage.com', margin, footerY);
-  doc.text(`Job Sheet #${data.referenceNo}`, margin + contentWidth, footerY, { align: 'right' });
+  for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+    doc.setPage(pageNum);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.5);
+    doc.setTextColor(slate400[0], slate400[1], slate400[2]);
+    doc.text('Generated with Material Yardage - www.materialyardage.com', margin, footerY);
+    doc.text(
+      sanitizePdfText(totalPages > 1 ? `Page ${pageNum} of ${totalPages} · Job Sheet #${data.referenceNo}` : `Job Sheet #${data.referenceNo}`),
+      margin + contentWidth,
+      footerY,
+      { align: 'right' }
+    );
+  }
 
   doc.save(`JobSite_SpecSheet_${data.referenceNo}.pdf`);
 }

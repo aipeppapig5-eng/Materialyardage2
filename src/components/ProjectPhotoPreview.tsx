@@ -89,6 +89,9 @@ export const ProjectPhotoPreview: React.FC<ProjectPhotoPreviewProps> = ({
             <img
               src={imageMeta.src}
               alt={imageMeta.alt}
+              width={1024}
+              height={572}
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-300"
               loading="lazy"
@@ -196,6 +199,9 @@ export const ProjectPhotoPreview: React.FC<ProjectPhotoPreviewProps> = ({
               <img
                 src={imageMeta.src}
                 alt={imageMeta.alt}
+                width={1024}
+                height={572}
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="max-h-[70vh] w-auto max-w-full object-contain"
               />

@@ -4,221 +4,109 @@ import {
   Scissors,
   TreePine,
   CheckCircle,
+  LayoutGrid,
 } from 'lucide-react';
 import { CALCULATOR_IMAGES } from '../data/uiImages';
+import {
+  CALCULATOR_GROUPS,
+  ALL_DIRECTORY_CALCULATORS,
+  CalculatorDirectoryItem,
+} from '../data/calculatorsDirectory';
 
 interface RelatedCalculatorsProps {
   currentId: string;
+  currentRoutePath?: string;
   onSelectCalculator: (calculatorId: string, customRoutePath?: string, subType?: string) => void;
+  onOpenConverter?: () => void;
 }
 
-interface CalculatorMeta {
-  id: string;
-  name: string;
-  badge: string;
-  slug: string;
-  category: 'fabric' | 'construction';
-  description: string;
-  bestPairedWith: string[]; // Calculator IDs commonly used together
-  metrics: string;
-}
-
-const ALL_CALCULATORS: CalculatorMeta[] = [
-  {
-    id: 'fabric_cut',
-    name: '2D Fabric Cut & Bolt Planner',
-    badge: 'Sewing & Crafting',
-    slug: 'fabric-yardage-calculator',
-    category: 'fabric',
-    description: 'Calculate usable linear yardage from pattern piece dimensions, 44"–60" bolt widths, and repeat alignments.',
-    bestPairedWith: ['upholstery_cushions', 'curtains_drapery', 'quilt_backing'],
-    metrics: 'Piece packing, offcut waste %, pattern repeats',
-  },
-  {
-    id: 'curtains_drapery',
-    name: 'Curtains & Drapery Calculator',
-    badge: 'Window Treatments',
-    slug: 'curtain-fabric-calculator',
-    category: 'fabric',
-    description: 'Estimate curtain yardage, panel widths, fullness ratios (1.5x–2.5x), double bottom hems, and header allowances.',
-    bestPairedWith: ['fabric_cut', 'upholstery_cushions'],
-    metrics: 'Fullness multiplier, rod drop, double hems',
-  },
-  {
-    id: 'quilt_backing',
-    name: 'Quilt Backing & Binding Calculator',
-    badge: 'Quilting & Patchwork',
-    slug: 'quilt-backing-binding-calculator',
-    category: 'fabric',
-    description: 'Determine quilt backing yardage with horizontal or vertical seams, 108" wide-backs, and continuous binding strips.',
-    bestPairedWith: ['fabric_cut', 'curtains_drapery'],
-    metrics: 'Horizontal vs vertical seams, mitered binding',
-  },
-  {
-    id: 'upholstery_cushions',
-    name: 'Upholstery & Box Cushion Estimator',
-    badge: 'Furniture & Decor',
-    slug: 'upholstery-cushion-calculator',
-    category: 'fabric',
-    description: 'Compute fabric yards for box cushions, foam thickness, boxing perimeter strips, and welt piping cord yardage.',
-    bestPairedWith: ['fabric_cut', 'curtains_drapery'],
-    metrics: 'Boxing strips, zipper plaques, piping cord',
-  },
-  {
-    id: 'mulch_soil',
-    name: 'Mulch & Garden Soil Calculator',
-    badge: 'Landscaping & Beds',
-    slug: 'mulch-calculator',
-    category: 'construction',
-    description: 'Calculate cubic yards and 2 or 3 cu ft retail bags for garden beds, tree rings, and raised planter boxes.',
-    bestPairedWith: ['pine_straw', 'raised_bed_soil', 'sod_turf'],
-    metrics: 'Cubic yards, retail bags, depth coverage matrix',
-  },
-  {
-    id: 'raised_bed_soil',
-    name: 'Raised Garden Bed Soil Calculator',
-    badge: 'Garden Beds',
-    slug: 'raised-bed-soil-calculator',
-    category: 'construction',
-    description: 'Calculate volume and topsoil/compost/aeration ratios for 4×4, 4×8, and custom raised garden beds.',
-    bestPairedWith: ['potting_soil', 'mulch_soil', 'pine_straw'],
-    metrics: '50/30/20 soil mix, cubic yards, 40-lb bags',
-  },
-  {
-    id: 'potting_soil',
-    name: 'Potting Mix & Planter Volume',
-    badge: 'Container Gardening',
-    slug: 'potting-soil-calculator',
-    category: 'construction',
-    description: 'Size dry quarts and gallons of potting mix for tapered flower pots, fabric grow bags, and rectangular window boxes.',
-    bestPairedWith: ['raised_bed_soil', 'mulch_soil', 'pine_straw'],
-    metrics: 'Dry quarts, gallons, 32-qt & 64-qt bags',
-  },
-  {
-    id: 'pine_straw',
-    name: 'Pine Straw Bale Calculator',
-    badge: 'Ground Cover',
-    slug: 'pine-straw-calculator',
-    category: 'construction',
-    description: 'Convert bed square footage into standard square pine straw bales (~38 sq ft) or longleaf jumbo bales (~65 sq ft).',
-    bestPairedWith: ['mulch_soil', 'raised_bed_soil', 'sod_turf'],
-    metrics: 'Standard vs jumbo bales, edge tuck allowance',
-  },
-  {
-    id: 'gravel_aggregate',
-    name: 'Gravel & Crushed Stone Tonnage',
-    badge: 'Driveways & Drainage',
-    slug: 'gravel-calculator',
-    category: 'construction',
-    description: 'Estimate crushed stone, pea gravel, decomposed granite, river rock, and sand tonnage from cubic yards.',
-    bestPairedWith: ['paver_masonry', 'concrete_calc', 'retaining_wall'],
-    metrics: 'US tons, metric tonnes, standard dump truckloads',
-  },
-  {
-    id: 'concrete_calc',
-    name: 'Concrete Slabs, Footings & Bags',
-    badge: 'Masonry & Foundations',
-    slug: 'concrete-calculator',
-    category: 'construction',
-    description: 'Accurately size concrete slabs, Sonotube columns, stairs, 40/60/80lb ready-mix bags, and 1:2:4 batch ratios.',
-    bestPairedWith: ['gravel_aggregate', 'fence_post', 'paver_masonry'],
-    metrics: 'Cubic yards, 80lb bags, rebar grid, sand & gravel',
-  },
-  {
-    id: 'paver_masonry',
-    name: 'Paver Base, Sand & Masonry',
-    badge: 'Hardscaping & Patios',
-    slug: 'paver-calculator',
-    category: 'construction',
-    description: 'Calculate paver unit quantities, 4"–8" compacted gravel base, 1" bedding sand depth, and polymeric joint sand bags.',
-    bestPairedWith: ['gravel_aggregate', 'concrete_calc', 'retaining_wall'],
-    metrics: 'Base gravel tons, bedding sand, pavers',
-  },
-  {
-    id: 'retaining_wall',
-    name: 'Retaining Wall & Drainage Calculator',
-    badge: 'Segmental Walls',
-    slug: 'retaining-wall-calculator',
-    category: 'construction',
-    description: 'Estimate interlocking wall blocks, buried base course, capstones, leveling gravel, and #57 drainage stone.',
-    bestPairedWith: ['gravel_aggregate', 'paver_masonry', 'mulch_soil'],
-    metrics: 'Wall blocks, capstones, drainage rock, geogrid',
-  },
-  {
-    id: 'sod_turf',
-    name: 'Sod & Turf Grass Pallet Calculator',
-    badge: 'Lawns & Turf',
-    slug: 'sod-calculator',
-    category: 'construction',
-    description: 'Estimate square footage of sod rolls (2\'×5\'), full pallets, cutting waste allowances, and soil amendment needs.',
-    bestPairedWith: ['grass_seed', 'mulch_soil', 'fence_post'],
-    metrics: 'Lawn square footage, 2\'×5\' rolls, whole pallets',
-  },
-  {
-    id: 'grass_seed',
-    name: 'Grass Seed Coverage Calculator',
-    badge: 'Lawns & Overseeding',
-    slug: 'grass-seed-calculator',
-    category: 'construction',
-    description: 'Compare pounds and bags of grass seed for new bare lawns versus overseeding across Fescue, Bluegrass, and Bermuda.',
-    bestPairedWith: ['sod_turf', 'mulch_soil', 'fence_post'],
-    metrics: 'New vs overseed rates, bags, starter fertilizer',
-  },
-  {
-    id: 'fence_post',
-    name: 'Fence Post & Concrete Bag Calculator',
-    badge: 'Fencing & Footings',
-    slug: 'fence-post-calculator',
-    category: 'construction',
-    description: 'Calculate fence posts, 2×4 horizontal rails, dog-ear pickets, drainage gravel, and 50-lb/80-lb concrete bags.',
-    bestPairedWith: ['concrete_calc', 'sod_turf', 'gravel_aggregate'],
-    metrics: 'Posts, rails, pickets, concrete bags',
-  },
-  {
-    id: 'wallpaper_calc',
-    name: 'Wallpaper & Wallcovering Calculator',
-    badge: 'Interior Decor',
-    slug: 'wallpaper-calculator',
-    category: 'fabric',
-    description: 'Calculate roll counts for accent walls or full rooms with pattern repeat drops, window deductions, and paste.',
-    bestPairedWith: ['curtains_drapery', 'upholstery_cushions', 'fabric_cut'],
-    metrics: 'Roll count, pattern repeat drop, trim allowance',
-  },
-];
+const PAIRED_SLUGS_BY_ROUTE: Record<string, string[]> = {
+  'topsoil-calculator': ['raised-bed-soil-calculator', 'compost-calculator', 'sod-calculator', 'grass-seed-calculator'],
+  'compost-calculator': ['topsoil-calculator', 'raised-bed-soil-calculator', 'mulch-calculator', 'grass-seed-calculator'],
+  'fill-dirt-calculator': ['topsoil-calculator', 'crushed-stone-calculator', 'retaining-wall-calculator', 'sod-calculator'],
+  'playground-mulch-calculator': ['mulch-calculator', 'pine-straw-calculator', 'pea-gravel-calculator', 'fence-post-calculator'],
+  'mulch-calculator': ['pine-straw-calculator', 'topsoil-calculator', 'raised-bed-soil-calculator', 'playground-mulch-calculator'],
+  'raised-bed-soil-calculator': ['potting-soil-calculator', 'compost-calculator', 'topsoil-calculator', 'mulch-calculator'],
+  'potting-soil-calculator': ['raised-bed-soil-calculator', 'compost-calculator', 'topsoil-calculator', 'mulch-calculator'],
+  'pine-straw-calculator': ['mulch-calculator', 'playground-mulch-calculator', 'topsoil-calculator', 'sod-calculator'],
+  'lawn-leveling-sand-calculator': ['topsoil-calculator', 'sod-calculator', 'grass-seed-calculator', 'compost-calculator'],
+  'pea-gravel-calculator': ['crushed-stone-calculator', 'decomposed-granite-calculator', 'river-rock-calculator', 'paver-base-calculator'],
+  'crushed-stone-calculator': ['gravel-calculator', 'paver-base-calculator', 'concrete-calculator', 'retaining-wall-calculator'],
+  'decomposed-granite-calculator': ['pea-gravel-calculator', 'paving/paver', 'paver-base-calculator', 'retaining-wall-calculator'],
+  'river-rock-calculator': ['pea-gravel-calculator', 'crushed-stone-calculator', 'mulch-calculator', 'retaining-wall-calculator'],
+  'gravel-calculator': ['crushed-stone-calculator', 'pea-gravel-calculator', 'paver-base-calculator', 'concrete-calculator'],
+  'paver-base-calculator': ['paving/paver', 'crushed-stone-calculator', 'retaining-wall-calculator', 'concrete-calculator'],
+  'paving/paver': ['paver-base-calculator', 'retaining-wall-calculator', 'crushed-stone-calculator', 'masonry/block'],
+  'paver-calculator': ['paver-base-calculator', 'retaining-wall-calculator', 'crushed-stone-calculator', 'masonry/block'],
+  'masonry/block': ['concrete-calculator', 'retaining-wall-calculator', 'paving/paver', 'paver-base-calculator'],
+  'masonry/mortar': ['masonry/block', 'concrete-calculator', 'paving/paver', 'retaining-wall-calculator'],
+  'retaining-wall-calculator': ['crushed-stone-calculator', 'paver-base-calculator', 'paving/paver', 'fill-dirt-calculator'],
+  'concrete-calculator': ['crushed-stone-calculator', 'fence-post-calculator', 'paving/paver', 'masonry/block'],
+  'concrete/slab': ['crushed-stone-calculator', 'fence-post-calculator', 'paving/paver', 'masonry/block'],
+  'sod-calculator': ['grass-seed-calculator', 'topsoil-calculator', 'lawn-leveling-sand-calculator', 'fence-post-calculator'],
+  'grass-seed-calculator': ['sod-calculator', 'topsoil-calculator', 'compost-calculator', 'lawn-leveling-sand-calculator'],
+  'fence-post-calculator': ['concrete-calculator', 'crushed-stone-calculator', 'sod-calculator', 'topsoil-calculator'],
+  'fabric-yardage-calculator': ['curtain-fabric-calculator', 'upholstery-cushion-calculator', 'quilt-backing-binding-calculator', 'wallpaper-calculator'],
+  'curtain-fabric-calculator': ['fabric-yardage-calculator', 'upholstery-cushion-calculator', 'wallpaper-calculator', 'quilt-backing-binding-calculator'],
+  'quilt-backing-binding-calculator': ['fabric-yardage-calculator', 'curtain-fabric-calculator', 'upholstery-cushion-calculator', 'wallpaper-calculator'],
+  'upholstery-cushion-calculator': ['fabric-yardage-calculator', 'curtain-fabric-calculator', 'quilt-backing-binding-calculator', 'wallpaper-calculator'],
+  'wallpaper-calculator': ['curtain-fabric-calculator', 'upholstery-cushion-calculator', 'fabric-yardage-calculator', 'quilt-backing-binding-calculator'],
+};
 
 export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
   currentId,
+  currentRoutePath,
   onSelectCalculator,
+  onOpenConverter,
 }) => {
-  const currentCalc = ALL_CALCULATORS.find((c) => c.id === currentId);
-  const currentCategory = currentCalc ? currentCalc.category : 'construction';
+  const cleanRoute = currentRoutePath?.replace(/^\/+|\/+$/g, '') || '';
+  const currentItem =
+    ALL_DIRECTORY_CALCULATORS.find((c) => cleanRoute && c.routePath === cleanRoute) ||
+    ALL_DIRECTORY_CALCULATORS.find((c) => c.calculatorId === currentId);
+  const currentDomain = currentItem?.domain || 'construction';
 
-  // 1. Identify primary recommendations (frequently used together)
-  const pairedIds = currentCalc?.bestPairedWith || [];
-  const primaryRelated = ALL_CALCULATORS.filter(
-    (c) => c.id !== currentId && pairedIds.includes(c.id)
+  const pairedPaths =
+    PAIRED_SLUGS_BY_ROUTE[cleanRoute] ||
+    (currentItem ? PAIRED_SLUGS_BY_ROUTE[currentItem.routePath] : undefined) ||
+    [];
+
+  const pairedItems = pairedPaths
+    .map((path) => ALL_DIRECTORY_CALCULATORS.find((c) => c.routePath === path))
+    .filter((c): c is CalculatorDirectoryItem => Boolean(c));
+
+  const sameDomainFallback = ALL_DIRECTORY_CALCULATORS.filter(
+    (c) =>
+      c.domain === currentDomain &&
+      c.routePath !== cleanRoute &&
+      !pairedItems.some((p) => p.routePath === c.routePath)
   );
 
-  // 2. Identify secondary recommendations from same category to complete grid
-  const sameCategoryRemaining = ALL_CALCULATORS.filter(
-    (c) => c.id !== currentId && c.category === currentCategory && !pairedIds.includes(c.id)
-  );
+  const displayList = [...pairedItems, ...sameDomainFallback].slice(0, 4);
 
-  // 3. Complementary tools from opposite domain
-  const oppositeCategory = ALL_CALCULATORS.filter(
-    (c) => c.category !== currentCategory
+  const oppositeCategory = ALL_DIRECTORY_CALCULATORS.filter(
+    (c) => c.domain !== currentDomain && c.actionType !== 'converter'
   ).slice(0, 3);
 
-  // Combined priority list (up to 4 primary cards + 3 complementary cards)
-  const displayList = [...primaryRelated, ...sameCategoryRemaining].slice(0, 4);
+  const handleOpenItem = (item: CalculatorDirectoryItem) => {
+    if (item.actionType === 'converter') {
+      if (onOpenConverter) {
+        onOpenConverter();
+      } else {
+        onSelectCalculator(item.calculatorId, item.routePath, item.subType);
+      }
+      return;
+    }
+    onSelectCalculator(item.calculatorId, item.routePath, item.subType);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <section
-      aria-label="Related Material Calculators"
-      className="mt-12 pt-10 border-t border-slate-200"
+      aria-label="Related Material Calculators and Complete Directory"
+      className="mt-12 pt-10 border-t border-slate-200 space-y-8"
     >
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <p className="text-xs font-semibold text-emerald-800 mb-1">
             Up Next &amp; Related Estimation Tools
@@ -227,7 +115,7 @@ export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
             Commonly Paired Calculators for Your Project
           </h3>
           <p className="text-xs text-slate-600 mt-1 max-w-2xl">
-            Contractors and DIYers frequently combine these calculations to build a consolidated Bill of Materials (BOM) with accurate delivery tonnage and zero waste.
+            Combine quantities across our full suite of 28 calculators into one consolidated Bill of Materials (BOM) with accurate delivery weights and zero waste.
           </p>
         </div>
 
@@ -240,16 +128,17 @@ export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
       {/* Primary Recommended Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {displayList.map((item) => {
-          const isFabric = item.category === 'fabric';
-          const imgMeta = CALCULATOR_IMAGES[item.id];
+          const isFabric = item.domain === 'fabric';
+          const imgMeta =
+            (item.seoKey ? CALCULATOR_IMAGES[item.seoKey] : undefined) ||
+            CALCULATOR_IMAGES[item.calculatorId];
           return (
             <a
               key={item.id}
-              href={`/${item.slug}`}
+              href={item.href}
               onClick={(e) => {
                 e.preventDefault();
-                onSelectCalculator(item.id, item.slug);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                handleOpenItem(item);
               }}
               className="group relative bg-white border border-slate-200 hover:border-emerald-500 rounded-2xl p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden"
             >
@@ -259,6 +148,9 @@ export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
                     <img
                       src={imgMeta.src}
                       alt={imgMeta.alt}
+                      width={1024}
+                      height={572}
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
@@ -268,7 +160,7 @@ export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-emerald-800">
-                    <span>{item.badge}</span>
+                    <span>{imgMeta?.badge || item.group}</span>
                     {isFabric ? (
                       <Scissors className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                     ) : (
@@ -278,21 +170,18 @@ export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
 
                   <div>
                     <h4 className="text-sm font-bold text-slate-900 group-hover:text-emerald-900 transition-colors">
-                      {item.name}
+                      {item.title}
                     </h4>
                     <p className="text-xs text-slate-500 line-clamp-2 mt-1 leading-relaxed">
-                      {item.description}
+                      {item.subtitle}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-[11px] font-medium text-slate-400 group-hover:text-slate-600 transition-colors truncate max-w-[150px]">
-                  {item.metrics}
-                </span>
+              <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-end text-xs">
                 <span className="inline-flex items-center gap-1 font-semibold text-emerald-700 group-hover:translate-x-0.5 transition-transform">
-                  <span>Open</span>
+                  <span>Open Calculator</span>
                   <ArrowRight className="w-3 h-3" />
                 </span>
               </div>
@@ -302,10 +191,10 @@ export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
       </div>
 
       {/* Cross-Domain Exploration Banner */}
-      <div className="mt-6 bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-white border border-slate-200 text-emerald-800 shadow-2xs shrink-0">
-            {currentCategory === 'fabric' ? (
+            {currentDomain === 'fabric' ? (
               <TreePine className="w-5 h-5" />
             ) : (
               <Scissors className="w-5 h-5" />
@@ -313,13 +202,13 @@ export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
           </div>
           <div>
             <h5 className="text-xs font-bold text-slate-900">
-              {currentCategory === 'fabric'
+              {currentDomain === 'fabric'
                 ? 'Also Planning Outdoor Renovations?'
                 : 'Also Working on Interior Decor or Sewing?'}
             </h5>
             <p className="text-[11px] text-slate-500">
-              {currentCategory === 'fabric'
-                ? 'Calculate mulch cubic yards, concrete bags, gravel tonnage, and paver counts in our Landscaping Suite.'
+              {currentDomain === 'fabric'
+                ? 'Calculate topsoil, mulch cubic yards, concrete bags, gravel tonnage, and pavers in our Landscaping Suite.'
                 : 'Plan fabric yardage, curtains with drop allowances, quilt backing seams, and box cushions.'}
             </p>
           </div>
@@ -329,16 +218,81 @@ export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
           {oppositeCategory.map((opp) => (
             <a
               key={opp.id}
-              href={`/${opp.slug}`}
+              href={opp.href}
               onClick={(e) => {
                 e.preventDefault();
-                onSelectCalculator(opp.id, opp.slug);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                handleOpenItem(opp);
               }}
               className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:border-emerald-600 hover:text-emerald-800 text-slate-700 transition-colors shadow-2xs"
             >
-              {opp.name.split(' ')[0]} {opp.name.split(' ')[1] || ''}
+              {opp.shortLabel}
             </a>
+          ))}
+        </div>
+      </div>
+
+      {/* Complete 28-Calculator Directory Visible on Every Calculator Page */}
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div className="flex items-center gap-2">
+            <LayoutGrid className="w-4 h-4 text-emerald-700 shrink-0" />
+            <h4 className="text-sm font-bold text-slate-900">
+              All {ALL_DIRECTORY_CALCULATORS.length} Material Yardage Calculators
+            </h4>
+          </div>
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectCalculator('home', '');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="text-xs font-semibold text-emerald-800 hover:underline"
+          >
+            Browse full visual directory &rarr;
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {CALCULATOR_GROUPS.map((group) => (
+            <div key={group.id} className="space-y-2">
+              <div className="text-xs font-bold text-slate-800 border-b border-slate-100 pb-1 flex items-center justify-between">
+                <span>{group.heading}</span>
+                <span className="text-[11px] font-mono text-slate-400 tabular-nums">
+                  {group.items.length}
+                </span>
+              </div>
+              <ul className="space-y-1">
+                {group.items.map((calc) => {
+                  const isActive =
+                    cleanRoute === calc.routePath ||
+                    (!cleanRoute && currentId === calc.calculatorId && !calc.subType);
+                  return (
+                    <li key={calc.id}>
+                      <a
+                        href={calc.href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleOpenItem(calc);
+                        }}
+                        className={`flex items-center justify-between gap-2 px-2 py-1 rounded-md text-xs transition-colors ${
+                          isActive
+                            ? 'bg-emerald-50 text-emerald-900 font-bold'
+                            : 'text-slate-600 hover:bg-slate-50 hover:text-emerald-800'
+                        }`}
+                      >
+                        <span className="truncate">{calc.title}</span>
+                        {isActive && (
+                          <span className="text-[10px] font-semibold text-emerald-800 shrink-0">
+                            Current
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           ))}
         </div>
       </div>

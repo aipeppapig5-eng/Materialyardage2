@@ -1,0 +1,483 @@
+export type DirectoryGroupId =
+  | 'soil'
+  | 'gravel'
+  | 'mulch'
+  | 'lawn'
+  | 'concrete'
+  | 'fabric';
+
+export interface CalculatorDirectoryItem {
+  id: string;
+  calculatorId: string;
+  seoKey?: string;
+  subType?: string;
+  title: string;
+  shortLabel: string;
+  subtitle: string;
+  href: string;
+  routePath: string;
+  group: DirectoryGroupId;
+  domain: 'construction' | 'fabric';
+  keywords: string;
+  actionType?: 'converter';
+}
+
+export interface CalculatorDirectoryGroup {
+  id: DirectoryGroupId;
+  heading: string;
+  shortHeading: string;
+  sectionAnchor: string;
+  items: CalculatorDirectoryItem[];
+}
+
+export const CALCULATOR_GROUPS: CalculatorDirectoryGroup[] = [
+  {
+    id: 'soil',
+    heading: 'Bulk Soil & Garden Beds',
+    shortHeading: 'Soil & Garden Beds',
+    sectionAnchor: 'landscaping-materials',
+    items: [
+      {
+        id: 'topsoil',
+        calculatorId: 'mulch_soil',
+        seoKey: 'topsoil_calc',
+        subType: 'topsoil',
+        title: 'Topsoil Calculator',
+        shortLabel: 'Topsoil',
+        subtitle: 'Cubic yards, tons and 40-lb bags for lawn leveling',
+        href: '/topsoil-calculator',
+        routePath: 'topsoil-calculator',
+        group: 'soil',
+        domain: 'construction',
+        keywords: 'topsoil dirt loam soil leveling grading 40lb bags cubic yards',
+      },
+      {
+        id: 'raised_bed_soil',
+        calculatorId: 'raised_bed_soil',
+        seoKey: 'raised_bed_soil',
+        title: 'Raised Garden Bed Soil Calculator',
+        shortLabel: 'Raised Bed Soil',
+        subtitle: '4×4, 4×8 presets & topsoil/compost/aeration mix',
+        href: '/raised-bed-soil-calculator',
+        routePath: 'raised-bed-soil-calculator',
+        group: 'soil',
+        domain: 'construction',
+        keywords: 'raised garden bed soil 4x4 4x8 mels mix topsoil compost aeration perlite',
+      },
+      {
+        id: 'potting_soil',
+        calculatorId: 'potting_soil',
+        seoKey: 'potting_soil',
+        title: 'Potting Mix & Planter Volume',
+        shortLabel: 'Potting Soil',
+        subtitle: 'Quarts and gallons for round pots, window boxes & grow bags',
+        href: '/potting-soil-calculator',
+        routePath: 'potting-soil-calculator',
+        group: 'soil',
+        domain: 'construction',
+        keywords: 'potting soil mix planter pot grow bag window box quarts gallons liters',
+      },
+      {
+        id: 'compost',
+        calculatorId: 'mulch_soil',
+        seoKey: 'compost_calc',
+        subType: 'compost',
+        title: 'Compost Calculator',
+        shortLabel: 'Compost',
+        subtitle: 'Lawn topdressing volume and organic soil amendments',
+        href: '/compost-calculator',
+        routePath: 'compost-calculator',
+        group: 'soil',
+        domain: 'construction',
+        keywords: 'compost organic blend topdressing soil amendment raised planter bed',
+      },
+      {
+        id: 'fill_dirt',
+        calculatorId: 'mulch_soil',
+        seoKey: 'fill_dirt',
+        subType: 'fill_dirt',
+        title: 'Fill Dirt Calculator',
+        shortLabel: 'Fill Dirt',
+        subtitle: 'Heavy grading, hole filling & foundation backfilling',
+        href: '/fill-dirt-calculator',
+        routePath: 'fill-dirt-calculator',
+        group: 'soil',
+        domain: 'construction',
+        keywords: 'fill dirt subsoil heavy grading hole filling backfill compaction yardage',
+      },
+      {
+        id: 'lawn_sand',
+        calculatorId: 'gravel_aggregate',
+        seoKey: 'lawn_leveling_sand',
+        subType: 'lawn_sand',
+        title: 'Sand & Topdressing Calculator',
+        shortLabel: 'Lawn Leveling Sand',
+        subtitle: 'Masonry or play sand for leveling bumpy lawns',
+        href: '/lawn-leveling-sand-calculator',
+        routePath: 'lawn-leveling-sand-calculator',
+        group: 'soil',
+        domain: 'construction',
+        keywords: 'lawn leveling sand topdressing masonry play sand quarter inch half inch',
+      },
+    ],
+  },
+  {
+    id: 'gravel',
+    heading: 'Gravel, Stone & Hardscaping',
+    shortHeading: 'Gravel & Stone',
+    sectionAnchor: 'gravel-hardscaping',
+    items: [
+      {
+        id: 'pea_gravel',
+        calculatorId: 'gravel_aggregate',
+        seoKey: 'pea_gravel',
+        subType: 'pea_gravel',
+        title: 'Pea Gravel Calculator',
+        shortLabel: 'Pea Gravel',
+        subtitle: 'Walkways, dog runs & play areas in cubic yards and tons',
+        href: '/pea-gravel-calculator',
+        routePath: 'pea-gravel-calculator',
+        group: 'gravel',
+        domain: 'construction',
+        keywords: 'pea gravel walkway dog run play area tons cubic yards 50lb bags',
+      },
+      {
+        id: 'crushed_stone',
+        calculatorId: 'gravel_aggregate',
+        seoKey: 'crushed_stone',
+        subType: 'crushed_stone',
+        title: 'Crushed Stone & #57 Gravel',
+        shortLabel: 'Crushed Stone #57',
+        subtitle: 'Driveways, French drains & shed gravel foundations',
+        href: '/crushed-stone-calculator',
+        routePath: 'crushed-stone-calculator',
+        group: 'gravel',
+        domain: 'construction',
+        keywords: 'crushed stone 57 gravel driveway french drain shed foundation crusher run',
+      },
+      {
+        id: 'decomposed_granite',
+        calculatorId: 'gravel_aggregate',
+        seoKey: 'decomposed_granite',
+        subType: 'decomposed_granite',
+        title: 'Decomposed Granite (DG) Calculator',
+        shortLabel: 'Decomposed Granite',
+        subtitle: 'Includes 15%–20% compaction factor for paths & patios',
+        href: '/decomposed-granite-calculator',
+        routePath: 'decomposed-granite-calculator',
+        group: 'gravel',
+        domain: 'construction',
+        keywords: 'decomposed granite dg stabilized pathway patio compaction factor tons',
+      },
+      {
+        id: 'river_rock',
+        calculatorId: 'gravel_aggregate',
+        seoKey: 'river_rock',
+        subType: 'river_rock',
+        title: 'River Rock & Landscaping Stone',
+        shortLabel: 'River Rock',
+        subtitle: 'Tonnage for decorative dry creek beds and borders',
+        href: '/river-rock-calculator',
+        routePath: 'river-rock-calculator',
+        group: 'gravel',
+        domain: 'construction',
+        keywords: 'river rock landscaping stone dry creek bed cobble border tons',
+      },
+      {
+        id: 'paver_base',
+        calculatorId: 'paver_masonry',
+        seoKey: 'paver_base',
+        subType: 'paver_base',
+        title: 'Paver Base & Sand Calculator',
+        shortLabel: 'Paver Base & Sand',
+        subtitle: 'Compacted gravel base layer & 1-inch bedding sand',
+        href: '/paver-base-calculator',
+        routePath: 'paver-base-calculator',
+        group: 'gravel',
+        domain: 'construction',
+        keywords: 'paver base bedding sand gravel sub base polymeric sand patio pavers',
+      },
+      {
+        id: 'retaining_wall',
+        calculatorId: 'retaining_wall',
+        seoKey: 'retaining_wall',
+        title: 'Retaining Wall & Backfill Gravel',
+        shortLabel: 'Retaining Wall',
+        subtitle: 'Wall blocks, capstones & drainage gravel behind the wall',
+        href: '/retaining-wall-calculator',
+        routePath: 'retaining-wall-calculator',
+        group: 'gravel',
+        domain: 'construction',
+        keywords: 'retaining wall srw blocks capstones drainage gravel backfill geogrid',
+      },
+    ],
+  },
+  {
+    id: 'mulch',
+    heading: 'Mulch & Ground Cover',
+    shortHeading: 'Mulch & Ground Cover',
+    sectionAnchor: 'mulch-ground-cover',
+    items: [
+      {
+        id: 'mulch',
+        calculatorId: 'mulch_soil',
+        seoKey: 'mulch_soil',
+        subType: 'mulch',
+        title: 'Mulch Calculator',
+        shortLabel: 'Mulch',
+        subtitle: 'Cubic yards and standard 2 cu ft bags for flower beds',
+        href: '/mulch-calculator',
+        routePath: 'mulch-calculator',
+        group: 'mulch',
+        domain: 'construction',
+        keywords: 'mulch bark cedar hardwood 2 cu ft bags cubic yards flower bed depth',
+      },
+      {
+        id: 'playground_mulch',
+        calculatorId: 'mulch_soil',
+        seoKey: 'playground_mulch',
+        subType: 'playground',
+        title: 'Playground Wood Chips & Rubber Mulch',
+        shortLabel: 'Playground Mulch',
+        subtitle: 'Fall-height safety depth recommendations (6" to 12")',
+        href: '/playground-mulch-calculator',
+        routePath: 'playground-mulch-calculator',
+        group: 'mulch',
+        domain: 'construction',
+        keywords: 'playground mulch wood chips rubber mulch fall height safety depth 6 9 12 inch',
+      },
+      {
+        id: 'pine_straw',
+        calculatorId: 'pine_straw',
+        seoKey: 'pine_straw',
+        title: 'Pine Straw Bale Calculator',
+        shortLabel: 'Pine Straw Bales',
+        subtitle: 'Converts square footage into standard or jumbo bales',
+        href: '/pine-straw-calculator',
+        routePath: 'pine-straw-calculator',
+        group: 'mulch',
+        domain: 'construction',
+        keywords: 'pine straw bales longleaf jumbo square bales needles southern mulch',
+      },
+    ],
+  },
+  {
+    id: 'lawn',
+    heading: 'Lawn, Sod & Fencing',
+    shortHeading: 'Lawn, Sod & Fencing',
+    sectionAnchor: 'lawn-sod-fencing',
+    items: [
+      {
+        id: 'sod_turf',
+        calculatorId: 'sod_turf',
+        seoKey: 'sod_turf',
+        title: 'Sod Pallet & Roll Calculator',
+        shortLabel: 'Sod & Turf',
+        subtitle: 'Lawn square footage, rolls & 450/500 sq ft pallets',
+        href: '/sod-calculator',
+        routePath: 'sod-calculator',
+        group: 'lawn',
+        domain: 'construction',
+        keywords: 'sod turf grass lawn rolls 450 500 sq ft pallets fescue bluegrass',
+      },
+      {
+        id: 'grass_seed',
+        calculatorId: 'grass_seed',
+        seoKey: 'grass_seed',
+        title: 'Grass Seed Coverage Calculator',
+        shortLabel: 'Grass Seed',
+        subtitle: 'New lawn vs. overseeding rates by grass species',
+        href: '/grass-seed-calculator',
+        routePath: 'grass-seed-calculator',
+        group: 'lawn',
+        domain: 'construction',
+        keywords: 'grass seed coverage new lawn overseeding tall fescue bluegrass rye bermuda',
+      },
+      {
+        id: 'fence_post',
+        calculatorId: 'fence_post',
+        seoKey: 'fence_post',
+        title: 'Fence Post & Concrete Bag Calculator',
+        shortLabel: 'Fence Post & Bags',
+        subtitle: 'Post count, rails, pickets & 50-lb/80-lb concrete bags',
+        href: '/fence-post-calculator',
+        routePath: 'fence-post-calculator',
+        group: 'lawn',
+        domain: 'construction',
+        keywords: 'fence post calculator rails pickets 50lb 80lb concrete bags linear feet',
+      },
+    ],
+  },
+  {
+    id: 'concrete',
+    heading: 'Concrete & Masonry Construction',
+    shortHeading: 'Concrete & Masonry',
+    sectionAnchor: 'construction-materials',
+    items: [
+      {
+        id: 'concrete',
+        calculatorId: 'concrete_calc',
+        seoKey: 'concrete_calc',
+        title: 'Concrete Calculators',
+        shortLabel: 'Concrete Slabs & Bags',
+        subtitle: 'Slabs, footings, columns, 80lb bags and mix ratios',
+        href: '/concrete-calculator',
+        routePath: 'concrete-calculator',
+        group: 'concrete',
+        domain: 'construction',
+        keywords: 'concrete slab footing pier column steps 40lb 60lb 80lb bags cement 1:2:4',
+      },
+      {
+        id: 'gravel_hub',
+        calculatorId: 'gravel_aggregate',
+        seoKey: 'gravel_aggregate',
+        title: 'Gravel & Aggregates Hub',
+        shortLabel: 'Gravel & Aggregates Hub',
+        subtitle: 'Custom bulk stone densities, truckloads and metric tonnes',
+        href: '/gravel-calculator',
+        routePath: 'gravel-calculator',
+        group: 'concrete',
+        domain: 'construction',
+        keywords: 'gravel aggregate road base crusher run limestone drainage french drain',
+      },
+      {
+        id: 'masonry_paver',
+        calculatorId: 'paver_masonry',
+        seoKey: 'paver_masonry',
+        subType: 'pavers',
+        title: 'Masonry & Paver Patio Calculator',
+        shortLabel: 'Interlocking Pavers',
+        subtitle: 'Patio pavers, herringbone layouts and polymeric joints',
+        href: '/paving/paver',
+        routePath: 'paving/paver',
+        group: 'concrete',
+        domain: 'construction',
+        keywords: 'paver patio walkway driveway herringbone polymeric sand bedding',
+      },
+      {
+        id: 'block_brick',
+        calculatorId: 'paver_masonry',
+        seoKey: 'cmu_block',
+        subType: 'cmu',
+        title: 'Block, Brick & Mortar Tools',
+        shortLabel: 'CMU Block & Mortar',
+        subtitle: 'CMU concrete blocks, brick courses and mortar bags',
+        href: '/masonry/block',
+        routePath: 'masonry/block',
+        group: 'concrete',
+        domain: 'construction',
+        keywords: 'cmu block cinder brick wall mortar type n type s 8x8x16 masonry',
+      },
+    ],
+  },
+  {
+    id: 'fabric',
+    heading: 'Fabric & Sewing',
+    shortHeading: 'Fabric & Sewing',
+    sectionAnchor: 'fabric-sewing',
+    items: [
+      {
+        id: 'fabric_yardage',
+        calculatorId: 'fabric_cut',
+        seoKey: 'fabric_cut',
+        title: 'Fabric Yardage',
+        shortLabel: 'Fabric Yardage',
+        subtitle: '2D bolt cut planner, offcuts and pattern repeats',
+        href: '/fabric-yardage-calculator',
+        routePath: 'fabric-yardage-calculator',
+        group: 'fabric',
+        domain: 'fabric',
+        keywords: 'fabric yardage 2d cut planner bolt width 44 54 60 sewing pattern repeats',
+      },
+      {
+        id: 'curtain',
+        calculatorId: 'curtains_drapery',
+        seoKey: 'curtains_drapery',
+        title: 'Curtain Calculator',
+        shortLabel: 'Curtains & Drapery',
+        subtitle: 'Window drop, fullness 1.5x–2.5x and double hems',
+        href: '/curtain-fabric-calculator',
+        routePath: 'curtain-fabric-calculator',
+        group: 'fabric',
+        domain: 'fabric',
+        keywords: 'curtain drapery window panel fullness pinch pleat hem header puddle',
+      },
+      {
+        id: 'upholstery',
+        calculatorId: 'upholstery_cushions',
+        seoKey: 'upholstery_cushions',
+        title: 'Upholstery Calculator',
+        shortLabel: 'Upholstery Cushions',
+        subtitle: 'Box cushions, foam inserts, boxing and piping cord',
+        href: '/upholstery-cushion-calculator',
+        routePath: 'upholstery-cushion-calculator',
+        group: 'fabric',
+        domain: 'fabric',
+        keywords: 'upholstery box cushion sofa foam boxing strips welting piping cord',
+      },
+      {
+        id: 'quilt',
+        calculatorId: 'quilt_backing',
+        seoKey: 'quilt_backing',
+        title: 'Quilt Calculator',
+        shortLabel: 'Quilt Backing',
+        subtitle: 'Backing seams, 108" wide-back and mitered binding',
+        href: '/quilt-backing-binding-calculator',
+        routePath: 'quilt-backing-binding-calculator',
+        group: 'fabric',
+        domain: 'fabric',
+        keywords: 'quilt backing binding strips 108 wide back horizontal vertical seams',
+      },
+      {
+        id: 'wallpaper',
+        calculatorId: 'wallpaper_calc',
+        seoKey: 'wallpaper_calc',
+        title: 'Wallpaper & Decor Calculator',
+        shortLabel: 'Wallpaper & Decor',
+        subtitle: 'Accent walls, pattern repeat drops and paste',
+        href: '/wallpaper-calculator',
+        routePath: 'wallpaper-calculator',
+        group: 'fabric',
+        domain: 'fabric',
+        keywords: 'wallpaper wallcovering rolls straight match half drop repeat paste rooms',
+      },
+      {
+        id: 'unit_converter',
+        calculatorId: 'fabric_cut',
+        seoKey: 'unit_converter',
+        title: 'Material & Fabric Unit Converter',
+        shortLabel: 'Unit Converter',
+        subtitle: 'Yards, meters, inches, cubic yards and tons',
+        href: '/fabric/unit-converter',
+        routePath: 'fabric/unit-converter',
+        group: 'fabric',
+        domain: 'fabric',
+        keywords: 'unit converter yards meters inches feet cubic yards square feet tons tonnes',
+        actionType: 'converter',
+      },
+    ],
+  },
+];
+
+export const ALL_DIRECTORY_CALCULATORS: CalculatorDirectoryItem[] = CALCULATOR_GROUPS.flatMap(
+  (g) => g.items
+);
+
+export function findDirectoryItem(
+  calculatorId: string,
+  routePath?: string,
+  subType?: string
+): CalculatorDirectoryItem | undefined {
+  const cleanRoute = routePath?.replace(/^\/+|\/+$/g, '');
+  if (cleanRoute) {
+    const byRoute = ALL_DIRECTORY_CALCULATORS.find((item) => item.routePath === cleanRoute);
+    if (byRoute) return byRoute;
+  }
+  if (subType) {
+    const bySubType = ALL_DIRECTORY_CALCULATORS.find(
+      (item) => item.calculatorId === calculatorId && item.subType === subType
+    );
+    if (bySubType) return bySubType;
+  }
+  return ALL_DIRECTORY_CALCULATORS.find((item) => item.calculatorId === calculatorId);
+}

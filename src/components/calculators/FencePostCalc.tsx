@@ -4,7 +4,7 @@ import { calculateFenceProject } from '../../utils/constructionMath';
 import { ShoppingCart } from 'lucide-react';
 import { DynamicSEOPresets } from '../DynamicSEOPresets';
 import { ProjectPhotoPreview } from '../ProjectPhotoPreview';
-import { readCalculatorQueryParams } from '../../utils/dynamicSEO';
+import { readCalculatorQueryParams, useDynamicCalculatorSEO } from '../../utils/dynamicSEO';
 import {
   CALC_INPUT_CLASS,
   CALC_SELECT_MONO_CLASS,
@@ -90,6 +90,22 @@ export const FencePostCalc: React.FC<FencePostCalcProps> = ({
     },
   ];
 
+  const dynamicSEO = useDynamicCalculatorSEO(
+    {
+      calculatorId: 'fence_post',
+      linearFeet,
+      postSpacingFt,
+      fenceHeightFt,
+      totalPosts: res.totalPosts,
+      totalRails: res.totalRails,
+      totalPickets: res.totalPickets,
+      bags50lbTotal: res.bags50lbTotal,
+      bags80lbTotal: res.bags80lbTotal,
+      unitPrice: costPer50lbBag,
+    },
+    { updateUrlQuery: true }
+  );
+
   const handleAddToBOM = () => {
     onAddToBOM({
       name: `${fenceHeightFt}' Wood Fence (${linearFeet} lin ft) — Posts & Concrete`,
@@ -109,6 +125,7 @@ export const FencePostCalc: React.FC<FencePostCalcProps> = ({
         presetsTitle="Common Residential Fence Runs"
         presets={presets}
         canonicalPath="/fence-post-calculator"
+        currentQuery={dynamicSEO?.queryString}
         currentSummary={`${linearFeet} lin ft = ${res.totalPosts} Posts & ${res.bags50lbTotal} Concrete Bags`}
       />
 

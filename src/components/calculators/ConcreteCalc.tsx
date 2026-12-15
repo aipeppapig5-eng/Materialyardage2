@@ -17,10 +17,12 @@ import {
 interface ConcreteCalcProps {
   system: MeasurementSystem;
   onAddToBOM: (item: Omit<BOMItem, 'id' | 'timestamp'>) => void;
+  routePath?: string;
 }
 
 export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
   onAddToBOM,
+  routePath,
 }) => {
   const initialParams = useMemo(() => readCalculatorQueryParams(), []);
   const [concreteType, setConcreteType] = useState<ConcreteType>(
@@ -64,9 +66,14 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
 
   const res = useMemo(() => calculateConcrete(params), [params]);
 
+  const resolvedCanonicalPath = routePath
+    ? `/${routePath.replace(/^\/+|\/+$/g, '')}`
+    : '/concrete-calculator';
+
   const dynamicSEO = useDynamicCalculatorSEO(
     {
       calculatorId: 'concrete_calc',
+      canonicalPathOverride: resolvedCanonicalPath,
       concreteType,
       slabLength,
       slabWidth,
@@ -165,9 +172,9 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
   return (
     <div className="space-y-6">
       <DynamicSEOPresets
-        presetsTitle="Common Long-Tail Concrete Projects"
+        presetsTitle="Common Concrete Slab, Pad & Column Sizes"
         presets={presets}
-        canonicalPath="/concrete-calculator"
+        canonicalPath={resolvedCanonicalPath}
         currentQuery={dynamicSEO?.queryString}
         currentSummary={dynamicSEO?.h1Context}
       />

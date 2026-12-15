@@ -6,6 +6,8 @@ import { SEO_PAGES } from '../data/seoData';
  */
 export type ConcreteSEOInput = {
   calculatorId: 'concrete_calc';
+  canonicalPathOverride?: string;
+  seoKeyOverride?: string;
   concreteType: 'slab' | 'column' | 'steps';
   // Slab
   slabLength?: number;
@@ -29,6 +31,8 @@ export type ConcreteSEOInput = {
 
 export type MulchSoilSEOInput = {
   calculatorId: 'mulch_soil';
+  canonicalPathOverride?: string;
+  seoKeyOverride?: string;
   materialName: string;
   shape: string;
   dim1: number;
@@ -43,6 +47,8 @@ export type MulchSoilSEOInput = {
 
 export type GravelAggregateSEOInput = {
   calculatorId: 'gravel_aggregate';
+  canonicalPathOverride?: string;
+  seoKeyOverride?: string;
   materialName: string;
   shape: string;
   dim1: number;
@@ -58,6 +64,8 @@ export type GravelAggregateSEOInput = {
 
 export type PaverMasonrySEOInput = {
   calculatorId: 'paver_masonry';
+  canonicalPathOverride?: string;
+  seoKeyOverride?: string;
   subType: 'pavers' | 'masonry';
   // Paver
   patioLength?: number;
@@ -162,6 +170,69 @@ export type RetainingWallSEOInput = {
   unitPrice?: number;
 };
 
+export type RaisedBedSoilSEOInput = {
+  calculatorId: 'raised_bed_soil';
+  lengthFt: number;
+  widthFt: number;
+  depthInches: number;
+  bedCount: number;
+  mixLabel: string;
+  volumeCuYd: number;
+  volumeCuFt: number;
+  bags2CuFt: number;
+  unitPrice?: number;
+};
+
+export type PottingSoilSEOInput = {
+  calculatorId: 'potting_soil';
+  shape: string;
+  dim1: number;
+  dim2: number;
+  heightIn: number;
+  potCount: number;
+  dryQuarts: number;
+  gallons: number;
+  bags32Qt: number;
+  unitPrice?: number;
+};
+
+export type PineStrawSEOInput = {
+  calculatorId: 'pine_straw';
+  areaSqFt: number;
+  depthInches: number;
+  baleType: string;
+  totalBales: number;
+  totalWeightLbs: number;
+  unitPrice?: number;
+};
+
+export type GrassSeedSEOInput = {
+  calculatorId: 'grass_seed';
+  lawnLength: number;
+  lawnWidth: number;
+  areaSqFt: number;
+  seedMode: 'new_lawn' | 'overseed';
+  speciesName: string;
+  ratePer1000: number;
+  totalLbs: number;
+  bags25lb: number;
+  starterFertilizerLbs: number;
+  unitPrice?: number;
+};
+
+export type FencePostSEOInput = {
+  calculatorId: 'fence_post';
+  linearFeet: number;
+  postSpacingFt: number;
+  fenceHeightFt: number;
+  totalPosts: number;
+  totalRails: number;
+  totalPickets: number;
+  bags50lbTotal: number;
+  bags80lbTotal: number;
+  unitPrice?: number;
+};
+
 export type CalculatorSEOInput =
   | ConcreteSEOInput
   | MulchSoilSEOInput
@@ -173,10 +244,16 @@ export type CalculatorSEOInput =
   | QuiltBackingSEOInput
   | UpholsterySEOInput
   | WallpaperSEOInput
-  | RetainingWallSEOInput;
+  | RetainingWallSEOInput
+  | RaisedBedSoilSEOInput
+  | PottingSoilSEOInput
+  | PineStrawSEOInput
+  | GrassSeedSEOInput
+  | FencePostSEOInput;
 
 export interface DynamicSEOResult {
   calculatorId?: string;
+  seoKey?: string;
   title: string;
   metaDescription: string;
   keywords: string[];
@@ -288,18 +365,18 @@ export function generateDynamicSEO(input: CalculatorSEOInput): DynamicSEOResult 
 
       return {
         title: `${mat} Calculator: ${area} Sq Ft at ${depth}" Depth — ${cuYd} Cu Yds | Material Yardage`,
-        metaDescription: `Calculate ${mat.toLowerCase()} for a ${area} sq ft garden bed at ${depth}" depth: requires ${cuYd} cubic yards (${bags} bags of 2 cu ft or ${input.weightTons.toFixed(2)} tons).`,
+        metaDescription: `Calculate ${mat.toLowerCase()} for a ${area} sq ft area at ${depth}" depth: requires ${cuYd} cubic yards (${bags} bags of 2 cu ft or ${input.weightTons.toFixed(2)} tons).`,
         keywords: [
-          `how much mulch for ${area} sq ft`,
-          `${area} sq ft mulch calculator ${depth} inches deep`,
-          `how many bags of mulch for ${area} sq ft`,
+          `how much ${mat.toLowerCase()} for ${area} sq ft`,
+          `${area} sq ft ${mat.toLowerCase()} calculator ${depth} inches deep`,
+          `how many bags of ${mat.toLowerCase()} for ${area} sq ft`,
           `${mat.toLowerCase()} calculator cubic yards`,
-          `${area} sq ft ${depth} inch depth mulch bags`,
+          `${area} sq ft ${depth} inch depth ${mat.toLowerCase()}`,
           'garden soil volume calculator',
         ],
         canonicalPath: '/mulch-calculator',
         queryString: `area=${area}&depth=${depth}&shape=${input.shape}`,
-        h1Context: `${area} Sq Ft Bed at ${depth}" Depth (${mat})`,
+        h1Context: `${area} Sq Ft at ${depth}" Depth (${mat})`,
         calculatedValues: {
           areaSqFt: area,
           depthInches: depth,
@@ -499,38 +576,38 @@ export function generateDynamicSEO(input: CalculatorSEOInput): DynamicSEOResult 
           `${w}x${l} quilt on ${bolt} inch fabric`,
           'quilt backing yardage and seam planner',
         ],
-        canonicalPath: '/quilt-backing-calculator',
-        queryString: `w=${w}&l=${l}&bolt=${bolt}`,
-        h1Context: `${w}" × ${l}" Quilt Top (${bolt}" Fabric)`,
-        calculatedValues: {
-          quiltWidth: w,
-          quiltLength: l,
-          boltWidth: bolt,
-          totalYards,
-          backingYards: backingYds,
-          bindingYards: bindingYds,
-        },
-      };
-    }
+          canonicalPath: '/quilt-backing-binding-calculator',
+          queryString: `w=${w}&l=${l}&bolt=${bolt}`,
+          h1Context: `${w}" × ${l}" Quilt Top (${bolt}" Fabric)`,
+          calculatedValues: {
+            quiltWidth: w,
+            quiltLength: l,
+            boltWidth: bolt,
+            totalYards,
+            backingYards: backingYds,
+            bindingYards: bindingYds,
+          },
+        };
+      }
 
-    case 'upholstery_cushions': {
-      const count = input.cushionCount;
-      const w = input.cushionWidth;
-      const d = input.cushionDepth;
-      const thick = input.foamThickness;
-      const yards = input.totalFabricYards.toFixed(2);
+      case 'upholstery_cushions': {
+        const count = input.cushionCount;
+        const w = input.cushionWidth;
+        const d = input.cushionDepth;
+        const thick = input.foamThickness;
+        const yards = input.totalFabricYards.toFixed(2);
 
-      return {
-        title: `${count} Box Cushions (${w}" × ${d}" × ${thick}") — ${yards} Yds Upholstery | Material Yardage`,
-        metaDescription: `Calculate upholstery fabric for ${count} box cushions (${w}" × ${d}" × ${thick}"): requires ${yards} yards of ${input.fabricWidth}" decorator fabric with boxing strips and welting cord.`,
-        keywords: [
-          `upholstery fabric for ${count} box cushions`,
-          `box cushion yardage calculator ${w}x${d}x${thick}`,
-          `how many yards of fabric for ${count} cushions`,
-          'cushion foam and boxing strip fabric calculator',
-          'furniture reupholstery fabric yardage',
-        ],
-        canonicalPath: '/upholstery-calculator',
+        return {
+          title: `${count} Box Cushions (${w}" × ${d}" × ${thick}") — ${yards} Yds Upholstery | Material Yardage`,
+          metaDescription: `Calculate upholstery fabric for ${count} box cushions (${w}" × ${d}" × ${thick}"): requires ${yards} yards of ${input.fabricWidth}" decorator fabric with boxing strips and welting cord.`,
+          keywords: [
+            `upholstery fabric for ${count} box cushions`,
+            `box cushion yardage calculator ${w}x${d}x${thick}`,
+            `how many yards of fabric for ${count} cushions`,
+            'cushion foam and boxing strip fabric calculator',
+            'furniture reupholstery fabric yardage',
+          ],
+          canonicalPath: '/upholstery-cushion-calculator',
         queryString: `count=${count}&w=${w}&d=${d}&t=${thick}`,
         h1Context: `${count}× Cushions (${w}" × ${d}" × ${thick}")`,
         calculatedValues: {
@@ -588,7 +665,7 @@ export function generateDynamicSEO(input: CalculatorSEOInput): DynamicSEOResult 
           `retaining wall base gravel and drainage calculator`,
           `retaining wall block estimator`,
         ],
-        canonicalPath: '/masonry/retaining-wall',
+        canonicalPath: '/retaining-wall-calculator',
         queryString: `l=${l}&h=${h}&blocks=${blocks}`,
         h1Context: `${l}' × ${h}' Wall (${blocks} Blocks & Base Kit)`,
         calculatedValues: {
@@ -600,14 +677,147 @@ export function generateDynamicSEO(input: CalculatorSEOInput): DynamicSEOResult 
         },
       };
     }
+
+    case 'raised_bed_soil': {
+      const l = input.lengthFt || 8;
+      const w = input.widthFt || 4;
+      const d = input.depthInches || 12;
+      const beds = input.bedCount || 1;
+      const cuYd = input.volumeCuYd.toFixed(2);
+      return {
+        title: `${beds}× (${l}' × ${w}') Raised Bed Soil (${d}" Deep) — ${cuYd} Cu Yds | Material Yardage`,
+        metaDescription: `Calculate soil for ${beds} raised garden bed${beds > 1 ? 's' : ''} (${l}' × ${w}' × ${d}"): requires ${cuYd} cubic yards (${input.volumeCuFt.toFixed(1)} cu ft or ${input.bags2CuFt} bags of 2 cu ft) with ${input.mixLabel}.`,
+        keywords: [
+          `${l}x${w} raised bed soil calculator`,
+          `how much soil for ${beds} ${l} by ${w} raised beds`,
+          'raised garden bed mix calculator',
+          'square foot garden soil volume',
+        ],
+        canonicalPath: '/raised-bed-soil-calculator',
+        queryString: `l=${l}&w=${w}&depth=${d}&beds=${beds}`,
+        h1Context: `${beds}× (${l}' × ${w}' × ${d}") Raised Bed Blend`,
+        calculatedValues: {
+          lengthFt: l,
+          widthFt: w,
+          depthInches: d,
+          bedCount: beds,
+          cubicYards: cuYd,
+          bags2CuFt: input.bags2CuFt,
+        },
+      };
+    }
+
+    case 'potting_soil': {
+      const pots = input.potCount || 1;
+      const qts = input.dryQuarts.toFixed(1);
+      const gal = input.gallons.toFixed(1);
+      return {
+        title: `${pots}× Planters (${input.dim1}" × ${input.heightIn}") — ${qts} Dry Quarts Potting Mix | Material Yardage`,
+        metaDescription: `Calculate potting soil for ${pots} ${input.shape.replace(/_/g, ' ')} container${pots > 1 ? 's' : ''}: requires ${qts} dry quarts (${gal} gallons or ${input.bags32Qt} bags of 32-qt mix).`,
+        keywords: [
+          `potting soil for ${input.dim1} inch pot`,
+          'planter potting mix calculator',
+          'dry quarts to potting bags calculator',
+        ],
+        canonicalPath: '/potting-soil-calculator',
+        queryString: `shape=${input.shape}&dim1=${input.dim1}&dim2=${input.dim2}&h=${input.heightIn}`,
+        h1Context: `${pots}× Planter Containers (${qts} Dry Quarts)`,
+        calculatedValues: {
+          potCount: pots,
+          dryQuarts: qts,
+          gallons: gal,
+          bags32Qt: input.bags32Qt,
+        },
+      };
+    }
+
+    case 'pine_straw': {
+      const area = Math.round(input.areaSqFt);
+      const depth = input.depthInches || 3;
+      const bales = input.totalBales;
+      return {
+        title: `Pine Straw Calculator: ${area} Sq Ft (${depth}" Depth) — ${bales} Bales | Material Yardage`,
+        metaDescription: `Calculate pine straw for a ${area} sq ft landscape bed at ${depth}" depth: requires ${bales} ${input.baleType === 'longleaf_jumbo' ? 'longleaf jumbo' : 'standard square'} bales (~${input.totalWeightLbs} lbs).`,
+        keywords: [
+          `how many bales of pine straw for ${area} sq ft`,
+          `${area} sq ft pine straw calculator`,
+          'longleaf pine needle bale calculator',
+        ],
+        canonicalPath: '/pine-straw-calculator',
+        queryString: `area=${area}&depth=${depth}`,
+        h1Context: `${area} Sq Ft @ ${depth}" Depth (${bales} Bales)`,
+        calculatedValues: {
+          areaSqFt: area,
+          depthInches: depth,
+          totalBales: bales,
+          totalWeightLbs: input.totalWeightLbs,
+        },
+      };
+    }
+
+    case 'grass_seed': {
+      const area = Math.round(input.areaSqFt);
+      const lbs = input.totalLbs.toFixed(1);
+      const modeLabel = input.seedMode === 'new_lawn' ? 'New Lawn' : 'Overseeding';
+      return {
+        title: `${area.toLocaleString()} Sq Ft Grass Seed (${modeLabel}) — ${lbs} Lbs | Material Yardage`,
+        metaDescription: `Calculate ${input.speciesName} seed for ${area.toLocaleString()} sq ft (${modeLabel.toLowerCase()} at ${input.ratePer1000} lbs/1k sq ft): requires ${lbs} lbs (${input.bags25lb} × 25-lb bags) plus ${input.starterFertilizerLbs} lbs starter fertilizer.`,
+        keywords: [
+          `how much grass seed for ${area} sq ft`,
+          `${area} sq ft ${input.seedMode === 'new_lawn' ? 'new lawn' : 'overseeding'} grass seed calculator`,
+          `${input.speciesName.toLowerCase()} seeding rate`,
+        ],
+        canonicalPath: '/grass-seed-calculator',
+        queryString: `l=${input.lawnLength}&w=${input.lawnWidth}&mode=${input.seedMode}`,
+        h1Context: `${area.toLocaleString()} Sq Ft ${modeLabel} (${lbs} Lbs Seed)`,
+        calculatedValues: {
+          areaSqFt: area,
+          ratePer1000: input.ratePer1000,
+          totalLbs: lbs,
+          bags25lb: input.bags25lb,
+        },
+      };
+    }
+
+    case 'fence_post': {
+      const lf = input.linearFeet || 120;
+      const posts = input.totalPosts;
+      const bags = input.bags50lbTotal;
+      return {
+        title: `${lf} Ft Fence Calculator (${input.fenceHeightFt}' High) — ${posts} Posts & ${bags} Concrete Bags | Material Yardage`,
+        metaDescription: `Calculate fence materials for ${lf} linear feet (${input.postSpacingFt}' spacing): requires ${posts} posts, ${input.totalRails} horizontal rails, ${input.totalPickets} pickets, and ${bags} × 50-lb concrete bags.`,
+        keywords: [
+          `${lf} foot fence post calculator`,
+          `how many bags of concrete for ${posts} fence posts`,
+          `${lf} linear feet privacy fence materials`,
+        ],
+        canonicalPath: '/fence-post-calculator',
+        queryString: `linearFeet=${lf}&spacing=${input.postSpacingFt}&h=${input.fenceHeightFt}`,
+        h1Context: `${lf} Lin Ft Fence (${posts} Posts, ${bags} Bags)`,
+        calculatedValues: {
+          linearFeet: lf,
+          totalPosts: posts,
+          totalRails: input.totalRails,
+          totalPickets: input.totalPickets,
+          bags50lbTotal: bags,
+        },
+      };
+    }
   }
 };
 
   const raw = getRawSEO();
-  const pageSeo = SEO_PAGES[input.calculatorId];
+  const overrideCanonical =
+    'canonicalPathOverride' in input ? input.canonicalPathOverride : undefined;
+  const overrideSeoKey =
+    'seoKeyOverride' in input ? input.seoKeyOverride : undefined;
+  const targetSeoKey = overrideSeoKey || input.calculatorId;
+  const pageSeo = SEO_PAGES[targetSeoKey] || SEO_PAGES[input.calculatorId];
   return {
     ...raw,
+    canonicalPath: overrideCanonical || raw.canonicalPath,
     calculatorId: input.calculatorId,
+    seoKey: targetSeoKey,
     faqs: pageSeo?.faqs || [],
   };
 }
@@ -653,20 +863,23 @@ export function injectDynamicSEO(
     : `https://www.materialyardage.com${seo.canonicalPath}`;
 
   setMeta('og:url', fullUrl, true);
+  setMeta('og:image', 'https://www.materialyardage.com/og-image.svg', true);
 
   // 5. Twitter cards
   setMeta('twitter:card', 'summary_large_image');
   setMeta('twitter:title', seo.title);
   setMeta('twitter:description', seo.metaDescription);
+  setMeta('twitter:image', 'https://www.materialyardage.com/og-image.svg');
 
   // 6. Canonical link
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.materialyardage.com';
   let canonicalEl = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
   if (!canonicalEl) {
     canonicalEl = document.createElement('link');
     canonicalEl.setAttribute('rel', 'canonical');
     document.head.appendChild(canonicalEl);
   }
-  canonicalEl.setAttribute('href', `${window.location.origin}${seo.canonicalPath}`);
+  canonicalEl.setAttribute('href', `${origin}${seo.canonicalPath}`);
 
   // 7. Inject / Update Schema.org JSON-LD structured data with long-tail item details
   try {
@@ -678,8 +891,13 @@ export function injectDynamicSEO(
       document.head.appendChild(scriptEl);
     }
 
-    const targetCalcId = seo.calculatorId || Object.keys(SEO_PAGES).find(k => SEO_PAGES[k].canonicalPath === seo.canonicalPath);
-    const pageSeo = targetCalcId ? SEO_PAGES[targetCalcId] : undefined;
+    const targetCalcId =
+      seo.seoKey ||
+      seo.calculatorId ||
+      Object.keys(SEO_PAGES).find(k => SEO_PAGES[k].canonicalPath === seo.canonicalPath);
+    const pageSeo =
+      (targetCalcId && SEO_PAGES[targetCalcId]) ||
+      (seo.calculatorId ? SEO_PAGES[seo.calculatorId] : undefined);
     const pageFaqs = (seo.faqs && seo.faqs.length > 0) ? seo.faqs : pageSeo?.faqs || [];
 
     const schemaGraph: any[] = [
@@ -693,13 +911,6 @@ export function injectDynamicSEO(
         browserRequirements: 'Requires JavaScript and HTML5',
         description: seo.metaDescription,
         image: 'https://www.materialyardage.com/og-image.svg',
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '1420',
-          bestRating: '5',
-          worstRating: '1',
-        },
         offers: {
           '@type': 'Offer',
           price: '0',

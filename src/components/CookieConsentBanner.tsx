@@ -27,6 +27,8 @@ function updateGtagConsent(prefs: CookiePreferences) {
         ad_storage: prefs.advertising ? 'granted' : 'denied',
         ad_user_data: prefs.advertising ? 'granted' : 'denied',
         ad_personalization: prefs.advertising ? 'granted' : 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
       });
     }
   } catch {
@@ -62,10 +64,33 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
 
   useEffect(() => {
     if (forceOpen) {
+      try {
+        const saved = localStorage.getItem(CONSENT_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved) as CookiePreferences;
+          setAnalyticsEnabled(Boolean(parsed.analytics));
+          setAdsEnabled(Boolean(parsed.advertising));
+        }
+      } catch {
+        // Keep current toggle values if storage is unavailable
+      }
       setIsVisible(true);
       setShowCustomize(true);
     }
   }, [forceOpen]);
+
+  useEffect(() => {
+    if (!forceOpen || !isVisible) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsVisible(false);
+        setShowCustomize(false);
+        onCloseForceOpen?.();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [forceOpen, isVisible, onCloseForceOpen]);
 
   const savePreferences = (analytics: boolean, advertising: boolean) => {
     const prefs: CookiePreferences = {
@@ -92,7 +117,7 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
   return (
     <aside
       aria-label="Cookie and Privacy Consent"
-      className="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-50 bg-white border border-slate-300 rounded-2xl shadow-xl p-4 text-xs text-slate-700"
+      className="fixed bottom-3 right-3 left-3 sm:bottom-4 sm:right-4 sm:left-auto sm:max-w-md z-40 max-h-[85vh] overflow-y-auto bg-white border border-slate-300 rounded-2xl shadow-xl p-4 text-xs text-slate-700"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">

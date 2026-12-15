@@ -15,27 +15,28 @@ interface SEOGuideSectionProps {
 }
 
 const RELATED_CALC_GUIDE_FALLBACKS: Record<string, string[]> = {
-  mulch_soil: ['mulch_soil', 'topsoil_calc', 'pine_straw'],
-  topsoil_calc: ['topsoil_calc', 'raised_bed_soil', 'mulch_soil'],
-  compost_calc: ['topsoil_calc', 'raised_bed_soil', 'mulch_soil'],
+  mulch_soil: ['mulch_soil', 'topsoil_calc', 'playground_mulch', 'pine_straw'],
+  topsoil_calc: ['topsoil_calc', 'lawn_leveling_sand', 'raised_bed_soil', 'mulch_soil'],
+  compost_calc: ['topsoil_calc', 'lawn_leveling_sand', 'raised_bed_soil', 'mulch_soil'],
   fill_dirt: ['topsoil_calc', 'gravel_aggregate', 'retaining_wall'],
-  raised_bed_soil: ['raised_bed_soil', 'topsoil_calc', 'mulch_soil'],
-  potting_soil: ['raised_bed_soil', 'topsoil_calc', 'mulch_soil'],
-  gravel_aggregate: ['gravel_aggregate', 'crushed_stone', 'paver_masonry'],
-  crushed_stone: ['crushed_stone', 'gravel_aggregate', 'retaining_wall'],
-  pea_gravel: ['gravel_aggregate', 'crushed_stone', 'paver_masonry'],
-  decomposed_granite: ['gravel_aggregate', 'paver_masonry', 'crushed_stone'],
-  river_rock: ['gravel_aggregate', 'crushed_stone', 'mulch_soil'],
-  lawn_leveling_sand: ['topsoil_calc', 'sod_turf', 'grass_seed'],
-  concrete_calc: ['concrete_calc', 'fence_post', 'paver_masonry'],
-  paver_masonry: ['paver_masonry', 'gravel_aggregate', 'retaining_wall'],
-  paver_base: ['paver_masonry', 'gravel_aggregate', 'crushed_stone'],
-  retaining_wall: ['retaining_wall', 'crushed_stone', 'paver_masonry'],
-  sod_turf: ['sod_turf', 'grass_seed', 'topsoil_calc'],
-  grass_seed: ['grass_seed', 'sod_turf', 'topsoil_calc'],
+  raised_bed_soil: ['raised_bed_soil', 'potting_soil', 'topsoil_calc', 'mulch_soil'],
+  potting_soil: ['potting_soil', 'raised_bed_soil', 'topsoil_calc', 'mulch_soil'],
+  gravel_aggregate: ['gravel_aggregate', 'crushed_stone', 'decomposed_granite', 'paver_masonry'],
+  crushed_stone: ['crushed_stone', 'gravel_aggregate', 'decomposed_granite', 'retaining_wall'],
+  pea_gravel: ['decomposed_granite', 'gravel_aggregate', 'crushed_stone', 'paver_masonry'],
+  decomposed_granite: ['decomposed_granite', 'gravel_aggregate', 'paver_masonry', 'crushed_stone'],
+  river_rock: ['decomposed_granite', 'gravel_aggregate', 'crushed_stone', 'mulch_soil'],
+  lawn_leveling_sand: ['lawn_leveling_sand', 'topsoil_calc', 'sod_turf', 'grass_seed'],
+  concrete_calc: ['concrete_calc', 'fence_post', 'paver_masonry', 'cmu_block'],
+  paver_masonry: ['paver_masonry', 'cmu_block', 'decomposed_granite', 'retaining_wall'],
+  paver_base: ['paver_masonry', 'decomposed_granite', 'gravel_aggregate', 'crushed_stone'],
+  cmu_block: ['cmu_block', 'paver_masonry', 'concrete_calc', 'retaining_wall'],
+  retaining_wall: ['retaining_wall', 'crushed_stone', 'paver_masonry', 'cmu_block'],
+  sod_turf: ['sod_turf', 'grass_seed', 'lawn_leveling_sand', 'topsoil_calc'],
+  grass_seed: ['grass_seed', 'sod_turf', 'lawn_leveling_sand', 'topsoil_calc'],
   fence_post: ['fence_post', 'concrete_calc', 'crushed_stone'],
-  pine_straw: ['pine_straw', 'mulch_soil', 'raised_bed_soil'],
-  playground_mulch: ['mulch_soil', 'pine_straw', 'gravel_aggregate'],
+  pine_straw: ['pine_straw', 'mulch_soil', 'playground_mulch', 'raised_bed_soil'],
+  playground_mulch: ['playground_mulch', 'mulch_soil', 'pine_straw', 'gravel_aggregate'],
   fabric_cut: ['fabric_cut', 'upholstery_cushions', 'quilt_backing'],
   curtains_drapery: ['curtains_drapery', 'wallpaper_calc', 'fabric_cut'],
   quilt_backing: ['quilt_backing', 'fabric_cut', 'curtains_drapery'],
@@ -79,7 +80,7 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({
     const seen = new Set<string>();
     for (const key of targetKeys) {
       for (const guide of uniqueGuides) {
-        if (!seen.has(guide.slug) && guide.calculatorId === key) {
+        if (!seen.has(guide.slug) && (guide.calculatorId === key || guide.imageKey === key)) {
           ordered.push(guide);
           seen.add(guide.slug);
           if (ordered.length >= 3) break;
@@ -116,7 +117,7 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({
           </a>
         </div>
         <h2 className="text-2xl font-bold text-slate-900 tracking-tight text-balance">
-          How to Calculate {seo.h1}
+          Calculation Guide &amp; Formula: {seo.h1}
         </h2>
         <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
           {seo.lead}
@@ -163,6 +164,9 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({
             <img
               src={imgMeta.src}
               alt={imgMeta.alt}
+              width={1024}
+              height={572}
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
               loading="lazy"
@@ -254,7 +258,7 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2 text-[11px]">
-                    <span className="font-semibold text-emerald-800">{guide.categoryLabel}</span>
+                    <span className="font-semibold text-emerald-800">{guide.clusterLabel || guide.categoryLabel}</span>
                     <span className="text-slate-400 tabular-nums">{guide.readTime}</span>
                   </div>
                   <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-900 leading-snug">
@@ -272,27 +276,6 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({
             ))}
           </div>
         </div>
-      )}
-
-      {/* Frequently Asked Questions (FAQPage Schema target for Google Rich Snippets) */}
-      {seo.faqs && seo.faqs.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'FAQPage',
-              mainEntity: seo.faqs.map(faq => ({
-                '@type': 'Question',
-                name: faq.question,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: faq.answer,
-                },
-              })),
-            }),
-          }}
-        />
       )}
 
       <div className="space-y-4 pt-4">

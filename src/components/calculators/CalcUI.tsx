@@ -1,25 +1,25 @@
 import React from 'react';
 
 export const CALC_INPUT_CLASS =
-  'w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg font-mono tabular-nums text-slate-900 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-hidden transition-colors';
+  'w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs bg-white border border-slate-300 rounded-lg font-mono tabular-nums text-slate-900 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-hidden transition-colors';
 
 export const CALC_SELECT_CLASS =
-  'w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg text-slate-900 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-hidden transition-colors cursor-pointer';
+  'w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs bg-white border border-slate-300 rounded-lg text-slate-900 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-hidden transition-colors cursor-pointer';
 
 export const CALC_SELECT_MONO_CLASS =
-  'w-full px-3 py-2 text-xs bg-white border border-slate-300 rounded-lg font-mono tabular-nums text-slate-900 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-hidden transition-colors cursor-pointer';
+  'w-full px-3 py-2.5 sm:py-2 text-base sm:text-xs bg-white border border-slate-300 rounded-lg font-mono tabular-nums text-slate-900 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-hidden transition-colors cursor-pointer';
 
 export const CALC_CHECKBOX_CLASS =
   'w-4 h-4 rounded border-slate-300 accent-emerald-800 cursor-pointer shrink-0';
 
 export const CALC_PRIMARY_BTN_CLASS =
-  'w-full py-2.5 px-4 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer';
+  'w-full min-h-[42px] sm:min-h-0 py-2.5 px-4 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer';
 
 export const CALC_SECONDARY_BTN_CLASS =
-  'w-full py-2 px-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-300 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer';
+  'w-full min-h-[40px] sm:min-h-0 py-2 px-3 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 hover:border-slate-300 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer';
 
 export const CALC_COMPARE_BTN_CLASS =
-  'w-full py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-200 hover:border-emerald-300 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer';
+  'w-full min-h-[40px] sm:min-h-0 py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-950 border border-emerald-200 hover:border-emerald-300 rounded-lg text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-2xs cursor-pointer';
 
 interface CurrencyInputProps {
   value: number;
@@ -37,7 +37,7 @@ export const CurrencyInput: React.FC<CurrencyInputProps> = ({
   className = '',
 }) => (
   <div className={`relative ${className}`}>
-    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none select-none">
+    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm sm:text-xs text-slate-400 pointer-events-none select-none">
       $
     </span>
     <input
@@ -46,7 +46,7 @@ export const CurrencyInput: React.FC<CurrencyInputProps> = ({
       step={step}
       value={value}
       onChange={e => onChange(Number(e.target.value))}
-      className="w-full pl-6 pr-3 py-2 text-xs bg-white border border-slate-300 rounded-lg font-mono tabular-nums text-slate-900 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-hidden transition-colors"
+      className="w-full pl-6 pr-3 py-2.5 sm:py-2 text-base sm:text-xs bg-white border border-slate-300 rounded-lg font-mono tabular-nums text-slate-900 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/15 focus:outline-hidden transition-colors"
     />
   </div>
 );

@@ -4,7 +4,7 @@ import { calculateGrassSeed } from '../../utils/constructionMath';
 import { ShoppingCart } from 'lucide-react';
 import { DynamicSEOPresets } from '../DynamicSEOPresets';
 import { ProjectPhotoPreview } from '../ProjectPhotoPreview';
-import { readCalculatorQueryParams } from '../../utils/dynamicSEO';
+import { readCalculatorQueryParams, useDynamicCalculatorSEO } from '../../utils/dynamicSEO';
 import {
   CALC_INPUT_CLASS,
   CALC_SELECT_CLASS,
@@ -86,6 +86,23 @@ export const GrassSeedCalc: React.FC<GrassSeedCalcProps> = ({
     },
   ];
 
+  const dynamicSEO = useDynamicCalculatorSEO(
+    {
+      calculatorId: 'grass_seed',
+      lawnLength,
+      lawnWidth,
+      areaSqFt,
+      seedMode,
+      speciesName: activeSpecies.name,
+      ratePer1000,
+      totalLbs: res.totalLbs,
+      bags25lb: res.bags25lb,
+      starterFertilizerLbs: res.starterFertilizerLbs,
+      unitPrice: pricePerLb,
+    },
+    { updateUrlQuery: true }
+  );
+
   const handleAddToBOM = () => {
     onAddToBOM({
       name: `${activeSpecies.name} Seed (${seedMode === 'new_lawn' ? 'New Lawn' : 'Overseed'})`,
@@ -105,6 +122,7 @@ export const GrassSeedCalc: React.FC<GrassSeedCalcProps> = ({
         presetsTitle="Common Lawn Seeding Scenarios"
         presets={presets}
         canonicalPath="/grass-seed-calculator"
+        currentQuery={dynamicSEO?.queryString}
         currentSummary={`${areaSqFt.toLocaleString()} sq ft (${seedMode === 'new_lawn' ? 'New Lawn' : 'Overseeding'}) = ${res.totalLbs.toFixed(1)} lbs`}
       />
 

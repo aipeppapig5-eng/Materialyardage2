@@ -6,6 +6,7 @@ export interface SEOPayload {
   keywords?: string[];
   canonicalUrl?: string;
   h1?: string;
+  schemaType?: 'WebApplication' | 'Article';
   faqs?: { question: string; answer: string }[];
   breadcrumbs?: { name: string; url: string }[];
 }
@@ -49,9 +50,10 @@ export function updateDocumentSEO(
   }
 
   // OpenGraph
+  const ogType = 'schemaType' in seo && seo.schemaType === 'Article' ? 'article' : 'website';
   setMeta('og:title', seo.title, true);
   setMeta('og:description', seo.metaDescription, true);
-  setMeta('og:type', 'website', true);
+  setMeta('og:type', ogType, true);
   setMeta('og:url', currentUrl, true);
   setMeta('og:site_name', 'Material Yardage', true);
   setMeta('og:image', 'https://www.materialyardage.com/og-image.svg', true);
@@ -73,7 +75,7 @@ export function updateDocumentSEO(
   }
   canonicalEl.setAttribute('href', currentUrl);
 
-  // Schema.org Structured Data (WebApplication + AggregateRating + BreadcrumbList + FAQPage + HowTo)
+  // Schema.org Structured Data (Organization + WebApplication + BreadcrumbList + HowTo + FAQPage)
   const schemaGraph: any[] = [
     {
       '@type': 'Organization',
@@ -91,35 +93,45 @@ export function updateDocumentSEO(
       },
       description: 'Engineering-calibrated material, landscaping, concrete, masonry, and fabric yardage estimation tools.',
     },
-    {
-      '@type': 'WebApplication',
-      '@id': `${currentUrl}#calculator`,
-      name: seo.title,
-      url: currentUrl,
-      applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'All',
-      browserRequirements: 'Requires JavaScript and HTML5',
-      description: seo.metaDescription,
-      image: 'https://www.materialyardage.com/og-image.svg',
-      author: {
-        '@id': 'https://www.materialyardage.com/#organization',
-      },
-      publisher: {
-        '@id': 'https://www.materialyardage.com/#organization',
-      },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '1420',
-        bestRating: '5',
-        worstRating: '1',
-      },
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-      },
-    },
+    'schemaType' in seo && seo.schemaType === 'Article'
+      ? {
+          '@type': 'Article',
+          '@id': `${currentUrl}#article`,
+          headline: ('h1' in seo && seo.h1) || seo.title,
+          description: seo.metaDescription,
+          url: currentUrl,
+          image: 'https://www.materialyardage.com/og-image.svg',
+          dateModified: '2026-12-15',
+          ...(seo.keywords && seo.keywords.length > 0 ? { keywords: seo.keywords.join(', ') } : {}),
+          author: {
+            '@id': 'https://www.materialyardage.com/#organization',
+          },
+          publisher: {
+            '@id': 'https://www.materialyardage.com/#organization',
+          },
+        }
+      : {
+          '@type': 'WebApplication',
+          '@id': `${currentUrl}#calculator`,
+          name: seo.title,
+          url: currentUrl,
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'All',
+          browserRequirements: 'Requires JavaScript and HTML5',
+          description: seo.metaDescription,
+          image: 'https://www.materialyardage.com/og-image.svg',
+          author: {
+            '@id': 'https://www.materialyardage.com/#organization',
+          },
+          publisher: {
+            '@id': 'https://www.materialyardage.com/#organization',
+          },
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+          },
+        },
     {
       '@type': 'BreadcrumbList',
       itemListElement:

@@ -4,7 +4,7 @@ import { calculatePottingSoil, PlanterShape } from '../../utils/constructionMath
 import { ShoppingCart } from 'lucide-react';
 import { DynamicSEOPresets } from '../DynamicSEOPresets';
 import { ProjectPhotoPreview } from '../ProjectPhotoPreview';
-import { readCalculatorQueryParams } from '../../utils/dynamicSEO';
+import { readCalculatorQueryParams, useDynamicCalculatorSEO } from '../../utils/dynamicSEO';
 import {
   CALC_INPUT_CLASS,
   CALC_PRIMARY_BTN_CLASS,
@@ -81,6 +81,22 @@ export const PottingSoilCalc: React.FC<PottingSoilCalcProps> = ({
     },
   ];
 
+  const dynamicSEO = useDynamicCalculatorSEO(
+    {
+      calculatorId: 'potting_soil',
+      shape,
+      dim1,
+      dim2,
+      heightIn,
+      potCount,
+      dryQuarts: res.dryQuarts,
+      gallons: res.gallons,
+      bags32Qt: res.bags32Qt,
+      unitPrice: pricePer32QtBag,
+    },
+    { updateUrlQuery: true }
+  );
+
   const handleAddToBOM = () => {
     onAddToBOM({
       name: `Potting Mix (${potCount}× ${shape.replace('_', ' ')} planters)`,
@@ -100,6 +116,7 @@ export const PottingSoilCalc: React.FC<PottingSoilCalcProps> = ({
         presetsTitle="Common Container & Grow Bag Presets"
         presets={presets}
         canonicalPath="/potting-soil-calculator"
+        currentQuery={dynamicSEO?.queryString}
         currentSummary={`${potCount}× Containers = ${res.dryQuarts.toFixed(1)} Dry Quarts (${res.totalCuFt.toFixed(2)} cu ft)`}
       />
 

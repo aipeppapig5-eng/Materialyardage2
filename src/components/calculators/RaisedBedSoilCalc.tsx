@@ -5,7 +5,7 @@ import { ShoppingCart } from 'lucide-react';
 import { DynamicSEOPresets } from '../DynamicSEOPresets';
 import { ProjectPhotoPreview } from '../ProjectPhotoPreview';
 import { VisualShapePreview } from '../VisualShapePreview';
-import { readCalculatorQueryParams } from '../../utils/dynamicSEO';
+import { readCalculatorQueryParams, useDynamicCalculatorSEO } from '../../utils/dynamicSEO';
 import {
   CALC_INPUT_CLASS,
   CALC_SELECT_CLASS,
@@ -27,7 +27,9 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
   const [lengthFt, setLengthFt] = useState<number>(Number(initialParams.l || initialParams.length) || 8);
   const [widthFt, setWidthFt] = useState<number>(Number(initialParams.w || initialParams.width) || 4);
   const [depthInches, setDepthInches] = useState<number>(Number(initialParams.depth) || 12);
-  const [bedCount, setBedCount] = useState<number>(initialParams.l || initialParams.length ? 1 : 2);
+  const [bedCount, setBedCount] = useState<number>(
+    Number(initialParams.beds) || (initialParams.l || initialParams.length ? 1 : 2)
+  );
   const [mixPreset, setMixPreset] = useState<RaisedBedMixPreset>('garden_50_30_20');
   const [settlementPercent, setSettlementPercent] = useState<number>(5);
   const [pricePerCuYd, setPricePerCuYd] = useState<number>(52);
@@ -111,6 +113,22 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
     },
   }[mixPreset];
 
+  const dynamicSEO = useDynamicCalculatorSEO(
+    {
+      calculatorId: 'raised_bed_soil',
+      lengthFt,
+      widthFt,
+      depthInches,
+      bedCount,
+      mixLabel: mixInfo.label,
+      volumeCuYd: res.volumeCuYd,
+      volumeCuFt: res.volumeCuFt,
+      bags2CuFt: res.bags2CuFt,
+      unitPrice: pricePerCuYd,
+    },
+    { updateUrlQuery: true }
+  );
+
   const handleAddToBOM = () => {
     onAddToBOM({
       name: `Raised Bed Soil Blend (${bedCount}× ${lengthFt}'×${widthFt}' @ ${depthInches}")`,
@@ -130,6 +148,7 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
         presetsTitle="Standard Raised Bed Sizes"
         presets={presets}
         canonicalPath="/raised-bed-soil-calculator"
+        currentQuery={dynamicSEO?.queryString}
         currentSummary={`${bedCount}× (${lengthFt}' × ${widthFt}' × ${depthInches}") = ${res.volumeCuYd.toFixed(2)} yd³`}
       />
 

@@ -5,14 +5,11 @@ import {
   Copy,
   Check,
   X,
-  FileText,
   Calendar,
   MapPin,
-  User,
   HardHat,
   ChevronDown,
   ChevronUp,
-  Sparkles,
 } from 'lucide-react';
 import { MeasurementSystem } from '../types';
 import {
@@ -557,6 +554,188 @@ export const PrintJobSheetModal: React.FC<PrintJobSheetModalProps> = ({
           jobSiteNotes,
         };
       }
+
+      case 'raised_bed_soil': {
+        const vol = calc.volumeCuYd.toFixed(2);
+        const unitPrice = calc.unitPrice || 52;
+        const subtotal = calc.volumeCuYd * unitPrice;
+
+        return {
+          jobTitle: `Raised Garden Bed Soil (${calc.bedCount}× ${calc.lengthFt}' × ${calc.widthFt}' × ${calc.depthInches}")`,
+          category: 'Landscaping & Soil',
+          clientName,
+          siteAddress,
+          contractorName,
+          referenceNo,
+          workDate,
+          dimensions: [
+            { label: 'Bed Dimensions (L × W × D)', value: `${calc.lengthFt}' × ${calc.widthFt}' × ${calc.depthInches}"` },
+            { label: 'Number of Raised Beds', value: `${calc.bedCount} beds` },
+            { label: 'Soil Blend Formula', value: calc.mixLabel },
+          ],
+          primaryQuantity: { label: 'Bulk Soil Blend Required', value: vol, unit: 'Cubic Yards' },
+          secondaryBreakdown: [
+            { label: 'Total Cubic Feet', value: `${calc.volumeCuFt.toFixed(1)} cu ft` },
+            { label: '2.0 cu ft Garden Bags', value: `${calc.bags2CuFt} bags` },
+            { label: 'Metric Volume Equivalent', value: `${(calc.volumeCuYd * 0.7645).toFixed(2)} m³` },
+          ],
+          allowanceNote: 'Includes raised bed settling buffer and aeration component',
+          costEstimate: includeCost
+            ? {
+                unitPrice,
+                subtotal,
+                tax: subtotal * 0.08,
+                total: subtotal * 1.08,
+              }
+            : undefined,
+          jobSiteNotes,
+        };
+      }
+
+      case 'potting_soil': {
+        const unitPrice = calc.unitPrice || 16;
+        const subtotal = calc.bags32Qt * unitPrice;
+
+        return {
+          jobTitle: `Planter Potting Mix (${calc.potCount}× ${calc.shape.replace(/_/g, ' ')})`,
+          category: 'Container Gardening',
+          clientName,
+          siteAddress,
+          contractorName,
+          referenceNo,
+          workDate,
+          dimensions: [
+            { label: 'Container Shape', value: calc.shape.replace(/_/g, ' ').toUpperCase() },
+            { label: 'Dimensions (Dia/L × Base/W × H)', value: `${calc.dim1}" × ${calc.dim2}" × ${calc.heightIn}"` },
+            { label: 'Container Count', value: `${calc.potCount} planters` },
+          ],
+          primaryQuantity: { label: 'Total Potting Mix Volume', value: calc.dryQuarts.toFixed(1), unit: 'Dry Quarts' },
+          secondaryBreakdown: [
+            { label: '32-Quart Potting Bags', value: `${calc.bags32Qt} bags` },
+            { label: 'Container Volume (Gallons)', value: `${calc.gallons.toFixed(1)} gallons` },
+            { label: 'Metric Equivalent', value: `${(calc.dryQuarts * 1.1012).toFixed(1)} Liters` },
+          ],
+          allowanceNote: 'Includes 8% top watering rim headroom (~1" below container lip)',
+          costEstimate: includeCost
+            ? {
+                unitPrice,
+                subtotal,
+                tax: subtotal * 0.08,
+                total: subtotal * 1.08,
+              }
+            : undefined,
+          jobSiteNotes,
+        };
+      }
+
+      case 'pine_straw': {
+        const unitPrice = calc.unitPrice || 7.5;
+        const subtotal = calc.totalBales * unitPrice;
+
+        return {
+          jobTitle: `Pine Straw Groundcover (${Math.round(calc.areaSqFt)} Sq Ft @ ${calc.depthInches}" Depth)`,
+          category: 'Mulch & Groundcover',
+          clientName,
+          siteAddress,
+          contractorName,
+          referenceNo,
+          workDate,
+          dimensions: [
+            { label: 'Total Bed Area', value: `${Math.round(calc.areaSqFt).toLocaleString()} sq ft` },
+            { label: 'Target Settled Depth', value: `${calc.depthInches} inches` },
+            { label: 'Bale Format', value: calc.baleType === 'longleaf_jumbo' ? 'Longleaf Jumbo Bale' : 'Standard Square Bale' },
+          ],
+          primaryQuantity: { label: 'Total Pine Straw Bales', value: calc.totalBales.toString(), unit: 'Bales' },
+          secondaryBreakdown: [
+            { label: 'Estimated Total Weight', value: `~${calc.totalWeightLbs.toLocaleString()} lbs` },
+            { label: 'Bed Coverage Depth', value: `${calc.depthInches} inches` },
+          ],
+          allowanceNote: 'Includes border tuck-in and overlap margin',
+          costEstimate: includeCost
+            ? {
+                unitPrice,
+                subtotal,
+                tax: subtotal * 0.08,
+                total: subtotal * 1.08,
+              }
+            : undefined,
+          jobSiteNotes,
+        };
+      }
+
+      case 'grass_seed': {
+        const unitPrice = calc.unitPrice || 4.5;
+        const subtotal = calc.totalLbs * unitPrice;
+
+        return {
+          jobTitle: `${calc.speciesName} Seeding Takeoff (${calc.seedMode === 'new_lawn' ? 'New Lawn' : 'Overseeding'})`,
+          category: 'Turf & Lawn Care',
+          clientName,
+          siteAddress,
+          contractorName,
+          referenceNo,
+          workDate,
+          dimensions: [
+            { label: 'Lawn Dimensions', value: `${calc.lawnLength}' × ${calc.lawnWidth}'` },
+            { label: 'Net Lawn Area', value: `${Math.round(calc.areaSqFt).toLocaleString()} sq ft` },
+            { label: 'Application Mode', value: calc.seedMode === 'new_lawn' ? 'New Bare Soil' : 'Existing Turf Overseed' },
+            { label: 'Spreader Calibration Rate', value: `${calc.ratePer1000} lbs / 1,000 sq ft` },
+          ],
+          primaryQuantity: { label: 'Total Grass Seed Weight', value: calc.totalLbs.toFixed(1), unit: 'Pounds (lbs)' },
+          secondaryBreakdown: [
+            { label: '25-lb Contractor Bags', value: `${calc.bags25lb} bags` },
+            { label: 'Starter Fertilizer (18-24-12)', value: `${calc.starterFertilizerLbs} lbs` },
+            { label: 'Metric Seed Weight', value: `${(calc.totalLbs * 0.4536).toFixed(1)} kg` },
+          ],
+          allowanceNote: 'Calculated with spreader overlap margin and species-specific seeding rate',
+          costEstimate: includeCost
+            ? {
+                unitPrice,
+                subtotal,
+                tax: subtotal * 0.08,
+                total: subtotal * 1.08,
+              }
+            : undefined,
+          jobSiteNotes,
+        };
+      }
+
+      case 'fence_post': {
+        const unitPrice = calc.unitPrice || 5.75;
+        const subtotal = calc.bags50lbTotal * unitPrice;
+
+        return {
+          jobTitle: `${calc.fenceHeightFt}' Wood Fence Post & Concrete Takeoff (${calc.linearFeet} Lin Ft)`,
+          category: 'Fencing & Structural',
+          clientName,
+          siteAddress,
+          contractorName,
+          referenceNo,
+          workDate,
+          dimensions: [
+            { label: 'Total Fence Run', value: `${calc.linearFeet} linear feet` },
+            { label: 'Post Center Spacing', value: `${calc.postSpacingFt} ft on-center` },
+            { label: 'Fence Height', value: `${calc.fenceHeightFt} feet` },
+          ],
+          primaryQuantity: { label: '50-lb Concrete Bags Needed', value: calc.bags50lbTotal.toString(), unit: '50-lb Bags' },
+          secondaryBreakdown: [
+            { label: 'Total Fence Posts', value: `${calc.totalPosts} posts` },
+            { label: 'Horizontal 2×4 Rails', value: `${calc.totalRails} rails` },
+            { label: 'Vertical Pickets', value: `${calc.totalPickets} pickets` },
+            { label: 'Alternative 80-lb Concrete Bags', value: `${calc.bags80lbTotal} bags` },
+          ],
+          allowanceNote: 'Includes post hole spillage buffer and corner/gate post allowance',
+          costEstimate: includeCost
+            ? {
+                unitPrice,
+                subtotal,
+                tax: subtotal * 0.08,
+                total: subtotal * 1.08,
+              }
+            : undefined,
+          jobSiteNotes,
+        };
+      }
     }
   };
 
@@ -569,7 +748,10 @@ export const PrintJobSheetModal: React.FC<PrintJobSheetModalProps> = ({
 
   // Trigger high-res jsPDF generation and download
   const handleDownloadPDF = () => {
-    generateJobSheetPDF(sheetData);
+    generateJobSheetPDF({
+      ...sheetData,
+      includeSignatures,
+    });
   };
 
   // Copy plain text summary for quick messaging
@@ -621,25 +803,36 @@ Generated via https://www.materialyardage.com
     >
       <div className="bg-white rounded-2xl shadow-2xl border border-slate-300 w-full max-w-4xl max-h-[94vh] flex flex-col overflow-hidden print-modal-dialog">
         {/* Top Control Header Bar (Hidden during print) */}
-        <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between border-b border-slate-800 print-controls-bar no-print shrink-0">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-700/80 text-emerald-100 flex items-center justify-center font-bold">
-              <Printer className="w-4 h-4" />
+        <div className="bg-slate-900 text-white px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 print-controls-bar no-print shrink-0">
+          <div className="flex items-center justify-between gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-emerald-700/80 text-emerald-100 flex items-center justify-center font-bold shrink-0">
+                <Printer className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-sm font-bold tracking-tight text-white flex flex-wrap items-center gap-2">
+                  <span className="truncate">Job-Site Spec Sheet</span>
+                  <span className="text-[10px] bg-emerald-900/80 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700/60 font-mono uppercase shrink-0">
+                    PDF Ready
+                  </span>
+                </h2>
+                <p className="text-[11px] text-slate-400 truncate">
+                  Clean printouts and direct PDF download
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 className="text-sm font-bold tracking-tight text-white flex items-center gap-2">
-                <span>Print-Friendly Job-Site Spec Sheet</span>
-                <span className="text-[10px] bg-emerald-900/80 text-emerald-300 px-2 py-0.5 rounded border border-emerald-700/60 font-mono uppercase">
-                  PDF Ready
-                </span>
-              </h2>
-              <p className="text-[11px] text-slate-400">
-                Strips all ads, navigation & footer for clean physical printouts or PDF contracts
-              </p>
-            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="sm:hidden p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors cursor-pointer shrink-0"
+              aria-label="Close print modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handlePrint}
@@ -647,13 +840,13 @@ Generated via https://www.materialyardage.com
               title="Print document or save as PDF via system dialog"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
+              <span>Print</span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadPDF}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition-colors cursor-pointer"
               title="Download direct high-resolution PDF document"
             >
               <Download className="w-3.5 h-3.5 text-emerald-400" />
@@ -663,7 +856,7 @@ Generated via https://www.materialyardage.com
             <button
               type="button"
               onClick={handleCopySummary}
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 transition-colors cursor-pointer"
               title="Copy plain-text summary for message or email"
             >
               {copied ? (
@@ -682,7 +875,7 @@ Generated via https://www.materialyardage.com
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors ml-1 cursor-pointer"
+              className="hidden sm:inline-flex p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors ml-1 cursor-pointer"
               aria-label="Close print modal"
             >
               <X className="w-5 h-5" />
@@ -734,7 +927,7 @@ Generated via https://www.materialyardage.com
                   type="text"
                   value={clientName}
                   onChange={e => setClientName(e.target.value)}
-                  className="w-full px-2.5 py-1 text-xs border border-slate-300 rounded-md bg-white text-slate-800"
+                  className="w-full px-2.5 py-2 sm:py-1 text-base sm:text-xs border border-slate-300 rounded-md bg-white text-slate-800"
                 />
               </div>
 
@@ -744,7 +937,7 @@ Generated via https://www.materialyardage.com
                   type="text"
                   value={siteAddress}
                   onChange={e => setSiteAddress(e.target.value)}
-                  className="w-full px-2.5 py-1 text-xs border border-slate-300 rounded-md bg-white text-slate-800"
+                  className="w-full px-2.5 py-2 sm:py-1 text-base sm:text-xs border border-slate-300 rounded-md bg-white text-slate-800"
                 />
               </div>
 
@@ -754,7 +947,7 @@ Generated via https://www.materialyardage.com
                   type="text"
                   value={contractorName}
                   onChange={e => setContractorName(e.target.value)}
-                  className="w-full px-2.5 py-1 text-xs border border-slate-300 rounded-md bg-white text-slate-800"
+                  className="w-full px-2.5 py-2 sm:py-1 text-base sm:text-xs border border-slate-300 rounded-md bg-white text-slate-800"
                 />
               </div>
 
@@ -764,7 +957,7 @@ Generated via https://www.materialyardage.com
                   type="text"
                   value={referenceNo}
                   onChange={e => setReferenceNo(e.target.value)}
-                  className="w-full px-2.5 py-1 text-xs border border-slate-300 rounded-md bg-white text-slate-800 font-mono"
+                  className="w-full px-2.5 py-2 sm:py-1 text-base sm:text-xs border border-slate-300 rounded-md bg-white text-slate-800 font-mono"
                 />
               </div>
 
@@ -775,7 +968,7 @@ Generated via https://www.materialyardage.com
                   value={jobSiteNotes}
                   onChange={e => setJobSiteNotes(e.target.value)}
                   placeholder="e.g., Gate access code, 10-wheel truck parking clearance..."
-                  className="w-full px-2.5 py-1 text-xs border border-slate-300 rounded-md bg-white text-slate-800"
+                  className="w-full px-2.5 py-2 sm:py-1 text-base sm:text-xs border border-slate-300 rounded-md bg-white text-slate-800"
                 />
               </div>
             </div>

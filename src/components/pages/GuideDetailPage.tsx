@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { GuideArticle, GUIDES_DATA } from '../../data/guidesData';
+import { SEO_PAGES } from '../../data/seoData';
 import {
   BookOpen,
   ArrowLeft,
@@ -10,6 +11,7 @@ import {
   ChevronUp,
   Share2,
   Check,
+  CheckCircle2,
 } from 'lucide-react';
 import { AdSlot } from '../AdSlot';
 import { CALCULATOR_IMAGES } from '../../data/uiImages';
@@ -17,7 +19,7 @@ import { CALCULATOR_IMAGES } from '../../data/uiImages';
 interface GuideDetailPageProps {
   guide: GuideArticle;
   onBackToGuides: () => void;
-  onOpenCalculator: (calculatorId: string, slug?: string) => void;
+  onOpenCalculator: (calculatorId: string, slug?: string, subType?: string) => void;
   onSelectGuide?: (slug: string) => void;
 }
 
@@ -38,17 +40,61 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
     }
   };
 
-  const heroImage = CALCULATOR_IMAGES[guide.calculatorId];
+  const heroImage =
+    CALCULATOR_IMAGES[guide.imageKey || guide.calculatorId] ||
+    CALCULATOR_IMAGES[guide.calculatorId];
+
+  const primaryCalc = guide.companionCalculators?.[0];
+  const primaryHref = primaryCalc
+    ? `/${primaryCalc.routePath}`
+    : SEO_PAGES[guide.calculatorId]?.slug
+    ? `/${SEO_PAGES[guide.calculatorId].slug}`
+    : '/';
+
+  const handleOpenPrimaryCalculator = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (primaryCalc) {
+      onOpenCalculator(primaryCalc.calculatorId, primaryCalc.routePath, primaryCalc.subType);
+    } else {
+      onOpenCalculator(guide.calculatorId);
+    }
+  };
 
   const relatedGuides = useMemo(() => {
     const unique = Array.from(
       new Map(Object.values(GUIDES_DATA).map((g) => [g.slug, g])).values()
     ).filter((g) => g.slug !== guide.slug);
 
-    const sameCategory = unique.filter((g) => g.category === guide.category);
-    const otherCategory = unique.filter((g) => g.category !== guide.category);
-    return [...sameCategory, ...otherCategory].slice(0, 3);
-  }, [guide.slug, guide.category]);
+    const bySlug = new Map(unique.map((g) => [g.slug, g]));
+    const picked: GuideArticle[] = [];
+    const seen = new Set<string>();
+
+    if (guide.relatedGuideSlugs?.length) {
+      for (const relSlug of guide.relatedGuideSlugs) {
+        const match = bySlug.get(relSlug);
+        if (match && !seen.has(match.slug)) {
+          picked.push(match);
+          seen.add(match.slug);
+        }
+      }
+    }
+
+    for (const g of unique) {
+      if (g.cluster === guide.cluster && !seen.has(g.slug)) {
+        picked.push(g);
+        seen.add(g.slug);
+      }
+    }
+
+    for (const g of unique) {
+      if (!seen.has(g.slug)) {
+        picked.push(g);
+        seen.add(g.slug);
+      }
+    }
+
+    return picked.slice(0, 3);
+  }, [guide.slug, guide.cluster, guide.relatedGuideSlugs]);
 
   return (
     <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8 text-slate-800">
@@ -68,6 +114,10 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
               <span>Guides Library</span>
             </a>
             <span aria-hidden="true">/</span>
+            <span className="hidden sm:inline text-emerald-800 font-medium shrink-0">
+              {guide.clusterLabel}
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline">/</span>
             <span className="truncate font-medium text-slate-600">{guide.title}</span>
           </nav>
 
@@ -84,7 +134,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
         {/* Article Header */}
         <header className="space-y-4">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-            <span className="font-semibold text-emerald-800">{guide.categoryLabel}</span>
+            <span className="font-semibold text-emerald-800">{guide.clusterLabel}</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">{guide.readTime}</span>
             <span aria-hidden="true">·</span>
@@ -92,7 +142,9 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
               Published by <strong className="text-slate-700 font-semibold">Siva Kumar U (India)</strong>
             </span>
             <span aria-hidden="true">·</span>
-            <span className="tabular-nums">Updated December 2026</span>
+            <time dateTime={guide.updatedAt} className="tabular-nums">
+              Updated {guide.updatedLabel}
+            </time>
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight text-balance">
@@ -103,24 +155,34 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
             {guide.summary}
           </p>
 
-          {/* Real-World Application Photo */}
+          {/* Real-World Application Photo with Explicit Width/Height & Figcaption */}
           {heroImage && (
-            <div className="relative aspect-video sm:h-72 w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
-              <img
-                src={heroImage.src}
-                alt={heroImage.alt}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
-              <div className="absolute bottom-3 left-4 right-4 text-white">
-                <p className="text-sm font-bold text-white drop-shadow-sm">
-                  {heroImage.title}
-                </p>
-                <p className="text-xs text-slate-200 line-clamp-1 mt-0.5">
-                  {heroImage.caption}
-                </p>
+            <figure className="space-y-2">
+              <div className="relative aspect-video sm:h-72 w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+                <img
+                  src={heroImage.src}
+                  alt={guide.imageAlt || heroImage.alt}
+                  title={guide.title}
+                  width={1024}
+                  height={572}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+                <div className="absolute bottom-3 left-4 right-4 text-white">
+                  <p className="text-sm font-bold text-white drop-shadow-sm">
+                    {heroImage.title}
+                  </p>
+                  <p className="text-xs text-slate-200 line-clamp-1 mt-0.5">
+                    {guide.imageCaption || heroImage.caption}
+                  </p>
+                </div>
               </div>
-            </div>
+              <figcaption className="text-xs text-slate-500 leading-relaxed">
+                {guide.imageCaption || heroImage.caption}
+              </figcaption>
+            </figure>
           )}
 
           {/* Interactive Tool Banner Callout */}
@@ -134,13 +196,13 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
                 Calculate exact quantities with the {guide.calculatorName}
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => onOpenCalculator(guide.calculatorId)}
-              className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            <a
+              href={primaryHref}
+              onClick={handleOpenPrimaryCalculator}
+              className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shrink-0 text-center"
             >
               Launch Calculator
-            </button>
+            </a>
           </div>
         </header>
 
@@ -163,7 +225,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
         {/* Mid-article Advertisement Placement */}
         <AdSlot format="auto" label="Advertisement" />
 
-        {/* Main Guide Content */}
+        {/* Main Guide Content (H2 -> H3 hierarchy) */}
         <div className="space-y-8 text-slate-800 text-sm leading-relaxed">
           {guide.content.map((block, idx) => (
             <section key={idx} className="space-y-4">
@@ -175,6 +237,23 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
                   {p}
                 </p>
               ))}
+
+              {block.subsections && block.subsections.length > 0 && (
+                <div className="space-y-4 pt-1">
+                  {block.subsections.map((sub, sIdx) => (
+                    <div key={sIdx} className="space-y-2 pl-0 sm:pl-4 sm:border-l-2 sm:border-emerald-200">
+                      <h3 className="text-base font-bold text-slate-900">
+                        {sub.subheading}
+                      </h3>
+                      {sub.text.map((sp, spIdx) => (
+                        <p key={spIdx} className="text-slate-600 leading-relaxed text-sm">
+                          {sp}
+                        </p>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {block.callout && (
                 <div className="bg-slate-900 text-white rounded-xl p-4 my-3 font-mono text-xs border border-slate-800">
@@ -221,6 +300,66 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
             </section>
           ))}
         </div>
+
+        {/* Step-by-Step Worked Example */}
+        {guide.workedExample && (
+          <section className="bg-emerald-50/50 border border-emerald-200 rounded-xl p-6 space-y-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs font-bold text-emerald-800">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>Worked Calculation Example</span>
+              </div>
+              <h2 className="text-lg font-bold text-slate-900">
+                {guide.workedExample.title}
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>Scenario:</strong> {guide.workedExample.scenario}
+              </p>
+            </div>
+
+            <ol className="space-y-2 text-xs sm:text-sm text-slate-700 list-decimal list-inside">
+              {guide.workedExample.steps.map((step, idx) => (
+                <li key={idx} className="leading-relaxed">
+                  {step}
+                </li>
+              ))}
+            </ol>
+
+            <div className="pt-3 border-t border-emerald-200 font-mono text-xs sm:text-sm font-bold text-emerald-950 tabular-nums">
+              {guide.workedExample.result}
+            </div>
+          </section>
+        )}
+
+        {/* Companion Calculators Grid */}
+        {guide.companionCalculators && guide.companionCalculators.length > 0 && (
+          <section aria-label="Companion Calculators" className="pt-2 space-y-3">
+            <h2 className="text-base font-bold text-slate-900 tracking-tight">
+              Calculators Used in This Guide
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {guide.companionCalculators.map((calc) => (
+                <a
+                  key={`${calc.routePath}-${calc.label}`}
+                  href={`/${calc.routePath}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenCalculator(calc.calculatorId, calc.routePath, calc.subType);
+                  }}
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-600 hover:bg-slate-50/60 transition-colors group"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <Calculator className="w-4 h-4 text-emerald-700 shrink-0" />
+                    <span className="text-xs font-bold text-slate-900 group-hover:text-emerald-900 truncate">
+                      {calc.label}
+                    </span>
+                  </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-700 shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Frequently Asked Questions */}
         {guide.faq && guide.faq.length > 0 && (
@@ -273,13 +412,13 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
               Open the {guide.calculatorName} to enter your exact project dimensions and waste allowance.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onOpenCalculator(guide.calculatorId)}
-            className="px-4 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs rounded-lg transition-colors shrink-0 cursor-pointer"
+          <a
+            href={primaryHref}
+            onClick={handleOpenPrimaryCalculator}
+            className="px-4 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold text-xs rounded-lg transition-colors shrink-0 text-center"
           >
             Open {guide.calculatorName}
-          </button>
+          </a>
         </div>
 
         {/* Related Field Guides */}
@@ -315,7 +454,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <span className="font-semibold text-emerald-800">{rel.categoryLabel}</span>
+                      <span className="font-semibold text-emerald-800">{rel.clusterLabel}</span>
                       <span className="text-slate-400 tabular-nums">{rel.readTime}</span>
                     </div>
                     <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-emerald-900 leading-snug">

@@ -3,6 +3,7 @@ import { SEO_PAGES, PageSEO } from '../data/seoData';
 import { GUIDES_DATA, GuideArticle } from '../data/guidesData';
 import { MATRIX_DATA } from '../data/dimensionMatrixData';
 import { EDITORIAL_UPDATES } from '../data/editorialUpdates';
+import { CALCULATOR_GROUPS, ALL_DIRECTORY_CALCULATORS } from '../data/calculatorsDirectory';
 
 const BASE_URL = 'https://www.materialyardage.com';
 
@@ -79,6 +80,23 @@ function resolveCalculatorSeo(gscRoute?: GSCIndexedRoute, routePath?: string): P
 
 function resolveMatrixKey(gscRoute?: GSCIndexedRoute, routePath?: string): string {
   if (gscRoute?.seoKey && MATRIX_DATA[gscRoute.seoKey]) return gscRoute.seoKey;
+  if (gscRoute?.subType) {
+    const subMap: Record<string, string> = {
+      topsoil: 'topsoil_calc',
+      compost: 'compost_calc',
+      fill_dirt: 'fill_dirt',
+      playground: 'playground_mulch',
+      lawn_sand: 'lawn_leveling_sand',
+      pea_gravel: 'pea_gravel',
+      crushed_stone: 'crushed_stone',
+      decomposed_granite: 'decomposed_granite',
+      river_rock: 'river_rock',
+      paver_base: 'paver_base',
+      cmu: 'cmu_block',
+    };
+    const mapped = subMap[gscRoute.subType];
+    if (mapped && MATRIX_DATA[mapped]) return mapped;
+  }
   if (gscRoute?.targetCalculator && MATRIX_DATA[gscRoute.targetCalculator]) return gscRoute.targetCalculator;
   if (routePath) {
     const entry = Object.entries(SEO_PAGES).find(([, p]) => p.slug === routePath);
@@ -92,11 +110,13 @@ function renderHeaderAndNav(): string {
     <header>
       <a href="/">Material Yardage</a>
       <nav aria-label="Primary navigation">
-        <a href="/">Calculators</a>
+        <a href="/">All Calculators (${ALL_DIRECTORY_CALCULATORS.length})</a>
         <a href="/topsoil-calculator">Topsoil</a>
         <a href="/mulch-calculator">Mulch</a>
         <a href="/gravel-calculator">Gravel</a>
         <a href="/concrete-calculator">Concrete</a>
+        <a href="/paving/paver">Pavers</a>
+        <a href="/sod-calculator">Sod</a>
         <a href="/fabric-yardage-calculator">Fabric Yardage</a>
         <a href="/guides">Guides Library</a>
       </nav>
@@ -107,6 +127,19 @@ function renderHeaderAndNav(): string {
 function renderFooter(): string {
   return `
     <footer>
+      <section aria-label="All Material Yardage Calculators Directory">
+        ${CALCULATOR_GROUPS.map(
+          (group) => `
+          <div>
+            <h3>${escapeHtml(group.heading)}</h3>
+            <ul>
+              ${group.items
+                .map((item) => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.shortLabel)}</a></li>`)
+                .join('\n              ')}
+            </ul>
+          </div>`
+        ).join('\n        ')}
+      </section>
       <nav aria-label="Footer navigation">
         <a href="/about">About Us</a>
         <a href="/contact">Contact</a>
@@ -135,41 +168,35 @@ function renderBreadcrumbsHtml(breadcrumbs: { name: string; url: string }[]): st
 }
 
 function renderRelatedLinksHtml(category: string, currentPath: string): string {
-  const constructionLinks = [
-    { href: '/topsoil-calculator', label: 'Topsoil Calculator' },
-    { href: '/raised-bed-soil-calculator', label: 'Raised Garden Bed Soil Calculator' },
-    { href: '/compost-calculator', label: 'Compost Calculator' },
-    { href: '/mulch-calculator', label: 'Mulch Calculator' },
-    { href: '/pea-gravel-calculator', label: 'Pea Gravel Calculator' },
-    { href: '/crushed-stone-calculator', label: 'Crushed Stone #57 Calculator' },
-    { href: '/paver-base-calculator', label: 'Paver Base & Sand Calculator' },
-    { href: '/concrete/slab', label: 'Concrete Slab Calculator' },
-    { href: '/retaining-wall-calculator', label: 'Retaining Wall Calculator' },
-    { href: '/sod-calculator', label: 'Sod & Turf Calculator' },
-    { href: '/fence-post-calculator', label: 'Fence Post & Concrete Calculator' },
-    { href: '/guides/how-to-calculate-cubic-yards', label: 'How to Calculate Cubic Yards Guide' },
-  ];
-
-  const fabricLinks = [
-    { href: '/fabric-yardage-calculator', label: 'Fabric Yardage 2D Cut Planner' },
-    { href: '/curtain-fabric-calculator', label: 'Curtain & Drapery Calculator' },
-    { href: '/quilt-backing-binding-calculator', label: 'Quilt Backing & Binding Calculator' },
-    { href: '/upholstery-cushion-calculator', label: 'Upholstery & Box Cushion Calculator' },
-    { href: '/wallpaper-calculator', label: 'Wallpaper & Wallcovering Calculator' },
-    { href: '/fabric/unit-converter', label: 'Fabric & Sewing Unit Converter' },
-    { href: '/guides/fabric-bolt-widths-and-yardage-guide', label: 'Fabric Bolt Widths Guide' },
-    { href: '/guides/curtain-fullness-and-measurement-guide', label: 'Curtain Fullness Guide' },
-  ];
-
-  const list = (category === 'fabric' ? fabricLinks : constructionLinks).filter(
-    (l) => l.href !== `/${currentPath}`
-  );
+  const highlightedGuides =
+    category === 'fabric'
+      ? [
+          { href: '/guides/fabric-bolt-widths-and-yardage-guide', label: 'Fabric Bolt Widths Guide' },
+          { href: '/guides/curtain-fullness-and-measurement-guide', label: 'Curtain Fullness Guide' },
+        ]
+      : [
+          { href: '/guides/how-to-calculate-cubic-yards', label: 'How to Calculate Cubic Yards Guide' },
+          { href: '/guides/mulch-depth-and-coverage-guide', label: 'Mulch Depth & Coverage Guide' },
+        ];
 
   return `
-    <section aria-label="Related Calculators and Guides">
-      <h2>Related Material Calculators &amp; Guides</h2>
+    <section aria-label="Complete Calculator Directory">
+      <h2>All ${ALL_DIRECTORY_CALCULATORS.length} Material Yardage Calculators</h2>
+      ${CALCULATOR_GROUPS.map(
+        (group) => `
+      <div>
+        <h3>${escapeHtml(group.heading)} (${group.items.length})</h3>
+        <ul>
+          ${group.items
+            .filter((item) => item.routePath !== currentPath)
+            .map((item) => `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a> — ${escapeHtml(item.subtitle)}</li>`)
+            .join('\n          ')}
+        </ul>
+      </div>`
+      ).join('\n      ')}
+      <h3>Recommended Calculation Guides</h3>
       <ul>
-        ${list.map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a></li>`).join('\n        ')}
+        ${highlightedGuides.map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a></li>`).join('\n        ')}
       </ul>
     </section>
   `;
@@ -221,9 +248,9 @@ function renderRouteSpecificTradeBlock(routePath: string, gscRoute?: GSCIndexedR
         <table>
           <thead><tr><th>Bag Size</th><th>Yield per Bag (cu ft)</th><th>Bags per Cubic Yard</th><th>10×10 Patio (4" thick)</th></tr></thead>
           <tbody>
-            <tr><td>80 lb Bag</td><td>0.60 cu ft</td><td>45 bags</td><td>56 bags (with 10% buffer)</td></tr>
-            <tr><td>60 lb Bag</td><td>0.45 cu ft</td><td>60 bags</td><td>74 bags (with 10% buffer)</td></tr>
-            <tr><td>40 lb Bag</td><td>0.30 cu ft</td><td>90 bags</td><td>111 bags (with 10% buffer)</td></tr>
+            <tr><td>80 lb Bag</td><td>0.60 cu ft</td><td>45 bags</td><td>56 raw (62 w/ +10% buffer)</td></tr>
+            <tr><td>60 lb Bag</td><td>0.45 cu ft</td><td>60 bags</td><td>75 raw (82 w/ +10% buffer)</td></tr>
+            <tr><td>40 lb Bag</td><td>0.30 cu ft</td><td>90 bags</td><td>112 raw (123 w/ +10% buffer)</td></tr>
           </tbody>
         </table>
       </section>
@@ -315,7 +342,7 @@ function renderRouteSpecificTradeBlock(routePath: string, gscRoute?: GSCIndexedR
     return `
       <section>
         <h2>Organic Compost Application &amp; Topdressing Ratios</h2>
-        <p>Finished screened compost weighs approximately 1,000 to 1,200 lbs per cubic yard depending on moisture content. Apply a 0.25" to 0.50" layer for lawn topdressing after core aeration, or blend 25%–30% by volume into raised vegetable beds.</p>
+        <p>Finished screened compost weighs approximately 1,100 to 1,500 lbs (0.55 to 0.75 US tons) per cubic yard depending on moisture content. Apply a 0.25" to 0.50" layer for lawn topdressing after core aeration, or blend 25%–30% by volume into raised vegetable beds.</p>
       </section>
     `;
   }
@@ -329,54 +356,25 @@ function renderHomeBody(): string {
     <main>
       <article>
         <h1>Free Material Calculators for Every Project</h1>
-        <p>Published by <strong>Siva Kumar U (India)</strong> · <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> · Updated December 2026</p>
+        <p>Published by <strong>Siva Kumar U (India)</strong> · <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> · Updated December 15, 2026</p>
         <p>
-          Material Yardage is a free engineering-calibrated estimation platform built for homeowners, landscape contractors, concrete finishers, quilters, and upholsterers. Rather than relying on flat rough averages, every calculator pairs real cubic volume geometry with supplier-verified bulk material densities, compaction allowances, pattern repeat multipliers, and an integrated multi-zone Bill of Materials (BOM) cost planner.
+          Material Yardage is a free engineering-calibrated estimation platform featuring ${ALL_DIRECTORY_CALCULATORS.length} specialized calculators for homeowners, landscape contractors, concrete finishers, quilters, and upholsterers. Every calculator pairs real cubic volume or 2D bolt-nesting geometry with supplier-verified bulk densities, compaction allowances, pattern repeat multipliers, and an integrated Bill of Materials (BOM) cost planner.
         </p>
 
-        <h2>1. Bulk Soil &amp; Garden Bed Calculators</h2>
-        <p>
-          Accurately ordering bulk soil or retail bags starts with exact length, width, and settled depth. Our garden and soil suite covers bulk cubic yards, metric cubic meters, US tons, and 40-pound or 2-cubic-foot retail bags across key landscaping applications:
-        </p>
-        <ul>
-          <li><a href="/topsoil-calculator">Topsoil Calculator</a> — Estimates cubic yards, tons (~1.15 tons/yd³ for screened loam), and 40-lb bags for lawn leveling, reseeding, and garden grading.</li>
-          <li><a href="/raised-bed-soil-calculator">Raised Garden Bed Soil Calculator</a> — Built-in 4×4 and 4×8 bed presets outputting an ideal raised-bed blend of topsoil, organic compost, and aeration.</li>
-          <li><a href="/potting-soil-calculator">Potting Mix &amp; Planter Volume Calculator</a> — Uses frustum geometry to convert tapered round pots, window boxes, and fabric grow bags into dry quarts and gallons.</li>
-          <li><a href="/compost-calculator">Compost Calculator</a> — Calculates quarter-inch and half-inch lawn topdressing volume and garden soil amendment ratios.</li>
-          <li><a href="/fill-dirt-calculator">Fill Dirt Calculator</a> — Estimates clean subsoil tonnage and compaction allowances for heavy yard grading, trench backfilling, and hole filling.</li>
-          <li><a href="/lawn-leveling-sand-calculator">Lawn Leveling Sand &amp; Topdressing Calculator</a> — Measures washed masonry sand required at 0.25-inch to 1-inch leveling depths without smothering turfgrass.</li>
-        </ul>
-
-        <h2>2. Gravel, Stone &amp; Hardscaping Calculators</h2>
-        <p>
-          Stone aggregates vary significantly in bulk weight depending on particle size, mineral composition, and void space. Using verified quarry densities prevents truckload short-orders and overloaded trailers:
-        </p>
-        <ul>
-          <li><a href="/pea-gravel-calculator">Pea Gravel Calculator</a> — Tailored for walkways, dog runs, drainage beds, and play areas using ~1.35 tons per cubic yard.</li>
-          <li><a href="/crushed-stone-calculator">Crushed Stone &amp; #57 Gravel Calculator</a> — Built for driveways, French drains, and shed pads with #57 angular limestone and crusher run density presets.</li>
-          <li><a href="/decomposed-granite-calculator">Decomposed Granite (DG) Calculator</a> — Incorporates 15%–20% plate-compaction factors for stabilized pathways and courtyard patios.</li>
-          <li><a href="/river-rock-calculator">River Rock &amp; Landscaping Stone Calculator</a> — Estimates tonnage for 1-inch to 3-inch decorative dry creek beds, swales, and border strips.</li>
-          <li><a href="/paver-base-calculator">Paver Base &amp; Bedding Sand Calculator</a> — Calculates both the 4-inch to 6-inch compacted gravel base layer and the 1-inch screeded bedding sand layer in one unified estimate.</li>
-          <li><a href="/retaining-wall-calculator">Retaining Wall Block &amp; Gravel Backfill Calculator</a> — Computes wall blocks, capstones, buried base courses, leveling trench gravel, and 12-inch drainage stone chimneys.</li>
-        </ul>
-
-        <h2>3. Mulch, Ground Cover, Lawn &amp; Fencing Tools</h2>
-        <p>
-          Compare bulk cubic yard deliveries against retail bagged mulch, safety-certified playground surfacing, Southern pine straw bales, turf rolls, grass seed rates, and perimeter fence materials:
-        </p>
-        <ul>
-          <li><a href="/mulch-calculator">Mulch Calculator</a> — Outputs cubic yards and standard 2-cubic-foot bags for shrub beds and tree rings.</li>
-          <li><a href="/playground-mulch-calculator">Playground Wood Chips &amp; Rubber Mulch Calculator</a> — Incorporates ASTM 6-inch, 9-inch, and 12-inch critical fall-height depth standards.</li>
-          <li><a href="/pine-straw-calculator">Pine Straw Bale Calculator</a> — Converts bed square footage into standard square bales (~38 sq ft) or longleaf jumbo bales (~65 sq ft).</li>
-          <li><a href="/sod-calculator">Sod Pallet &amp; Roll Calculator</a> — Converts lawn square footage into 2×5 ft turf rolls and 450 or 500 sq ft pallets with edge-cutting waste allowances.</li>
-          <li><a href="/grass-seed-calculator">Grass Seed Coverage Calculator</a> — Separates bare-ground new lawn seeding rates from seasonal overseeding across Tall Fescue, Kentucky Bluegrass, Ryegrass, and Bermuda.</li>
-          <li><a href="/fence-post-calculator">Fence Post &amp; Concrete Bag Calculator</a> — Estimates line posts, corner posts, 2×4 rails, pickets, drainage gravel, and 50-lb or 80-lb concrete bags from linear footage.</li>
-        </ul>
-
-        <h2>4. Concrete, Masonry &amp; 2D Fabric Yardage Planners</h2>
-        <p>
-          Material Yardage also provides trade calculators for residential concrete slabs, footings, and Sonotube columns (<a href="/concrete/slab">Concrete Slab Calculator</a>), brick pavers (<a href="/paving/paver">Interlocking Paver Calculator</a>), CMU cinder blocks (<a href="/masonry/block">CMU Block Calculator</a>), mortar bags (<a href="/masonry/mortar">Mortar Calculator</a>), interactive 2D bolt-width fabric cutting diagrams (<a href="/fabric-yardage-calculator">Fabric Yardage Calculator</a>), custom pinch-pleat drapery (<a href="/fabric/curtain-calculator">Curtain Calculator</a>), box cushions (<a href="/fabric/upholstery-calculator">Upholstery Calculator</a>), quilt backing (<a href="/fabric/quilt-backing-binding-calculator">Quilt Backing Calculator</a>), and wallcovering drops (<a href="/wallpaper-calculator">Wallpaper Calculator</a>).
-        </p>
+        ${CALCULATOR_GROUPS.map(
+          (group, idx) => `
+        <section id="${escapeHtml(group.sectionAnchor)}">
+          <h2>${idx + 1}. ${escapeHtml(group.heading)} (${group.items.length})</h2>
+          <ul>
+            ${group.items
+              .map(
+                (item) =>
+                  `<li><a href="${escapeHtml(item.href)}">${escapeHtml(item.title)}</a> — ${escapeHtml(item.subtitle)}.</li>`
+              )
+              .join('\n            ')}
+          </ul>
+        </section>`
+        ).join('\n')}
 
         <h3>Calculation Methodology &amp; Verification Standards</h3>
         <p>
@@ -491,21 +489,63 @@ function renderGuideBody(
     { name: 'Guides Library', url: '/guides' },
     { name: guide.title, url: `/guides/${guide.slug}` },
   ];
-  const toolSlug = SEO_PAGES[guide.calculatorId]?.slug || '';
+  const primaryRoute = guide.companionCalculators?.[0]?.routePath || SEO_PAGES[guide.calculatorId]?.slug || '';
+
+  const workedSection = guide.workedExample
+    ? `
+        <section>
+          <h2>Worked Calculation Example: ${escapeHtml(guide.workedExample.title)}</h2>
+          <p><strong>Scenario:</strong> ${escapeHtml(guide.workedExample.scenario)}</p>
+          <ol>
+            ${guide.workedExample.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('\n            ')}
+          </ol>
+          <p><strong>${escapeHtml(guide.workedExample.result)}</strong></p>
+        </section>`
+    : '';
+
+  const companionSection =
+    guide.companionCalculators && guide.companionCalculators.length > 0
+      ? `
+        <section>
+          <h2>Calculators Used in This Guide</h2>
+          <ul>
+            ${guide.companionCalculators
+              .map((c) => `<li><a href="/${escapeHtml(c.routePath)}">${escapeHtml(c.label)}</a></li>`)
+              .join('\n            ')}
+          </ul>
+        </section>`
+      : '';
+
+  const relatedGuidesSection =
+    guide.relatedGuideSlugs && guide.relatedGuideSlugs.length > 0
+      ? `
+        <section>
+          <h2>Related Field Guides</h2>
+          <ul>
+            ${guide.relatedGuideSlugs
+              .map((slug) => {
+                const rel = GUIDES_DATA[slug];
+                return rel ? `<li><a href="/guides/${escapeHtml(rel.slug)}">${escapeHtml(rel.title)}</a></li>` : '';
+              })
+              .filter(Boolean)
+              .join('\n            ')}
+          </ul>
+        </section>`
+      : '';
 
   return `
     ${renderHeaderAndNav()}
     <main>
       <article>
         ${renderBreadcrumbsHtml(crumbs)}
-        <p>${escapeHtml(guide.categoryLabel)} · ${escapeHtml(guide.readTime)} · Published by <strong>Siva Kumar U (India)</strong> · Updated December 2026</p>
+        <p>${escapeHtml(guide.clusterLabel)} · ${escapeHtml(guide.readTime)} · Published by <strong>Siva Kumar U (India)</strong> · Updated ${escapeHtml(guide.updatedLabel)}</p>
         <h1>${escapeHtml(h1)}</h1>
         <p>${escapeHtml(summary)}</p>
         ${summary !== guide.summary ? `<p>${escapeHtml(guide.summary)}</p>` : ''}
 
         ${
-          toolSlug
-            ? `<p><a href="/${escapeHtml(toolSlug)}">Open the ${escapeHtml(guide.calculatorName)}</a></p>`
+          primaryRoute
+            ? `<p><a href="/${escapeHtml(primaryRoute)}">Open the ${escapeHtml(guide.calculatorName)}</a></p>`
             : ''
         }
 
@@ -522,6 +562,17 @@ function renderGuideBody(
           <section>
             <h2>${escapeHtml(block.heading)}</h2>
             ${block.text.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n            ')}
+            ${
+              block.subsections && block.subsections.length > 0
+                ? block.subsections
+                    .map(
+                      (sub) => `
+            <h3>${escapeHtml(sub.subheading)}</h3>
+            ${sub.text.map((sp) => `<p>${escapeHtml(sp)}</p>`).join('\n            ')}`
+                    )
+                    .join('\n')
+                : ''
+            }
             ${
               block.callout
                 ? `<div><strong>${escapeHtml(block.callout.title)}:</strong> <code>${escapeHtml(block.callout.body)}</code></div>`
@@ -541,6 +592,9 @@ function renderGuideBody(
           )
           .join('\n')}
 
+        ${workedSection}
+        ${companionSection}
+
         ${
           guide.faq && guide.faq.length > 0
             ? `
@@ -559,6 +613,7 @@ function renderGuideBody(
             : ''
         }
 
+        ${relatedGuidesSection}
         ${renderRelatedLinksHtml(guide.category, `guides/${guide.slug}`)}
       </article>
     </main>
@@ -567,7 +622,7 @@ function renderGuideBody(
 }
 
 function renderGuidesHubBody(): string {
-  const guides = Object.values(GUIDES_DATA);
+  const guides = Array.from(new Map(Object.values(GUIDES_DATA).map((g) => [g.slug, g])).values());
   return `
     ${renderHeaderAndNav()}
     <main>
@@ -577,18 +632,18 @@ function renderGuidesHubBody(): string {
           { name: 'Guides Library', url: '/guides' },
         ])}
         <h1>Material &amp; Fabric Calculation Guides Library</h1>
-        <p>Published by <strong>Siva Kumar U (India)</strong> · <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> · Engineering Reference &amp; Density Guides</p>
+        <p>Published by <strong>Siva Kumar U (India)</strong> · <a href="mailto:okezonne@gmail.com">okezonne@gmail.com</a> · Engineering Reference &amp; Density Guides · Updated December 15, 2026</p>
         <p>
-          Explore our comprehensive engineering reference articles, concrete bag yield charts, bulk aggregate weight tables, mulch depth comparisons, and fabric bolt cutting tutorials.
+          Explore 27 structured engineering reference articles across five core topic clusters (Soil &amp; Lawns, Mulch &amp; Landscaping, Concrete &amp; Masonry, Gravel &amp; Drainage, and Fabric &amp; Decor) complete with worked math, density tables, and FAQs.
         </p>
         <section>
-          <h2>All Calculation Guides</h2>
+          <h2>All Calculation Guides (${guides.length})</h2>
           ${guides
             .map(
               (g) => `
             <article>
               <h3><a href="/guides/${escapeHtml(g.slug)}">${escapeHtml(g.title)}</a></h3>
-              <p>${escapeHtml(g.categoryLabel)} · ${escapeHtml(g.readTime)}</p>
+              <p>${escapeHtml(g.clusterLabel)} · ${escapeHtml(g.readTime)} · Updated ${escapeHtml(g.updatedLabel)}</p>
               <p>${escapeHtml(g.summary)}</p>
             </article>`
             )
@@ -761,6 +816,7 @@ function renderDisclaimerBody(): string {
 export interface RouteRenderResult {
   title: string;
   description: string;
+  keywords?: string[];
   canonicalUrl: string;
   ogType: 'website' | 'article';
   schemaJson: string;
@@ -954,7 +1010,9 @@ export function buildRouteMetadataAndHtml(rawRoutePath: string): RouteRenderResu
           headline: h1,
           description,
           url: canonicalUrl,
-          dateModified: '2026-11-21',
+          image: `${BASE_URL}/og-image.svg`,
+          dateModified: guide.updatedAt || '2026-12-15',
+          keywords: [guide.primaryKeyword, ...guide.secondaryKeywords].join(', '),
           author: { '@id': `${BASE_URL}/#organization` },
           publisher: { '@id': `${BASE_URL}/#organization` },
         },
@@ -984,6 +1042,7 @@ export function buildRouteMetadataAndHtml(rawRoutePath: string): RouteRenderResu
       return {
         title,
         description,
+        keywords: [guide.primaryKeyword, ...guide.secondaryKeywords],
         canonicalUrl,
         ogType: 'article',
         schemaJson: JSON.stringify({ '@context': 'https://schema.org', '@graph': schemaGraph }),
@@ -1033,13 +1092,6 @@ export function buildRouteMetadataAndHtml(rawRoutePath: string): RouteRenderResu
       image: `${BASE_URL}/og-image.svg`,
       author: { '@id': `${BASE_URL}/#organization` },
       publisher: { '@id': `${BASE_URL}/#organization` },
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '4.9',
-        reviewCount: '1420',
-        bestRating: '5',
-        worstRating: '1',
-      },
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
     {
@@ -1115,6 +1167,20 @@ export function injectPrerenderIntoHtml(baseHtml: string, rawRoutePath: string):
     /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
     `<meta name="description" content="${safeDesc}" />`
   );
+  if (data.keywords && data.keywords.length > 0) {
+    const safeKeywords = escapeHtml(data.keywords.join(', '));
+    if (/<meta\s+name="keywords"/.test(html)) {
+      html = html.replace(
+        /<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/,
+        `<meta name="keywords" content="${safeKeywords}" />`
+      );
+    } else {
+      html = html.replace(
+        /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
+        `<meta name="description" content="${safeDesc}" />\n    <meta name="keywords" content="${safeKeywords}" />`
+      );
+    }
+  }
   html = html.replace(
     /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
     `<meta property="og:title" content="${safeTitle}" />`
@@ -1144,7 +1210,19 @@ export function injectPrerenderIntoHtml(baseHtml: string, rawRoutePath: string):
   } else {
     html = html.replace(
       /<meta\s+name="twitter:card"/,
-      `<meta name="twitter:title" content="${safeTitle}" />\n    <meta name="twitter:description" content="${safeDesc}" />\n    <meta name="twitter:card"`
+      `<meta name="twitter:title" content="${safeTitle}" />\n    <meta name="twitter:card"`
+    );
+  }
+
+  if (/<meta\s+name="twitter:description"/.test(html)) {
+    html = html.replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
+      `<meta name="twitter:description" content="${safeDesc}" />`
+    );
+  } else {
+    html = html.replace(
+      /<meta\s+name="twitter:card"/,
+      `<meta name="twitter:description" content="${safeDesc}" />\n    <meta name="twitter:card"`
     );
   }
 

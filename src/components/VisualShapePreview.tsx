@@ -30,20 +30,20 @@ export const VisualShapePreview: React.FC<VisualShapePreviewProps> = ({
         </span>
       </div>
 
-      <div className="w-full h-44 flex items-center justify-center relative bg-white border border-slate-200/80 rounded-lg p-3 overflow-hidden">
+      <div className="w-full h-44 flex items-center justify-center relative bg-white border border-slate-200/80 rounded-lg px-8 py-5 overflow-hidden">
         {shape === 'rectangle' && (
           <div className="flex flex-col items-center justify-center w-full h-full">
-            <div className="relative border-2 border-emerald-700 bg-emerald-50/70 rounded-md flex flex-col items-center justify-center w-2/3 h-24">
-              <span className="text-xs font-semibold text-emerald-950">{materialName}</span>
+            <div className="relative border-2 border-emerald-700 bg-emerald-50/70 rounded-md flex flex-col items-center justify-center w-full max-w-[180px] h-24">
+              <span className="text-xs font-semibold text-emerald-950 truncate max-w-[90%]">{materialName}</span>
               <span className="text-[11px] font-mono tabular-nums text-emerald-800">
                 {dim1} {lengthUnit} × {dim2} {lengthUnit}
               </span>
               {/* Length indicator */}
-              <div className="absolute -top-5 w-full flex items-center justify-center text-[10px] font-mono tabular-nums text-slate-600 font-medium">
+              <div className="absolute -top-5 inset-x-0 flex items-center justify-center text-[10px] font-mono tabular-nums text-slate-600 font-medium whitespace-nowrap">
                 ← {dim1} {lengthUnit} →
               </div>
               {/* Width indicator */}
-              <div className="absolute -right-10 h-full flex items-center justify-center text-[10px] font-mono tabular-nums text-slate-600 font-medium rotate-90 whitespace-nowrap">
+              <div className="absolute -right-7 inset-y-0 flex items-center justify-center text-[10px] font-mono tabular-nums text-slate-600 font-medium rotate-90 whitespace-nowrap">
                 {dim2} {lengthUnit}
               </div>
             </div>

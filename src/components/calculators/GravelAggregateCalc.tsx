@@ -20,12 +20,14 @@ interface GravelAggregateCalcProps {
   system: MeasurementSystem;
   onAddToBOM: (item: Omit<BOMItem, 'id' | 'timestamp'>) => void;
   initialSubType?: string;
+  routePath?: string;
 }
 
 export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
   system,
   onAddToBOM,
   initialSubType,
+  routePath,
 }) => {
   const initialParams = useMemo(() => readCalculatorQueryParams(), []);
   const defaultMaterialFromSubType =
@@ -87,9 +89,70 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
     return calculateAggregate(areaSqFt, depthInches, activeMaterial.tonsPerCuYd, compactionPercent);
   }, [areaSqFt, depthInches, activeMaterial, compactionPercent]);
 
+  const subTypeConfig = useMemo(() => {
+    switch (initialSubType) {
+      case 'pea_gravel':
+        return {
+          seoKey: 'pea_gravel',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/pea-gravel-calculator',
+          presetsTitle: 'Common Pea Gravel Walkways & Patios',
+          previewTitle: 'Pea Gravel Area & Field Photo',
+          bomLabel: 'Add Pea Gravel to Project BOM',
+          geometryTitle: 'Walkway, Dog Run or Patio Dimensions',
+        };
+      case 'crushed_stone':
+        return {
+          seoKey: 'crushed_stone',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/crushed-stone-calculator',
+          presetsTitle: 'Common Crushed Stone #57 Driveways & Pads',
+          previewTitle: 'Crushed Stone Base & Field Photo',
+          bomLabel: 'Add Crushed Stone to Project BOM',
+          geometryTitle: 'Driveway, Drain or Pad Dimensions',
+        };
+      case 'decomposed_granite':
+        return {
+          seoKey: 'decomposed_granite',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/decomposed-granite-calculator',
+          presetsTitle: 'Common Decomposed Granite Paths & Patios',
+          previewTitle: 'Decomposed Granite Path & Photo',
+          bomLabel: 'Add Decomposed Granite to Project BOM',
+          geometryTitle: 'DG Pathway or Courtyard Dimensions',
+        };
+      case 'river_rock':
+        return {
+          seoKey: 'river_rock',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/river-rock-calculator',
+          presetsTitle: 'Common River Rock & Dry Creek Sizes',
+          previewTitle: 'River Rock Bed & Field Photo',
+          bomLabel: 'Add River Rock to Project BOM',
+          geometryTitle: 'Dry Creek or Rock Bed Dimensions',
+        };
+      case 'lawn_sand':
+        return {
+          seoKey: 'lawn_leveling_sand',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/lawn-leveling-sand-calculator',
+          presetsTitle: 'Common Lawn Leveling & Topdressing Sizes',
+          previewTitle: 'Lawn Topdressing Area & Photo',
+          bomLabel: 'Add Lawn Sand to Project BOM',
+          geometryTitle: 'Lawn Area & Leveling Depth',
+        };
+      default:
+        return {
+          seoKey: 'gravel_aggregate',
+          canonicalPath: routePath ? `/${routePath.replace(/^\/+|\/+$/g, '')}` : '/gravel-calculator',
+          presetsTitle: 'Common Driveway & Pathway Aggregate Sizes',
+          previewTitle: 'Driveway Shape & Field Photo',
+          bomLabel: 'Add Gravel to Project BOM',
+          geometryTitle: 'Pathway or Driveway Dimensions',
+        };
+    }
+  }, [initialSubType, routePath]);
+
   const dynamicSEO = useDynamicCalculatorSEO(
     {
       calculatorId: 'gravel_aggregate',
+      canonicalPathOverride: subTypeConfig.canonicalPath,
+      seoKeyOverride: subTypeConfig.seoKey,
       materialName: activeMaterial.name,
       shape,
       dim1,
@@ -168,9 +231,9 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
   return (
     <div className="space-y-6">
       <DynamicSEOPresets
-        presetsTitle="Common Long-Tail Driveway & Pathway Sizes"
+        presetsTitle={subTypeConfig.presetsTitle}
         presets={presets}
-        canonicalPath="/gravel-calculator"
+        canonicalPath={subTypeConfig.canonicalPath}
         currentQuery={dynamicSEO?.queryString}
         currentSummary={dynamicSEO?.h1Context}
       />
@@ -180,7 +243,7 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
               <h2 className="text-base font-bold text-slate-900 tracking-tight">
-                Pathway or Driveway Dimensions
+                {subTypeConfig.geometryTitle}
               </h2>
               <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
                 {[
@@ -379,20 +442,8 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
         <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 shadow-2xs flex flex-col justify-between gap-4">
           <div className="space-y-4">
             <ProjectPhotoPreview
-              calculatorId={
-                initialSubType === 'pea_gravel'
-                  ? 'pea_gravel'
-                  : initialSubType === 'crushed_stone'
-                  ? 'crushed_stone'
-                  : initialSubType === 'decomposed_granite'
-                  ? 'decomposed_granite'
-                  : initialSubType === 'river_rock'
-                  ? 'river_rock'
-                  : initialSubType === 'lawn_sand'
-                  ? 'lawn_leveling_sand'
-                  : 'gravel_aggregate'
-              }
-              title="Driveway Shape & Field Photo"
+              calculatorId={subTypeConfig.seoKey}
+              title={subTypeConfig.previewTitle}
               metricsOverlay={{
                 primaryValue: `${res.weightTons.toFixed(2)} US Tons`,
                 primaryLabel: 'Required Weight',
@@ -463,7 +514,7 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
               className={CALC_PRIMARY_BTN_CLASS}
             >
               <ShoppingCart className="w-3.5 h-3.5" />
-              <span>Add Aggregate to Project BOM</span>
+              <span>{subTypeConfig.bomLabel}</span>
             </button>
           </div>
         </div>
