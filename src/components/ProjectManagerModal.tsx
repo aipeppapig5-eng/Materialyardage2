@@ -40,9 +40,9 @@ export const STARTER_TEMPLATES: {
         name: 'Holland Stone 4"×8" Architectural Pavers',
         category: 'construction',
         calculatorType: 'Paver & Masonry Calculator',
-        primaryQuantity: 1485,
+        primaryQuantity: 1418,
         primaryUnit: 'pavers',
-        secondarySummary: '300 sq ft patio with 10% cutting waste & 1" screeded sand',
+        secondarySummary: '300 sq ft patio (1/8" joint) with 10% cutting waste & 1" screeded sand',
         unitPrice: 0.85,
       },
       {

@@ -213,8 +213,8 @@ export const SEO_PAGES: Record<string, PageSEO> = {
     lead: 'Plan fabric quantities for custom box cushions, sofa seats, and window benches with seam allowances, continuous boxing strips, and welting/piping cord requirements.',
     formula: {
       title: 'Box Cushion Fabric Formula',
-      expression: 'Total Yards = [(Plate Rows × Plate Cut Length) + (Boxing Rows × Boxing Cut Height) + Piping/Zipper Allowance] ÷ 36 × (1 + Buffer %)',
-      explanation: 'Each cushion needs 2 plates (top & bottom, cut size = finished + 2× seam allowance) plus boxing strips spanning the cushion perimeter (2W + 2D + join/zipper plaque overlap). Usable bolt width determines how many plates or strips fit across each row.',
+      expression: 'Total Yards = [(Plate Rows × Plate Cut Length in) + (Boxing Rows × Boxing Cut Height in) + Bias Piping Strip Length in] ÷ 36 × (1 + Buffer %)',
+      explanation: 'All terms inside the brackets MUST be in inches before dividing by 36. Convert linear welting cord length to bias fabric strip rows in inches (typically 1.5"-wide 45° bias strips yielding ~0.75 yd / 27" of fabric per ~21 yd of cord on a 54" bolt). Each cushion needs 2 plates (finished + 2× seam) plus boxing strips spanning the perimeter.',
     },
     workedExample: {
       title: 'Worked Example: 4 Outdoor Dining Cushions (24" × 24" × 4")',
@@ -224,8 +224,8 @@ export const SEO_PAGES: Record<string, PageSEO> = {
         '8 total plates (4 cushions × 2) = 4 rows × 25" = 100 inches.',
         'Boxing perimeter per cushion: 2 × (24 + 24) = 96" + 4" join/zipper overlap = 100". Total boxing = 400".',
         'Boxing strips across 54" width: ceil(400" ÷ 54") = 8 strips × 5" cut height = 40 inches.',
-        'Welting cord: 2 loops/cushion × 4 = 8 × 96" = 768" = 21.3 yd cord (~0.75 yd or ~27" bias fabric).',
-        'Total length: (100" + 40" + 27") = 167" ÷ 36 = 4.64 yd × 1.10 buffer = 5.10 yd.',
+        'Welting cord: 2 loops/cushion × 4 = 8 × 96" = 768" = 21.3 yd cord (~27 inches of 1.5" bias fabric length, NOT 21.3 in).',
+        'Total bolt length: (100" + 40" + 27") = 167" ÷ 36 = 4.64 yd × 1.10 buffer = 5.10 yd.',
       ],
       result: 'Estimated Upholstery Order: 5.25 Yards of 54" usable fabric and ~22 yards of 5/32" piping cord.',
     },
@@ -422,9 +422,9 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   paver_masonry: {
     slug: 'paver-calculator',
-    title: 'Paver Calculator — Patio Pavers, Bedding Sand & CMU Walls',
-    metaDescription: 'Free paver and masonry calculator. Estimate pavers with cutting waste, bedding sand tons, polymeric joint sand bags, and concrete CMU / brick wall counts.',
-    keywords: ['paver calculator', 'patio paver calculator', 'paver sand calculator', 'brick calculator', 'cmu block calculator'],
+    title: 'Paver Calculator — Patio Pavers, Base & Bedding Sand',
+    metaDescription: 'Free interlocking paver calculator. Estimate patio pavers with editable joint gap and cutting waste, gravel sub-base, bedding sand tons, and polymeric joint sand bags.',
+    keywords: ['paver calculator', 'patio paver calculator', 'paver sand calculator', 'interlocking paver estimator', 'holland paver calculator'],
     canonicalPath: '/paver-calculator',
     category: 'construction',
     h1: 'Interlocking Paver Patio & Walkway Calculator',
@@ -440,11 +440,11 @@ export const SEO_PAGES: Record<string, PageSEO> = {
       steps: [
         'Effective paver footprint: (4.125" × 8.125") ÷ 144 = 0.233 sq ft/paver.',
         'Raw paver count: 300 ÷ 0.233 = 1,289 pavers.',
-        'With 10% cutting waste: ceil(1,289 × 1.10) = 1,418 pavers.',
+        'With 10% cutting waste: ceil(1,289 × 1.10) = 1,418 pavers (vs. 1,485 using 4.5/sq ft with 0" joint).',
         '1" Bedding sand: 300 × (1 ÷ 12) ÷ 27 = 0.93 yd³ × 1.30 tons/yd³ = 1.20 US tons.',
         'Polymeric sand (@ ~60 sq ft per 50-lb bag reference): ceil(300 ÷ 60) = 5 bags.',
       ],
-      result: 'Estimate: 1,418 Pavers (+10%), 1.20 Tons Bedding Sand, and ~5 Bags Polymeric Sand.',
+      result: 'Estimate: 1,418 Pavers (+10% w/ 1/8" joint), 1.20 Tons Bedding Sand, and ~5 Bags Polymeric Sand.',
     },
     assumptions: [
       'Paver dimensions vary between actual manufactured size and nominal module size—always check the manufacturer pallet coverage table.',
@@ -583,8 +583,8 @@ export const SEO_PAGES: Record<string, PageSEO> = {
     lead: 'Estimate rolls of wallpaper needed for single accent walls or complete rooms, factoring in roll widths (20.5" or 54"), vertical pattern repeat waste, door/window openings, and adhesive estimates.',
     formula: {
       title: 'Wallpaper Roll Formula',
-      expression: 'Rolls Needed = Ceil(Total Strips Needed ÷ Usable Strips Per Roll) × (1 + Safety Margin %)',
-      explanation: 'Strips Needed = Ceil((Wall Width × 12) ÷ Roll Width). Strip Cut Drop = Wall Height + 4" trimming allowance rounded up to the nearest pattern repeat (or adjusted for half-drop match).',
+      expression: 'Rolls Needed = Ceil((Total Strips Needed ÷ Usable Strips Per Roll) × (1 + Safety Margin %))',
+      explanation: 'Strips Needed = Ceil((Wall Width × 12) ÷ Roll Width). Strip Cut Drop = Wall Height + 4" trimming allowance rounded up to the nearest pattern repeat (or adjusted for half-drop match). Always order whole rolls.',
     },
     workedExample: {
       title: 'Worked Example: 14 ft Wide × 9 ft High Accent Wall (21" Straight Repeat)',

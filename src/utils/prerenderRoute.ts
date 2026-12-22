@@ -80,7 +80,9 @@ function resolveCalculatorSeo(gscRoute?: GSCIndexedRoute, routePath?: string): P
 }
 
 function resolveMatrixKey(gscRoute?: GSCIndexedRoute, routePath?: string): string {
-  if (gscRoute?.seoKey && MATRIX_DATA[gscRoute.seoKey]) return gscRoute.seoKey;
+  if (gscRoute?.seoKey) {
+    return MATRIX_DATA[gscRoute.seoKey] ? gscRoute.seoKey : '';
+  }
   if (gscRoute?.subType) {
     const subMap: Record<string, string> = {
       topsoil: 'topsoil_calc',
@@ -96,7 +98,10 @@ function resolveMatrixKey(gscRoute?: GSCIndexedRoute, routePath?: string): strin
       cmu: 'cmu_block',
     };
     const mapped = subMap[gscRoute.subType];
-    if (mapped && MATRIX_DATA[mapped]) return mapped;
+    if (mapped) return MATRIX_DATA[mapped] ? mapped : '';
+  }
+  if (gscRoute?.isModalTrigger === 'converter' || gscRoute?.isModalTrigger === 'reference') {
+    return '';
   }
   if (gscRoute?.targetCalculator && MATRIX_DATA[gscRoute.targetCalculator]) return gscRoute.targetCalculator;
   if (routePath) {
@@ -314,7 +319,7 @@ function renderRouteSpecificTradeBlock(routePath: string, gscRoute?: GSCIndexedR
             <tr><td>Decomposed Granite (DG)</td><td>1.50 US Tons (3,000 lbs)</td><td>1.78 Metric Tonnes</td><td>3"–4" (+15–20% compaction)</td></tr>
             <tr><td>Screened Loam Topsoil</td><td>1.10 US Tons (2,200 lbs dry default; ~1.05–1.35 tons/yd³ w/ moisture &amp; compaction)</td><td>1.30 Metric Tonnes / m³</td><td>2"&ndash;6" (Lawn &amp; Beds)</td></tr>
             <tr><td>Shredded Hardwood Mulch</td><td>0.40 US Tons (800 lbs)</td><td>0.47 Metric Tonnes</td><td>2"–3" (Garden Beds)</td></tr>
-            <tr><td>Washed Masonry Sand</td><td>1.35 US Tons (2,700 lbs)</td><td>1.60 Metric Tonnes</td><td>0.25"–1" (Leveling / Paver Bed)</td></tr>
+            <tr><td>Washed Masonry Sand</td><td>1.30 US Tons (2,600 lbs)</td><td>1.54 Metric Tonnes</td><td>0.25"–1" (Leveling / Paver Bed)</td></tr>
           </tbody>
         </table>
       </section>
@@ -332,7 +337,9 @@ function renderRouteSpecificTradeBlock(routePath: string, gscRoute?: GSCIndexedR
             <tr><td>1 Cubic Yard (yd³)</td><td>Cubic Meters (m³)</td><td>0.764555 m³</td></tr>
             <tr><td>1 Linear Yard (Fabric)</td><td>Inches / Centimeters</td><td>36 inches / 91.44 cm</td></tr>
             <tr><td>1 Meter (Fabric)</td><td>Linear Yards</td><td>1.09361 yards (39.37 inches)</td></tr>
-            <tr><td>1 US Short Ton</td><td>Pounds / Metric Tonnes</td><td>2,000 lbs / 0.90718 tonnes</td></tr>
+            <tr><td>1 US Short Ton</td><td>Pounds / Metric Tonnes</td><td>2,000 lbs / 0.907185 tonnes</td></tr>
+            <tr><td>1 US Liquid Gallon</td><td>Cubic Inches / US Dry Quarts</td><td>231 in³ / 3.4375 dry qt</td></tr>
+            <tr><td>1 Imperial (UK) Gallon</td><td>Cubic Inches / US Liquid Gallons</td><td>277.42 in³ / 1.20095 US gal</td></tr>
           </tbody>
         </table>
       </section>

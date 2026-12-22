@@ -121,7 +121,7 @@ export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
   const presets = [
     {
       label: "10' × 10' Patio",
-      sublabel: '100 sq ft · 495 pavers',
+      sublabel: '100 sq ft · 473 pavers',
       active: activeTab === 'pavers' && patioLength === 10 && patioWidth === 10,
       onClick: () => {
         setActiveTab('pavers');
@@ -131,7 +131,7 @@ export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
     },
     {
       label: "12' × 15' Patio",
-      sublabel: '180 sq ft · 891 pavers',
+      sublabel: '180 sq ft · 851 pavers',
       active: activeTab === 'pavers' && patioLength === 12 && patioWidth === 15,
       onClick: () => {
         setActiveTab('pavers');
@@ -141,7 +141,7 @@ export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
     },
     {
       label: "15' × 20' Backyard Patio",
-      sublabel: '300 sq ft · 1,485 pavers',
+      sublabel: '300 sq ft · 1,418 pavers',
       active: activeTab === 'pavers' && patioLength === 15 && patioWidth === 20,
       onClick: () => {
         setActiveTab('pavers');
@@ -151,7 +151,7 @@ export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
     },
     {
       label: "20' × 25' Large Patio",
-      sublabel: '500 sq ft · 2,475 pavers',
+      sublabel: '500 sq ft · 2,364 pavers',
       active: activeTab === 'pavers' && patioLength === 20 && patioWidth === 25,
       onClick: () => {
         setActiveTab('pavers');
@@ -161,7 +161,7 @@ export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
     },
     {
       label: "30' × 4' CMU Wall",
-      sublabel: '135 blocks',
+      sublabel: '146 blocks (+8%)',
       active: activeTab === 'masonry' && wallLength === 30 && wallHeight === 4 && masonryType === 'cmu',
       onClick: () => {
         setActiveTab('masonry');
