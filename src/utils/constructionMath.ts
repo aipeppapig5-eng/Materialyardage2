@@ -469,6 +469,8 @@ export function calculateRaisedBedSoil(
   let topsoilRatio = 0.50;
   let compostRatio = 0.30;
   let aerationRatio = 0.20;
+  let customMixSum = 100;
+  let isCustomMixValid = true;
   if (mixPreset === 'mels_mix') {
     topsoilRatio = 1 / 3; // peat moss / coco coir base
     compostRatio = 1 / 3;
@@ -478,10 +480,20 @@ export function calculateRaisedBedSoil(
     compostRatio = 0.40;
     aerationRatio = 0;
   } else if (mixPreset === 'custom' && customPercents) {
-    const sum = Math.max(1, customPercents.topsoil + customPercents.compost + customPercents.aeration);
-    topsoilRatio = Math.max(0, customPercents.topsoil) / sum;
-    compostRatio = Math.max(0, customPercents.compost) / sum;
-    aerationRatio = Math.max(0, customPercents.aeration) / sum;
+    const t = Math.max(0, Number(customPercents.topsoil) || 0);
+    const c = Math.max(0, Number(customPercents.compost) || 0);
+    const a = Math.max(0, Number(customPercents.aeration) || 0);
+    customMixSum = t + c + a;
+    if (customMixSum <= 0) {
+      isCustomMixValid = false;
+      topsoilRatio = 0;
+      compostRatio = 0;
+      aerationRatio = 0;
+    } else {
+      topsoilRatio = t / customMixSum;
+      compostRatio = c / customMixSum;
+      aerationRatio = a / customMixSum;
+    }
   }
 
   const topsoilCuFt = volumeCuFt * topsoilRatio;
@@ -506,6 +518,8 @@ export function calculateRaisedBedSoil(
     topsoilRatio,
     compostRatio,
     aerationRatio,
+    customMixSum,
+    isCustomMixValid,
     bags1_5CuFt,
     bags2CuFt,
     estimatedWeightTons,

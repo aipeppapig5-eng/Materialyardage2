@@ -65,7 +65,7 @@ export const FencePostCalc: React.FC<FencePostCalcProps> = ({
   const presets = [
     {
       label: '100 ft Backyard Run (8\' Spacing)',
-      sublabel: '16 posts · ~39 concrete bags',
+      sublabel: '16 posts · 55× 50-lb / 34× 80-lb bags',
       active: linearFeet === 100 && postSpacingFt === 8,
       onClick: () => {
         setLinearFeet(100);
@@ -75,7 +75,7 @@ export const FencePostCalc: React.FC<FencePostCalcProps> = ({
     },
     {
       label: '160 ft Full Yard Perimeter',
-      sublabel: '23 posts · 349 pickets',
+      sublabel: '23 posts · 359 pickets · 79× 50-lb',
       active: linearFeet === 160 && postSpacingFt === 8,
       onClick: () => {
         setLinearFeet(160);
@@ -85,7 +85,7 @@ export const FencePostCalc: React.FC<FencePostCalcProps> = ({
     },
     {
       label: '80 ft Heavy Duty (6\' Spacing)',
-      sublabel: '17 posts · High-wind rating',
+      sublabel: '17 posts · 58× 50-lb / 37× 80-lb bags',
       active: linearFeet === 80 && postSpacingFt === 6,
       onClick: () => {
         setLinearFeet(80);

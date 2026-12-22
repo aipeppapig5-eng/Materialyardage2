@@ -130,7 +130,9 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
       part3: 'Aeration (0% - Optional)',
     },
     custom: {
-      label: `Custom Blend (${Math.round(res.topsoilRatio * 100)}% / ${Math.round(res.compostRatio * 100)}% / ${Math.round(res.aerationRatio * 100)}%)`,
+      label: res.isCustomMixValid
+        ? `Custom Blend (${Math.round(res.topsoilRatio * 100)}% / ${Math.round(res.compostRatio * 100)}% / ${Math.round(res.aerationRatio * 100)}%)`
+        : 'Custom Blend — Invalid (0% Total)',
       part1: `Topsoil / Base (${Math.round(res.topsoilRatio * 100)}%)`,
       part2: `Compost (${Math.round(res.compostRatio * 100)}%)`,
       part3: `Aeration (${Math.round(res.aerationRatio * 100)}%)`,
@@ -154,6 +156,7 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
   );
 
   const handleAddToBOM = () => {
+    if (!res.isCustomMixValid) return;
     onAddToBOM({
       name: `Raised Bed Soil Blend (${bedCount}× ${lengthFt}'×${widthFt}' @ ${depthInches}")`,
       category: 'construction',
@@ -267,19 +270,67 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
                   <option value="custom">Custom Mix Percentages (Edit below)</option>
                 </select>
                 {mixPreset === 'custom' && (
-                  <div className="grid grid-cols-3 gap-2 mt-2">
-                    <label className="text-[11px] text-slate-600">
-                      Topsoil %
-                      <input type="number" min="0" max="100" value={customTopsoilPct} onChange={e => setCustomTopsoilPct(Math.max(0, Number(e.target.value)))} className={`${CALC_INPUT_CLASS} mt-0.5`} />
-                    </label>
-                    <label className="text-[11px] text-slate-600">
-                      Compost %
-                      <input type="number" min="0" max="100" value={customCompostPct} onChange={e => setCustomCompostPct(Math.max(0, Number(e.target.value)))} className={`${CALC_INPUT_CLASS} mt-0.5`} />
-                    </label>
-                    <label className="text-[11px] text-slate-600">
-                      Aeration %
-                      <input type="number" min="0" max="100" value={customAerationPct} onChange={e => setCustomAerationPct(Math.max(0, Number(e.target.value)))} className={`${CALC_INPUT_CLASS} mt-0.5`} />
-                    </label>
+                  <div className="space-y-2 mt-2">
+                    <div className="grid grid-cols-3 gap-2">
+                      <label className="text-[11px] text-slate-600">
+                        Topsoil %
+                        <input
+                          type="number"
+                          min="0"
+                          max="100"
+                          value={customTopsoilPct}
+                          onChange={e => setCustomTopsoilPct(Math.max(0, Number(e.target.value) || 0))}
+                          className={`${CALC_INPUT_CLASS} mt-0.5 ${!res.isCustomMixValid ? 'border-amber-500 bg-amber-50/40' : ''}`}
+                        />
+                      </label>
+                      <label className="text-[11px] text-slate-600">
+                        Compost %
+                        <input
+                          type="number"
+                          min="0"
+                          max="100"
+                          value={customCompostPct}
+                          onChange={e => setCustomCompostPct(Math.max(0, Number(e.target.value) || 0))}
+                          className={`${CALC_INPUT_CLASS} mt-0.5 ${!res.isCustomMixValid ? 'border-amber-500 bg-amber-50/40' : ''}`}
+                        />
+                      </label>
+                      <label className="text-[11px] text-slate-600">
+                        Aeration %
+                        <input
+                          type="number"
+                          min="0"
+                          max="100"
+                          value={customAerationPct}
+                          onChange={e => setCustomAerationPct(Math.max(0, Number(e.target.value) || 0))}
+                          className={`${CALC_INPUT_CLASS} mt-0.5 ${!res.isCustomMixValid ? 'border-amber-500 bg-amber-50/40' : ''}`}
+                        />
+                      </label>
+                    </div>
+                    {!res.isCustomMixValid ? (
+                      <div
+                        role="alert"
+                        className="p-2.5 bg-amber-50 border border-amber-300 rounded-lg text-[11px] text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                      >
+                        <span>
+                          <strong>Invalid mix (total 0%):</strong> Enter positive percentages that add up to a valid blend (e.g. 100% total) to calculate topsoil, compost, and aeration volumes.
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCustomTopsoilPct(50);
+                            setCustomCompostPct(30);
+                            setCustomAerationPct(20);
+                          }}
+                          className="px-2.5 py-1 bg-amber-900 text-white rounded font-semibold shrink-0 hover:bg-amber-800 cursor-pointer"
+                        >
+                          Use 50/30/20
+                        </button>
+                      </div>
+                    ) : res.customMixSum !== 100 ? (
+                      <p className="text-[11px] text-amber-800 bg-amber-50/70 border border-amber-200 rounded px-2.5 py-1.5">
+                        Entered percentages total <strong className="font-mono">{res.customMixSum}%</strong> — normalized proportionally to 100% ({Math.round(res.topsoilRatio * 100)}% / {Math.round(res.compostRatio * 100)}% / {Math.round(res.aerationRatio * 100)}%).
+                      </p>
+                    ) : null}
                   </div>
                 )}
                 <p className="text-[11px] text-slate-500 mt-1.5">
@@ -317,28 +368,28 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
               <div className="p-3">
                 <span className="text-slate-600 block">{mixInfo.part1}</span>
                 <strong className="text-base font-mono text-slate-900 tabular-nums mt-0.5 block">
-                  {res.topsoilCuFt.toFixed(1)} cu ft
+                  {res.isCustomMixValid ? `${res.topsoilCuFt.toFixed(1)} cu ft` : '—'}
                 </strong>
                 <span className="block text-[11px] text-slate-500 font-mono tabular-nums">
-                  {(res.topsoilCuFt / 27).toFixed(2)} yd³
+                  {res.isCustomMixValid ? `${(res.topsoilCuFt / 27).toFixed(2)} yd³` : 'Needs valid mix %'}
                 </span>
               </div>
               <div className="p-3">
                 <span className="text-slate-600 block">{mixInfo.part2}</span>
                 <strong className="text-base font-mono text-slate-900 tabular-nums mt-0.5 block">
-                  {res.compostCuFt.toFixed(1)} cu ft
+                  {res.isCustomMixValid ? `${res.compostCuFt.toFixed(1)} cu ft` : '—'}
                 </strong>
                 <span className="block text-[11px] text-slate-500 font-mono tabular-nums">
-                  {(res.compostCuFt / 27).toFixed(2)} yd³
+                  {res.isCustomMixValid ? `${(res.compostCuFt / 27).toFixed(2)} yd³` : 'Needs valid mix %'}
                 </span>
               </div>
               <div className="p-3">
                 <span className="text-slate-600 block">{mixInfo.part3}</span>
                 <strong className="text-base font-mono text-slate-900 tabular-nums mt-0.5 block">
-                  {res.aerationCuFt.toFixed(1)} cu ft
+                  {res.isCustomMixValid ? `${res.aerationCuFt.toFixed(1)} cu ft` : '—'}
                 </strong>
                 <span className="block text-[11px] text-slate-500 font-mono tabular-nums">
-                  {(res.aerationCuFt / 27).toFixed(2)} yd³
+                  {res.isCustomMixValid ? `${(res.aerationCuFt / 27).toFixed(2)} yd³` : 'Needs valid mix %'}
                 </span>
               </div>
             </div>
@@ -390,10 +441,11 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
             <button
               type="button"
               onClick={handleAddToBOM}
-              className={CALC_PRIMARY_BTN_CLASS}
+              disabled={!res.isCustomMixValid}
+              className={`${CALC_PRIMARY_BTN_CLASS} ${!res.isCustomMixValid ? 'opacity-50 cursor-not-allowed' : ''}`}
             >
               <ShoppingCart className="w-3.5 h-3.5" />
-              <span>Add Raised Bed Soil to BOM</span>
+              <span>{res.isCustomMixValid ? 'Add Raised Bed Soil to BOM' : 'Enter Valid Mix % to Add'}</span>
             </button>
           </div>
         </div>
