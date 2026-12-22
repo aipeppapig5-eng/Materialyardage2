@@ -123,7 +123,7 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
   const presets = [
     {
       label: "10' × 10' Patio",
-      sublabel: '4" thick · 1.2 yd³',
+      sublabel: '4" thick · 1.23 yd³ raw (1.36 w/ +10%)',
       active: concreteType === 'slab' && slabLength === 10 && slabWidth === 10 && slabThickness === 4,
       onClick: () => {
         setConcreteType('slab');
@@ -134,7 +134,7 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
     },
     {
       label: "12' × 12' Shed Slab",
-      sublabel: '4" thick · 1.8 yd³',
+      sublabel: '4" thick · 1.78 yd³ raw (1.96 w/ +10%)',
       active: concreteType === 'slab' && slabLength === 12 && slabWidth === 12 && slabThickness === 4,
       onClick: () => {
         setConcreteType('slab');
@@ -145,7 +145,7 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
     },
     {
       label: "20' × 20' Driveway",
-      sublabel: '4" thick · 4.9 yd³',
+      sublabel: '4" thick · 4.94 yd³ raw (5.43 w/ +10%)',
       active: concreteType === 'slab' && slabLength === 20 && slabWidth === 20 && slabThickness === 4,
       onClick: () => {
         setConcreteType('slab');
@@ -156,7 +156,7 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
     },
     {
       label: "24' × 24' 2-Car Garage",
-      sublabel: '5" thick · 8.9 yd³',
+      sublabel: '5" thick · 8.89 yd³ raw (9.78 w/ +10%)',
       active: concreteType === 'slab' && slabLength === 24 && slabWidth === 24 && slabThickness === 5,
       onClick: () => {
         setConcreteType('slab');

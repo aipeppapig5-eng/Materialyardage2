@@ -34,7 +34,7 @@ export interface PageSEO {
 export const SEO_PAGES: Record<string, PageSEO> = {
   fabric_cut: {
     slug: 'fabric-yardage-calculator',
-    title: 'Fabric Yardage Calculator — 2D Cut Layout & Piece Planner',
+    title: 'Fabric Yardage Calculator — 2D Cut Layout',
     metaDescription: 'Free fabric yardage calculator with 2D cutting layout visualizer. Estimate yardage from piece dimensions, usable bolt width (44"-60"), seams, and pattern repeats.',
     keywords: ['fabric yardage calculator', 'sewing yardage calculator', 'fabric cut layout planner', 'how much fabric do i need', 'fabric bolt width calculator'],
     canonicalPath: '/fabric-yardage-calculator',
@@ -96,7 +96,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   curtains_drapery: {
     slug: 'curtain-fabric-calculator',
-    title: 'Curtain Fabric Calculator — Drapery Yardage, Fullness & Hems',
+    title: 'Curtain Fabric Calculator — Drapery & Hems',
     metaDescription: 'Calculate curtain and drapery fabric yardage. Includes fullness factor presets (1.5x-2.5x), header allowances, double hems, puddling, and pattern repeat matching.',
     keywords: ['curtain fabric calculator', 'drapery yardage calculator', 'how much curtain fabric do i need', 'curtain fullness calculator', 'drapery hem allowance'],
     canonicalPath: '/curtain-fabric-calculator',
@@ -151,7 +151,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   quilt_backing: {
     slug: 'quilt-backing-binding-calculator',
-    title: 'Quilt Backing & Binding Calculator — Yardage & Seam Layout',
+    title: 'Quilt Backing & Binding Calculator',
     metaDescription: 'Free quilt backing and binding calculator. Estimate backing yardage for 42", 44", and 108" wide-back fabric, with seam orientation and binding strip counts.',
     keywords: ['quilt backing calculator', 'quilt binding calculator', 'how much quilt backing fabric', 'quilt yardage calculator', 'binding strips calculator'],
     canonicalPath: '/quilt-backing-binding-calculator',
@@ -204,7 +204,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   upholstery_cushions: {
     slug: 'upholstery-cushion-calculator',
-    title: 'Upholstery Fabric Calculator — Box Cushions & Welting Cord',
+    title: 'Upholstery Fabric Calculator — Box Cushions',
     metaDescription: 'Calculate fabric yardage for box cushions, bench seats, and chair pads. Includes foam thickness, boxing strips, plate layouts, and welting/piping cord yards.',
     keywords: ['upholstery fabric calculator', 'cushion yardage calculator', 'box cushion fabric calculator', 'how much fabric for cushions', 'welting cord yardage'],
     canonicalPath: '/upholstery-cushion-calculator',
@@ -255,7 +255,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   mulch_soil: {
     slug: 'mulch-calculator',
-    title: 'Mulch Calculator — How Many Bags or Yards of Mulch Do I Need?',
+    title: 'Mulch Calculator — Bags & Cubic Yards',
     metaDescription: 'Free mulch calculator. Calculate how many cubic yards or bags of mulch (2 & 3 cu ft) you need for rectangular, circular, or ring beds at 2", 3", or 4" depth.',
     keywords: ['mulch calculator', 'how many bags of mulch do i need', 'how many yards of mulch', 'mulch coverage calculator', 'cubic yards of mulch'],
     canonicalPath: '/mulch-calculator',
@@ -315,7 +315,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   gravel_aggregate: {
     slug: 'gravel-calculator',
-    title: 'Gravel Calculator — Tons, Cubic Yards & Truck Loads Estimator',
+    title: 'Gravel Calculator — Tons & Cubic Yards',
     metaDescription: 'Free gravel and crushed stone calculator. Estimate tons, cubic yards, and dump truck loads for driveways, pathways, pea gravel, and road base sub-layers.',
     keywords: ['gravel calculator', 'crushed stone calculator', 'how many tons of gravel', 'pea gravel calculator', 'gravel driveway calculator'],
     canonicalPath: '/gravel-calculator',
@@ -368,7 +368,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   concrete_calc: {
     slug: 'concrete-calculator',
-    title: 'Concrete Calculator — Slabs, Footings & 40/60/80lb Bags',
+    title: 'Concrete Calculator — Slabs, Piers & Bags',
     metaDescription: 'Free concrete calculator. Compare raw volume vs ordering volume (+spillage allowance), plus manufacturer-referenced 40/60/80 lb bag counts for slabs, piers, and steps.',
     keywords: ['concrete calculator', 'how many bags of concrete', 'concrete slab calculator', 'cubic yards of concrete', 'concrete footing calculator'],
     canonicalPath: '/concrete-calculator',
@@ -422,7 +422,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   paver_masonry: {
     slug: 'paver-calculator',
-    title: 'Paver Calculator — Patio Pavers, Base & Bedding Sand',
+    title: 'Paver Calculator — Patio, Base & Sand',
     metaDescription: 'Free interlocking paver calculator. Estimate patio pavers with editable joint gap and cutting waste, gravel sub-base, bedding sand tons, and polymeric joint sand bags.',
     keywords: ['paver calculator', 'patio paver calculator', 'paver sand calculator', 'interlocking paver estimator', 'holland paver calculator'],
     canonicalPath: '/paver-calculator',
@@ -471,7 +471,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   sod_turf: {
     slug: 'sod-calculator',
-    title: 'Sod Calculator — Lawn Square Footage, Rolls & Pallets',
+    title: 'Sod Calculator — Rolls, Pallets & Sq Ft',
     metaDescription: 'Free sod and turf grass calculator. Estimate lawn square footage, standard 2\'×5\' rolls, and supplier pallets (400–500 sq ft) with edge cutting waste allowances.',
     keywords: ['sod calculator', 'turf calculator', 'how many pallets of sod do i need', 'sod rolls calculator', 'lawn sod coverage'],
     canonicalPath: '/sod-calculator',
@@ -519,7 +519,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   retaining_wall: {
     slug: 'retaining-wall-calculator',
-    title: 'Retaining Wall Calculator — Blocks, Capstones, Gravel & Geogrid',
+    title: 'Retaining Wall Calculator — Blocks & Gravel',
     metaDescription: 'Free retaining wall material estimator for wall blocks, embedded base course, capstones, leveling gravel, drainage stone, and basic geogrid estimates.',
     keywords: ['retaining wall calculator', 'retaining wall block calculator', 'how many retaining wall blocks do i need', 'retaining wall drainage gravel calculator', 'retaining wall capstones'],
     canonicalPath: '/retaining-wall-calculator',
@@ -574,7 +574,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   wallpaper_calc: {
     slug: 'wallpaper-calculator',
-    title: 'Wallpaper Calculator — Rolls, Pattern Repeat Drops & Paste',
+    title: 'Wallpaper Calculator — Rolls & Repeat Drops',
     metaDescription: 'Free wallpaper calculator for accent walls and full rooms. Accounts for pattern repeat drops (straight & half-drop match), window deductions, and adhesive paste.',
     keywords: ['wallpaper calculator', 'how many rolls of wallpaper do i need', 'wallpaper pattern repeat calculator', 'accent wall wallpaper calculator', 'wallpaper double roll calculator'],
     canonicalPath: '/wallpaper-calculator',
@@ -628,7 +628,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   topsoil_calc: {
     slug: 'topsoil-calculator',
-    title: 'Topsoil Calculator — Cubic Yards, Tons & 40-lb Bags',
+    title: 'Topsoil Calculator — Cubic Yards & Tons',
     metaDescription: 'Free topsoil calculator. Estimate raw volume, settlement allowance, delivered bulk US short tons, and editable 40-lb bag counts for screened loam topsoil.',
     keywords: ['topsoil calculator', 'how much topsoil do i need', '40 lb bags of topsoil per yard', 'screened loam calculator'],
     canonicalPath: '/topsoil-calculator',
@@ -677,7 +677,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   raised_bed_soil: {
     slug: 'raised-bed-soil-calculator',
-    title: 'Raised Garden Bed Soil Calculator — 4×4, 4×8 Mix & Yardage',
+    title: 'Raised Bed Soil Calculator — Mix & Yardage',
     metaDescription: 'Estimate soil volume for 4x4 and 4x8 raised garden beds. Outputs raw & settled cubic yards, 2 cu ft bags, and customizable topsoil, compost, and aeration blend ratios.',
     keywords: ['raised bed soil calculator', '4x8 raised bed soil calculator', 'mels mix calculator', 'how much soil for raised garden bed'],
     canonicalPath: '/raised-bed-soil-calculator',
@@ -725,7 +725,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   potting_soil: {
     slug: 'potting-soil-calculator',
-    title: 'Potting Mix & Planter Volume Calculator — Dry Quarts & Liquid Gallons',
+    title: 'Potting Soil Calculator — Quarts & Gallons',
     metaDescription: 'Estimate US dry quarts, US liquid gallons, liters, and bags of potting mix for tapered flower pots, fabric grow bags, and rectangular window boxes.',
     keywords: ['potting soil calculator', 'planter volume calculator', 'quarts of potting mix for pot', '5 gallon grow bag soil calculator'],
     canonicalPath: '/potting-soil-calculator',
@@ -773,7 +773,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   compost_calc: {
     slug: 'compost-calculator',
-    title: 'Compost Calculator — Lawn Topdressing & Soil Amendment Yards',
+    title: 'Compost Calculator — Topdressing & Yards',
     metaDescription: 'Free compost calculator for lawn topdressing and garden soil amendment. Shows both theoretical and ordering coverage, cubic yards, adjustable tonnage, and 2 cu ft bags.',
     keywords: ['compost calculator', 'how much compost for lawn topdressing', 'cubic yards of compost', 'organic compost calculator'],
     canonicalPath: '/compost-calculator',
@@ -821,7 +821,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   fill_dirt: {
     slug: 'fill-dirt-calculator',
-    title: 'Fill Dirt Calculator — Loose vs. Compacted Yards & Tons',
+    title: 'Fill Dirt Calculator — Loose vs. Compacted',
     metaDescription: 'Calculate delivered loose fill dirt cubic yards and tonnage using the shrinkage formula 1 / (1 - s) so finished compacted depth matches your target grade.',
     keywords: ['fill dirt calculator', 'how many yards of fill dirt', 'clean fill dirt tonnage', 'yard grading dirt calculator'],
     canonicalPath: '/fill-dirt-calculator',
@@ -869,7 +869,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   lawn_leveling_sand: {
     slug: 'lawn-leveling-sand-calculator',
-    title: 'Lawn Leveling Sand & Topdressing Calculator — Yards & Tons',
+    title: 'Lawn Leveling Sand Calculator — Yards & Tons',
     metaDescription: 'Estimate washed masonry/concrete sand or topdressing blend at 0.25", 0.5", or 1" depth with editable density, ordering allowance, and bag weight.',
     keywords: ['lawn leveling sand calculator', 'sand topdressing calculator', 'how much sand to level lawn', 'masonry sand calculator'],
     canonicalPath: '/lawn-leveling-sand-calculator',
@@ -916,7 +916,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   pea_gravel: {
     slug: 'pea-gravel-calculator',
-    title: 'Pea Gravel Calculator — Cubic Yards, Tons & 50-lb Bags',
+    title: 'Pea Gravel Calculator — Yards, Tons & Bags',
     metaDescription: 'Free pea gravel calculator for garden pathways, dog runs, patios, and play areas. Estimate raw/ordered cubic yards, editable bulk density US tons, and 50-lb bags.',
     keywords: ['pea gravel calculator', 'how much pea gravel do i need', 'pea gravel weight per yard', 'pea gravel path calculator'],
     canonicalPath: '/pea-gravel-calculator',
@@ -963,7 +963,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   crushed_stone: {
     slug: 'crushed-stone-calculator',
-    title: 'Crushed Stone & #57 Gravel Calculator — Driveway & French Drain Tons',
+    title: 'Crushed Stone & #57 Gravel Calculator',
     metaDescription: 'Estimate clean #57 crushed stone and crusher-run road base tonnage with clear density and compaction distinctions for driveways, French drains, and shed pads.',
     keywords: ['crushed stone calculator', '57 stone calculator', 'crushed limestone calculator', 'french drain gravel calculator'],
     canonicalPath: '/crushed-stone-calculator',
@@ -1010,7 +1010,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   decomposed_granite: {
     slug: 'decomposed-granite-calculator',
-    title: 'Decomposed Granite (DG) Calculator — Patio & Pathway Tonnage',
+    title: 'Decomposed Granite (DG) Calculator — Tons',
     metaDescription: 'Free decomposed granite (DG) calculator with editable compaction allowance and loose bulk density basis for patios, pathways, and bocce courts.',
     keywords: ['decomposed granite calculator', 'dg gravel calculator', 'decomposed granite compaction calculator', 'dg patio tons'],
     canonicalPath: '/decomposed-granite-calculator',
@@ -1057,7 +1057,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   river_rock: {
     slug: 'river-rock-calculator',
-    title: 'River Rock & Landscaping Stone Calculator — Dry Creek Bed Tons',
+    title: 'River Rock Calculator — Dry Creek Bed Tons',
     metaDescription: 'Estimate tons and cubic yards of 1"-3" decorative river rock and landscaping cobbles for dry creek beds, garden borders, and drainage swales.',
     keywords: ['river rock calculator', 'landscaping rock calculator', 'dry creek bed rock calculator', 'tons of river rock'],
     canonicalPath: '/river-rock-calculator',
@@ -1104,7 +1104,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   paver_base: {
     slug: 'paver-base-calculator',
-    title: 'Paver Base & Bedding Sand Calculator — Gravel Sub-Base & Sand',
+    title: 'Paver Base & Bedding Sand Calculator',
     metaDescription: 'Estimate compacted gravel sub-base (4"-6" crusher run) and bedding sand tonnage plus polymeric joint sand bags for interlocking paver patios.',
     keywords: ['paver base calculator', 'paver sand calculator', 'gravel base under pavers', 'patio sub base calculator'],
     canonicalPath: '/paver-base-calculator',
@@ -1151,7 +1151,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   playground_mulch: {
     slug: 'playground-mulch-calculator',
-    title: 'Playground Mulch & Rubber Chips Calculator — Loose-Fill Volume',
+    title: 'Playground Mulch & Rubber Chips Calculator',
     metaDescription: 'Estimate cubic yards and bags of engineered wood fiber (EWF) or rubber mulch. Verify critical fall-height depths against manufacturer test data and CPSC guidance.',
     keywords: ['playground mulch calculator', 'rubber mulch calculator', 'wood chips fall height depth', 'cpsc playground surfacing'],
     canonicalPath: '/playground-mulch-calculator',
@@ -1199,7 +1199,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   pine_straw: {
     slug: 'pine-straw-calculator',
-    title: 'Pine Straw Bale Calculator — Standard & Longleaf Jumbo Bales',
+    title: 'Pine Straw Bale Calculator — Coverage & Cost',
     metaDescription: 'Free pine straw calculator. Convert garden bed square footage into standard square bales (~38 sq ft) or longleaf jumbo bales (~65 sq ft) with editable coverage.',
     keywords: ['pine straw calculator', 'how many bales of pine straw do i need', 'longleaf pine straw coverage', 'pine needle mulch calculator'],
     canonicalPath: '/pine-straw-calculator',
@@ -1246,7 +1246,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   grass_seed: {
     slug: 'grass-seed-calculator',
-    title: 'Grass Seed Coverage Calculator — New Lawn vs. Overseeding Rates',
+    title: 'Grass Seed Calculator — New Lawn & Overseed',
     metaDescription: 'Estimate pounds of grass seed and retail bag counts for new lawns vs overseeding across Tall Fescue, Bluegrass, Ryegrass, and Bermuda. Always confirm bag label rates.',
     keywords: ['grass seed calculator', 'how much grass seed do i need', 'overseeding grass seed rate', 'fescue seeding calculator'],
     canonicalPath: '/grass-seed-calculator',
@@ -1294,7 +1294,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   fence_post: {
     slug: 'fence-post-calculator',
-    title: 'Fence Post & Concrete Bag Calculator — Posts, Rails, Pickets & Bags',
+    title: 'Fence Post & Concrete Bag Calculator',
     metaDescription: 'Free fence calculator. Estimate fence posts, rails, pickets, drainage gravel, and 50/60/80-lb concrete bags using selectable actual post sizes and bag yields.',
     keywords: ['fence post calculator', 'how much concrete for fence posts', 'fence picket calculator', 'fence material calculator'],
     canonicalPath: '/fence-post-calculator',
@@ -1343,7 +1343,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   cmu_block: {
     slug: 'masonry/block',
-    title: 'CMU Cinder Block & Mortar Calculator — 8×8×16 Blocks & Bags',
+    title: 'CMU Block Calculator — 8×8×16 & Mortar',
     metaDescription: 'Free CMU concrete block calculator. Estimate 8x8x16 cinder blocks (1.125 blocks/sq ft net of openings), cutting waste, and 80-lb mortar bags.',
     keywords: ['cmu block calculator', 'cinder block calculator', 'concrete block calculator', 'how many cinder blocks do i need', 'block mortar calculator'],
     canonicalPath: '/masonry/block',
@@ -1391,7 +1391,7 @@ export const SEO_PAGES: Record<string, PageSEO> = {
 
   unit_converter: {
     slug: 'fabric/unit-converter',
-    title: 'Construction & Textile Unit Converter — Yards, Meters, Tons & Gallons',
+    title: 'Unit Converter — Yards, Meters & Tons',
     metaDescription: 'Convert cubic yards, cubic feet, cubic meters, US short tons, metric tonnes, US liquid vs. dry volumes, Imperial gallons, and fabric linear yards/meters.',
     keywords: ['material unit converter', 'cubic yard to cubic meter', 'fabric yard to meter converter', 'us short ton to metric tonne', 'dry quart to liquid gallon'],
     canonicalPath: '/fabric/unit-converter',

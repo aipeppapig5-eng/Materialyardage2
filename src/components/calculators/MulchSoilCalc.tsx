@@ -212,7 +212,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
       return [
         {
           label: "4' × 8' Raised Bed",
-          sublabel: '8" depth · 0.8 yd³',
+          sublabel: '8" · 0.79 yd³ raw (0.83 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 8 && dim2 === 4 && depthInches === 8,
           onClick: () => {
             setShape('rectangle');
@@ -223,7 +223,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: '100 Sq Ft Lawn Patch',
-          sublabel: '3" depth · 0.9 yd³',
+          sublabel: '3" · 0.93 yd³ raw (0.97 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 10 && dim2 === 10 && depthInches === 3,
           onClick: () => {
             setShape('rectangle');
@@ -234,7 +234,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: '300 Sq Ft Garden Bed',
-          sublabel: '4" depth · 3.7 yd³',
+          sublabel: '4" · 3.70 yd³ raw (3.89 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 20 && dim2 === 15 && depthInches === 4,
           onClick: () => {
             setShape('rectangle');
@@ -245,7 +245,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: '500 Sq Ft Topdress',
-          sublabel: '2" depth · 3.1 yd³',
+          sublabel: '2" · 3.09 yd³ raw (3.24 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 25 && dim2 === 20 && depthInches === 2,
           onClick: () => {
             setShape('rectangle');
@@ -256,7 +256,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: '1,000 Sq Ft Yard Grade',
-          sublabel: '4" depth · 12.3 yd³',
+          sublabel: '4" · 12.35 yd³ raw (12.96 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 50 && dim2 === 20 && depthInches === 4,
           onClick: () => {
             setShape('rectangle');
@@ -272,7 +272,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
       return [
         {
           label: '500 Sq Ft Lawn Topdress',
-          sublabel: '0.5" depth · 0.8 yd³',
+          sublabel: '0.5" · 0.77 yd³ raw (0.81 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 25 && dim2 === 20 && depthInches === 0.5,
           onClick: () => {
             setShape('rectangle');
@@ -283,7 +283,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: "4' × 8' Bed Amendment",
-          sublabel: '3" depth · 0.3 yd³',
+          sublabel: '3" · 0.30 yd³ raw (0.31 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 8 && dim2 === 4 && depthInches === 3,
           onClick: () => {
             setShape('rectangle');
@@ -294,7 +294,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: '300 Sq Ft Veggie Plot',
-          sublabel: '2" depth · 1.9 yd³',
+          sublabel: '2" · 1.85 yd³ raw (1.94 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 20 && dim2 === 15 && depthInches === 2,
           onClick: () => {
             setShape('rectangle');
@@ -305,7 +305,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: '1,000 Sq Ft Turf Aerate',
-          sublabel: '0.5" depth · 1.5 yd³',
+          sublabel: '0.5" · 1.54 yd³ raw (1.62 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 50 && dim2 === 20 && depthInches === 0.5,
           onClick: () => {
             setShape('rectangle');
@@ -321,7 +321,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
       return [
         {
           label: "10' × 10' Low Spot Fill",
-          sublabel: '6" depth · 1.9 yd³',
+          sublabel: '6" · 1.85 yd³ finished (2.18 loose)',
           active: shape === 'rectangle' && dim1 === 10 && dim2 === 10 && depthInches === 6,
           onClick: () => {
             setShape('rectangle');
@@ -332,7 +332,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: "20' × 15' Lawn Regrade",
-          sublabel: '6" depth · 5.6 yd³',
+          sublabel: '6" · 5.56 yd³ finished (6.54 loose)',
           active: shape === 'rectangle' && dim1 === 20 && dim2 === 15 && depthInches === 6,
           onClick: () => {
             setShape('rectangle');
@@ -343,7 +343,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: "20' × 20' Pool Backfill",
-          sublabel: '12" depth · 14.8 yd³',
+          sublabel: '12" · 14.81 yd³ finished (17.43 loose)',
           active: shape === 'rectangle' && dim1 === 20 && dim2 === 20 && depthInches === 12,
           onClick: () => {
             setShape('rectangle');
@@ -354,7 +354,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: "50' × 10' Trench Fill",
-          sublabel: '8" depth · 12.3 yd³',
+          sublabel: '8" · 12.35 yd³ finished (14.52 loose)',
           active: shape === 'rectangle' && dim1 === 50 && dim2 === 10 && depthInches === 8,
           onClick: () => {
             setShape('rectangle');
@@ -370,7 +370,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
       return [
         {
           label: "12' × 12' Swing Pit",
-          sublabel: '9" depth · 4.0 yd³',
+          sublabel: '9" · 4.00 yd³ raw (4.20 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 12 && dim2 === 12 && depthInches === 9,
           onClick: () => {
             setShape('rectangle');
@@ -381,7 +381,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: "20' × 15' Backyard Play",
-          sublabel: '9" depth · 8.3 yd³',
+          sublabel: '9" · 8.33 yd³ raw (8.75 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 20 && dim2 === 15 && depthInches === 9,
           onClick: () => {
             setShape('rectangle');
@@ -392,7 +392,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: "20' × 20' Tall Fall Zone",
-          sublabel: '12" depth · 14.8 yd³',
+          sublabel: '12" · 14.81 yd³ raw (15.56 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 20 && dim2 === 20 && depthInches === 12,
           onClick: () => {
             setShape('rectangle');
@@ -403,7 +403,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         },
         {
           label: "30' × 20' Park Zone",
-          sublabel: '9" depth · 16.7 yd³',
+          sublabel: '9" · 16.67 yd³ raw (17.50 w/ +5%)',
           active: shape === 'rectangle' && dim1 === 30 && dim2 === 20 && depthInches === 9,
           onClick: () => {
             setShape('rectangle');
@@ -418,7 +418,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
     return [
       {
         label: '100 Sq Ft Flowerbed',
-        sublabel: '3" depth · 0.9 yd³',
+        sublabel: '3" · 0.93 yd³ raw (0.97 w/ +5%)',
         active: shape === 'rectangle' && dim1 === 10 && dim2 === 10 && depthInches === 3,
         onClick: () => {
           setShape('rectangle');
@@ -429,7 +429,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
       },
       {
         label: '250 Sq Ft Island Bed',
-        sublabel: '3" depth · 2.3 yd³',
+        sublabel: '3" · 2.31 yd³ raw (2.43 w/ +5%)',
         active: shape === 'rectangle' && dim1 === 25 && dim2 === 10 && depthInches === 3,
         onClick: () => {
           setShape('rectangle');
@@ -440,7 +440,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
       },
       {
         label: '500 Sq Ft Yard Border',
-        sublabel: '3" depth · 4.6 yd³',
+        sublabel: '3" · 4.63 yd³ raw (4.86 w/ +5%)',
         active: shape === 'rectangle' && dim1 === 50 && dim2 === 10 && depthInches === 3,
         onClick: () => {
           setShape('rectangle');
@@ -451,7 +451,7 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
       },
       {
         label: '1,000 Sq Ft Landscape',
-        sublabel: '2" depth · 6.2 yd³',
+        sublabel: '2" · 6.17 yd³ raw (6.48 w/ +5%)',
         active: shape === 'rectangle' && dim1 === 50 && dim2 === 20 && depthInches === 2,
         onClick: () => {
           setShape('rectangle');
