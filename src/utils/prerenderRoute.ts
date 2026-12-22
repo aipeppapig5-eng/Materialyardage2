@@ -64,6 +64,7 @@ function resolveCalculatorSeo(gscRoute?: GSCIndexedRoute, routePath?: string): P
       river_rock: 'river_rock',
       paver_base: 'paver_base',
       playground: 'playground_mulch',
+      cmu: 'cmu_block',
     };
     const mapped = subMap[gscRoute.subType];
     if (mapped && SEO_PAGES[mapped]) return SEO_PAGES[mapped];
@@ -454,6 +455,43 @@ function renderCalculatorBody(params: {
     `
       : '';
 
+  const methodologyDetailsHtml =
+    seo?.assumptions?.length || seo?.limitations?.length || seo?.sources?.length
+      ? `
+      <section>
+        <h2>Assumptions, Limitations &amp; Reference Sources</h2>
+        ${
+          seo.assumptions?.length
+            ? `<h3>Key Assumptions</h3><ul>${seo.assumptions
+                .map((a) => `<li>${escapeHtml(a)}</li>`)
+                .join('')}</ul>`
+            : ''
+        }
+        ${
+          seo.limitations?.length
+            ? `<h3>Limitations &amp; Field Checks</h3><ul>${seo.limitations
+                .map((l) => `<li>${escapeHtml(l)}</li>`)
+                .join('')}</ul>`
+            : ''
+        }
+        ${
+          seo.sources?.length
+            ? `<h3>Reference Sources</h3><ul>${seo.sources
+                .map(
+                  (s) =>
+                    `<li><strong>${escapeHtml(s.label)}:</strong> ${escapeHtml(s.detail)}${
+                      s.url
+                        ? ` (<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.url)}</a>)`
+                        : ''
+                    }</li>`
+                )
+                .join('')}</ul>`
+            : ''
+        }
+      </section>
+    `
+      : '';
+
   return `
     ${renderHeaderAndNav()}
     <main>
@@ -468,6 +506,7 @@ function renderCalculatorBody(params: {
         ${matrixSection}
         ${formulaSection}
         ${workedSection}
+        ${methodologyDetailsHtml}
         ${faqSection}
         ${renderRelatedLinksHtml(category, routePath)}
       </article>

@@ -31,6 +31,8 @@ export const FencePostCalc: React.FC<FencePostCalcProps> = ({
   const [holeDiameterIn, setHoleDiameterIn] = useState<number>(10);
   const [holeDepthIn, setHoleDepthIn] = useState<number>(30);
   const [extraPosts, setExtraPosts] = useState<number>(2);
+  const [postActualSizeIn, setPostActualSizeIn] = useState<number>(3.5);
+  const [bag50YieldCuFt, setBag50YieldCuFt] = useState<number>(0.375);
   const [costPer50lbBag, setCostPer50lbBag] = useState<number>(5.75);
 
   const res = useMemo(() => {
@@ -43,7 +45,8 @@ export const FencePostCalc: React.FC<FencePostCalcProps> = ({
       picketGapIn,
       holeDiameterIn,
       holeDepthIn,
-      extraPosts
+      extraPosts,
+      { postActualSizeIn, bag50YieldCuFt }
     );
   }, [
     linearFeet,
@@ -55,6 +58,8 @@ export const FencePostCalc: React.FC<FencePostCalcProps> = ({
     holeDiameterIn,
     holeDepthIn,
     extraPosts,
+    postActualSizeIn,
+    bag50YieldCuFt,
   ]);
 
   const presets = [
@@ -248,7 +253,30 @@ export const FencePostCalc: React.FC<FencePostCalcProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100">
+            <div>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Post Actual Size</label>
+              <select
+                value={postActualSizeIn}
+                onChange={e => setPostActualSizeIn(Number(e.target.value))}
+                className={CALC_SELECT_MONO_CLASS}
+              >
+                <option value={3.5}>4×4 (3.5" actual)</option>
+                <option value={5.5}>6×6 (5.5" actual)</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-700 mb-1">50-lb Bag Yield (ft³)</label>
+              <input
+                type="number"
+                min="0.25"
+                max="0.55"
+                step="0.025"
+                value={bag50YieldCuFt}
+                onChange={e => setBag50YieldCuFt(Math.max(0.2, Number(e.target.value)))}
+                className={CALC_INPUT_CLASS}
+              />
+            </div>
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">Picket Gap (inches)</label>
               <select
@@ -262,7 +290,7 @@ export const FencePostCalc: React.FC<FencePostCalcProps> = ({
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Price / 50-lb Concrete Bag ($)</label>
+              <label className="block text-xs font-medium text-slate-700 mb-1">Price / 50-lb Bag ($)</label>
               <CurrencyInput value={costPer50lbBag} onChange={setCostPer50lbBag} min={0} step={0.25} />
             </div>
           </div>

@@ -101,3 +101,39 @@ export const CalcKpiCard: React.FC<CalcKpiCardProps> = ({
     </div>
   );
 };
+
+interface CalcResetButtonProps {
+  onClick: () => void;
+  label?: string;
+}
+
+export const CalcResetButton: React.FC<CalcResetButtonProps> = ({
+  onClick,
+  label = 'Reset',
+}) => (
+  <button
+    type="button"
+    onClick={onClick}
+    className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 rounded-md transition-colors cursor-pointer whitespace-nowrap"
+    aria-label="Reset calculator inputs to defaults"
+  >
+    <span>↺</span>
+    <span>{label}</span>
+  </button>
+);
+
+interface CalcValidationNoticeProps {
+  message: string | null | undefined;
+}
+
+export const CalcValidationNotice: React.FC<CalcValidationNoticeProps> = ({ message }) => {
+  if (!message) return null;
+  return (
+    <div
+      role="alert"
+      className="px-3 py-2 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs leading-relaxed"
+    >
+      <strong className="font-semibold">Check inputs:</strong> {message}
+    </div>
+  );
+};

@@ -14,6 +14,8 @@ import {
   CALC_COMPARE_BTN_CLASS,
   CurrencyInput,
   CalcKpiCard,
+  CalcResetButton,
+  CalcValidationNotice,
 } from './CalcUI';
 
 interface MulchSoilCalcProps {
@@ -68,6 +70,8 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
   const [compactionPercent, setCompactionPercent] = useState<number>(
     initialSubType === 'fill_dirt' ? 15 : 5
   );
+  const [bag40lbCuFt, setBag40lbCuFt] = useState<number>(0.75);
+  const [customDensity, setCustomDensity] = useState<number | null>(null);
   const [pricePerCuYd, setPricePerCuYd] = useState<number>(38);
 
   const materials = useMemo(() => {
@@ -78,13 +82,41 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
     return materials.find(m => m.id === selectedMaterialId) || materials[0];
   }, [materials, selectedMaterialId]);
 
+  const effectiveDensity = customDensity !== null && customDensity > 0 ? customDensity : activeMaterial.tonsPerCuYd;
+
   const areaSqFt = useMemo(() => {
     return calculateAreaSqFt(shape, dim1, dim2);
   }, [shape, dim1, dim2]);
 
+  const isFillDirt = initialSubType === 'fill_dirt';
+
   const res = useMemo(() => {
-    return calculateMulch(areaSqFt, depthInches, activeMaterial.tonsPerCuYd, compactionPercent);
-  }, [areaSqFt, depthInches, activeMaterial, compactionPercent]);
+    return calculateMulch(areaSqFt, depthInches, effectiveDensity, compactionPercent, {
+      bag40lbCuFt,
+      useShrinkageFormula: isFillDirt,
+    });
+  }, [areaSqFt, depthInches, effectiveDensity, compactionPercent, bag40lbCuFt, isFillDirt]);
+
+  const validationMsg =
+    dim1 <= 0 || ((shape === 'rectangle' || shape === 'triangle') && dim2 <= 0) || depthInches <= 0
+      ? 'Enter positive dimensions and depth greater than 0.'
+      : shape === 'ring' && dim2 >= dim1
+      ? 'Inner diameter must be smaller than outer diameter.'
+      : isFillDirt && compactionPercent >= 50
+      ? 'Shrinkage over 50% is unusually high; typical earthwork fill shrinkage is 10%–25%.'
+      : null;
+
+  const handleReset = () => {
+    setShape('rectangle');
+    setDim1(20);
+    setDim2(15);
+    setDepthInches(defaultDepthFromSubType);
+    setSelectedMaterialId(defaultMaterialFromSubType);
+    setCompactionPercent(initialSubType === 'fill_dirt' ? 15 : 5);
+    setBag40lbCuFt(0.75);
+    setCustomDensity(null);
+    setPricePerCuYd(38);
+  };
 
   const subTypeConfig = useMemo(() => {
     switch (initialSubType) {
@@ -474,9 +506,12 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-5 flex flex-col justify-between">
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900 tracking-tight">
-                {subTypeConfig.geometryTitle}
-              </h2>
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-base font-bold text-slate-900 tracking-tight">
+                  {subTypeConfig.geometryTitle}
+                </h2>
+                <CalcResetButton onClick={handleReset} />
+              </div>
               <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
                 {[
                   { id: 'rectangle', label: 'Rectangle' },
@@ -500,6 +535,8 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
                 ))}
               </div>
             </div>
+
+            <CalcValidationNotice message={validationMsg} />
 
             {/* Dimension Inputs */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -705,7 +742,10 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
               </label>
               <select
                 value={selectedMaterialId}
-                onChange={e => setSelectedMaterialId(e.target.value)}
+                onChange={e => {
+                  setSelectedMaterialId(e.target.value);
+                  setCustomDensity(null);
+                }}
                 className={CALC_SELECT_CLASS}
               >
                 {materials.map(m => (
@@ -715,6 +755,36 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
                 ))}
               </select>
               <p className="text-[11px] text-slate-500 mt-1.5">{activeMaterial.description}</p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[11px] text-slate-500">Bulk density (loose):</span>
+                  <input
+                    type="number"
+                    min="0.1"
+                    max="3"
+                    step="0.05"
+                    value={effectiveDensity}
+                    onChange={e => setCustomDensity(Math.max(0.05, Number(e.target.value)))}
+                    className="w-16 px-1.5 py-0.5 text-[11px] bg-white border border-slate-300 rounded font-mono tabular-nums text-center focus:border-emerald-700 focus:outline-hidden"
+                  />
+                  <span className="text-[11px] text-slate-500">tons/yd³</span>
+                </div>
+                {(initialSubType === 'topsoil' || !initialSubType) && (
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[11px] text-slate-500">40-lb bag vol:</span>
+                    <input
+                      type="number"
+                      min="0.4"
+                      max="1.2"
+                      step="0.05"
+                      value={bag40lbCuFt}
+                      onChange={e => setBag40lbCuFt(Math.max(0.25, Number(e.target.value)))}
+                      className="w-14 px-1.5 py-0.5 text-[11px] bg-white border border-slate-300 rounded font-mono tabular-nums text-center focus:border-emerald-700 focus:outline-hidden"
+                    />
+                    <span className="text-[11px] text-slate-500">ft³</span>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div>
@@ -723,11 +793,13 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
               </label>
               <CurrencyInput value={pricePerCuYd} onChange={setPricePerCuYd} min={0} step={1} />
               <div className="flex items-center gap-1.5 mt-2">
-                <span className="text-[11px] text-slate-500">Compaction factor:</span>
+                <span className="text-[11px] text-slate-500">
+                  {isFillDirt ? 'Shrinkage (s, 1/(1−s)):' : 'Settlement/overage:'}
+                </span>
                 <input
                   type="number"
                   min="0"
-                  max="25"
+                  max={isFillDirt ? '40' : '30'}
                   value={compactionPercent}
                   onChange={e => setCompactionPercent(Number(e.target.value))}
                   className="w-12 px-1 py-0.5 text-[11px] bg-white border border-slate-300 rounded font-mono tabular-nums text-center focus:border-emerald-700 focus:outline-hidden"
@@ -780,13 +852,13 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
               {initialSubType === 'playground' ? (
                 <div className="pt-1 space-y-1.5">
                   <span className="text-[11px] font-semibold text-slate-700 block">
-                    ASTM Playground Fall-Height Depth:
+                    Example Loose-Fill Depths (Verify Manufacturer Rating):
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
                     {[
-                      { depth: 6, label: '6" (4 ft fall)' },
-                      { depth: 9, label: '9" (7 ft fall)' },
-                      { depth: 12, label: '12" (10 ft fall)' },
+                      { depth: 6, label: '6" Example' },
+                      { depth: 9, label: '9" Example' },
+                      { depth: 12, label: '12" Example' },
                     ].map(item => (
                       <button
                         key={item.depth}
@@ -802,10 +874,13 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
                       </button>
                     ))}
                   </div>
+                  <p className="text-[10px] text-amber-900 bg-amber-50 border border-amber-200 rounded-md px-2 py-1.5 leading-snug">
+                    Generic depths are NOT a safety guarantee. Select and maintain depth per manufacturer ASTM F1292 critical fall-height test data and the CPSC Public Playground Safety Handbook.
+                  </p>
                 </div>
               ) : (
                 <p className="text-[11px] text-slate-500 tabular-nums">
-                  1 cu yd = 13.5 bags (2 cu ft), 9 bags (3 cu ft), or 36 bags (40-lb topsoil).
+                  1 yd³ = 13.5 bags (2 ft³), 9 bags (3 ft³), or {Math.round(27 / bag40lbCuFt)} bags (40-lb @ {bag40lbCuFt.toFixed(2)} ft³).
                 </p>
               )}
             </div>
@@ -856,14 +931,14 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <CalcKpiCard
           primary
-          label="Volume Required"
+          label={isFillDirt ? 'Loose Volume to Order' : 'Ordering Volume'}
           value={`${res.volumeCuYd.toFixed(2)} yd³`}
-          sublabel={`${res.volumeCuM.toFixed(2)} m³ · ${res.volumeCuFt.toFixed(0)} ft³`}
+          sublabel={`Raw: ${(res.rawVolumeCuYd ?? res.volumeCuYd).toFixed(2)} yd³ · ${res.volumeCuM.toFixed(2)} m³`}
         />
         <CalcKpiCard
           label="Standard Bags Needed"
           value={`${res.bags2CuFt} bags`}
-          sublabel="Based on standard 2 cu ft retail bags"
+          sublabel={`2 cu ft bags (${res.bags40lb} × 40-lb @ ${bag40lbCuFt.toFixed(2)} ft³)`}
         />
         <CalcKpiCard
           label="Estimated Weight"
@@ -878,7 +953,11 @@ export const MulchSoilCalc: React.FC<MulchSoilCalcProps> = ({
       </div>
 
       <p className="text-[11px] text-slate-500 leading-relaxed -mt-2">
-        <strong>Weight Note:</strong> Estimates use a default dry-to-lightly-moist bulk density ({activeMaterial.tonsPerCuYd.toFixed(2)} US tons/yd³ for {activeMaterial.name}). Actual delivered weight varies with moisture content, sand/clay/organic composition, and compaction.
+        <strong>Density &amp; Allowance Note:</strong> Weight multiplies ordered loose volume ({res.volumeCuYd.toFixed(2)} yd³) by loose bulk density ({effectiveDensity.toFixed(2)} US tons/yd³ for {activeMaterial.name}).
+        {isFillDirt
+          ? ` Shrinkage conversion uses V_loose = V_compacted ÷ (1 − ${compactionPercent / 100}) = ${res.effectiveFactor?.toFixed(3)}×.`
+          : ` Theoretical 0.5" coverage: 648 sq ft/yd³ raw (~${Math.round(648 / (1 + compactionPercent / 100))} sq ft/yd³ w/ +${compactionPercent}% allowance).`}{' '}
+        Actual delivered weight varies with moisture, composition, and compaction.
       </p>
 
       {/* Coverage Depth Matrix Table */}

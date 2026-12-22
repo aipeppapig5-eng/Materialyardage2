@@ -12,6 +12,7 @@ import {
   CALC_PRIMARY_BTN_CLASS,
   CurrencyInput,
   CalcKpiCard,
+  CalcResetButton,
 } from './CalcUI';
 
 interface RaisedBedSoilCalcProps {
@@ -31,6 +32,9 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
     Number(initialParams.beds) || (initialParams.l || initialParams.length ? 1 : 2)
   );
   const [mixPreset, setMixPreset] = useState<RaisedBedMixPreset>('garden_50_30_20');
+  const [customTopsoilPct, setCustomTopsoilPct] = useState<number>(50);
+  const [customCompostPct, setCustomCompostPct] = useState<number>(30);
+  const [customAerationPct, setCustomAerationPct] = useState<number>(20);
   const [settlementPercent, setSettlementPercent] = useState<number>(5);
   const [pricePerCuYd, setPricePerCuYd] = useState<number>(52);
 
@@ -41,9 +45,23 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
       depthInches,
       bedCount,
       mixPreset,
-      settlementPercent
+      settlementPercent,
+      { topsoil: customTopsoilPct, compost: customCompostPct, aeration: customAerationPct }
     );
-  }, [lengthFt, widthFt, depthInches, bedCount, mixPreset, settlementPercent]);
+  }, [lengthFt, widthFt, depthInches, bedCount, mixPreset, settlementPercent, customTopsoilPct, customCompostPct, customAerationPct]);
+
+  const handleReset = () => {
+    setLengthFt(8);
+    setWidthFt(4);
+    setDepthInches(12);
+    setBedCount(2);
+    setMixPreset('garden_50_30_20');
+    setCustomTopsoilPct(50);
+    setCustomCompostPct(30);
+    setCustomAerationPct(20);
+    setSettlementPercent(5);
+    setPricePerCuYd(52);
+  };
 
   const presets = [
     {
@@ -94,7 +112,7 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
 
   const mixInfo = {
     garden_50_30_20: {
-      label: 'Standard Veggie Mix (50% Topsoil / 30% Compost / 20% Aeration)',
+      label: 'Suggested Starting Blend (50% Topsoil / 30% Compost / 20% Aeration)',
       part1: 'Screened Topsoil (50%)',
       part2: 'Aged Compost (30%)',
       part3: 'Coarse Perlite / Pine Fines (20%)',
@@ -110,6 +128,12 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
       part1: 'Screened Garden Loam (60%)',
       part2: 'Organic Compost (40%)',
       part3: 'Aeration (0% - Optional)',
+    },
+    custom: {
+      label: `Custom Blend (${Math.round(res.topsoilRatio * 100)}% / ${Math.round(res.compostRatio * 100)}% / ${Math.round(res.aerationRatio * 100)}%)`,
+      part1: `Topsoil / Base (${Math.round(res.topsoilRatio * 100)}%)`,
+      part2: `Compost (${Math.round(res.compostRatio * 100)}%)`,
+      part3: `Aeration (${Math.round(res.aerationRatio * 100)}%)`,
     },
   }[mixPreset];
 
@@ -156,9 +180,12 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-5 flex flex-col justify-between">
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900 tracking-tight">
-                Raised Bed Dimensions &amp; Mix Ratio
-              </h2>
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-base font-bold text-slate-900 tracking-tight">
+                  Raised Bed Dimensions &amp; Mix Ratio
+                </h2>
+                <CalcResetButton onClick={handleReset} />
+              </div>
               <span className="text-xs text-slate-500 tabular-nums">
                 Total Planting Area: <strong className="font-mono text-slate-900">{res.totalSqFt.toFixed(0)} sq ft</strong>
               </span>
@@ -234,10 +261,30 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
                   onChange={e => setMixPreset(e.target.value as RaisedBedMixPreset)}
                   className={CALC_SELECT_CLASS}
                 >
-                  <option value="garden_50_30_20">Standard Raised Bed Mix (50% Topsoil / 30% Compost / 20% Aeration)</option>
+                  <option value="garden_50_30_20">Suggested Starting Blend (50% Topsoil / 30% Compost / 20% Aeration)</option>
                   <option value="mels_mix">Mel's Square-Foot Garden Mix (1/3 Peat or Coir / 1/3 Compost / 1/3 Vermiculite)</option>
                   <option value="loam_compost_60_40">Classic Vegetable Blend (60% Screened Loam / 40% Compost)</option>
+                  <option value="custom">Custom Mix Percentages (Edit below)</option>
                 </select>
+                {mixPreset === 'custom' && (
+                  <div className="grid grid-cols-3 gap-2 mt-2">
+                    <label className="text-[11px] text-slate-600">
+                      Topsoil %
+                      <input type="number" min="0" max="100" value={customTopsoilPct} onChange={e => setCustomTopsoilPct(Math.max(0, Number(e.target.value)))} className={`${CALC_INPUT_CLASS} mt-0.5`} />
+                    </label>
+                    <label className="text-[11px] text-slate-600">
+                      Compost %
+                      <input type="number" min="0" max="100" value={customCompostPct} onChange={e => setCustomCompostPct(Math.max(0, Number(e.target.value)))} className={`${CALC_INPUT_CLASS} mt-0.5`} />
+                    </label>
+                    <label className="text-[11px] text-slate-600">
+                      Aeration %
+                      <input type="number" min="0" max="100" value={customAerationPct} onChange={e => setCustomAerationPct(Math.max(0, Number(e.target.value)))} className={`${CALC_INPUT_CLASS} mt-0.5`} />
+                    </label>
+                  </div>
+                )}
+                <p className="text-[11px] text-slate-500 mt-1.5">
+                  Presets are common starting suggestions, not universal recipes—adjust ratios for crop type, drainage, and local climate.
+                </p>
               </div>
 
               <div>
@@ -356,9 +403,9 @@ export const RaisedBedSoilCalc: React.FC<RaisedBedSoilCalcProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <CalcKpiCard
           primary
-          label="Total Soil Volume"
+          label={`Ordering Volume (+${settlementPercent}%)`}
           value={`${res.volumeCuYd.toFixed(2)} yd³`}
-          sublabel={`${res.volumeCuFt.toFixed(1)} ft³ · ${res.volumeCuM.toFixed(2)} m³`}
+          sublabel={`Raw: ${res.rawCuYd.toFixed(2)} yd³ · ${res.volumeCuFt.toFixed(1)} ft³`}
         />
         <CalcKpiCard
           label="2 cu ft Garden Bags"

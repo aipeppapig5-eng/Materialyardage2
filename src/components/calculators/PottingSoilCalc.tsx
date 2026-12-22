@@ -10,6 +10,7 @@ import {
   CALC_PRIMARY_BTN_CLASS,
   CurrencyInput,
   CalcKpiCard,
+  CalcResetButton,
 } from './CalcUI';
 
 interface PottingSoilCalcProps {
@@ -28,11 +29,22 @@ export const PottingSoilCalc: React.FC<PottingSoilCalcProps> = ({
   const [dim2, setDim2] = useState<number>(Number(initialParams.dim2 || initialParams.w) || 10);
   const [heightIn, setHeightIn] = useState<number>(Number(initialParams.h || initialParams.height) || 12);
   const [potCount, setPotCount] = useState<number>(initialParams.shape ? 1 : 4);
+  const [fillRatioPct, setFillRatioPct] = useState<number>(92);
   const [pricePer32QtBag, setPricePer32QtBag] = useState<number>(16);
 
   const res = useMemo(() => {
-    return calculatePottingSoil(shape, dim1, dim2, heightIn, potCount, 0.92);
-  }, [shape, dim1, dim2, heightIn, potCount]);
+    return calculatePottingSoil(shape, dim1, dim2, heightIn, potCount, Math.max(0.5, Math.min(1, fillRatioPct / 100)));
+  }, [shape, dim1, dim2, heightIn, potCount, fillRatioPct]);
+
+  const handleReset = () => {
+    setShape('tapered_pot');
+    setDim1(14);
+    setDim2(10);
+    setHeightIn(12);
+    setPotCount(4);
+    setFillRatioPct(92);
+    setPricePer32QtBag(16);
+  };
 
   const presets = [
     {
@@ -124,9 +136,12 @@ export const PottingSoilCalc: React.FC<PottingSoilCalcProps> = ({
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-5 flex flex-col justify-between">
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900 tracking-tight">
-                Planter Shape &amp; Container Dimensions
-              </h2>
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-base font-bold text-slate-900 tracking-tight">
+                  Planter Shape &amp; Container Dimensions
+                </h2>
+                <CalcResetButton onClick={handleReset} />
+              </div>
               <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
                 {[
                   { id: 'tapered_pot', label: 'Round Tapered Pot' },
@@ -214,12 +229,26 @@ export const PottingSoilCalc: React.FC<PottingSoilCalcProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100 items-center">
             <div>
               <label className="block text-xs font-medium text-slate-700 mb-1">
-                Price per 32-Qt Potting Soil Bag ($)
+                Price per 32-Dry-Qt Bag ($)
               </label>
               <CurrencyInput value={pricePer32QtBag} onChange={setPricePer32QtBag} min={0} step={0.5} />
             </div>
-            <div className="text-xs text-slate-500">
-              Calculations include an 8% top watering rim allowance (~1" below container lip).
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs text-slate-700">
+                <label className="font-medium">Fill factor:</label>
+                <input
+                  type="number"
+                  min="60"
+                  max="100"
+                  value={fillRatioPct}
+                  onChange={e => setFillRatioPct(Math.max(50, Math.min(100, Number(e.target.value))))}
+                  className="w-16 px-1.5 py-1 text-xs bg-white border border-slate-300 rounded font-mono tabular-nums text-center focus:border-emerald-700 focus:outline-hidden"
+                />
+                <span>%</span>
+              </div>
+              <p className="text-[11px] text-slate-500">
+                Default 92% leaves ~1" watering lip (adjustable). 1 US dry qt = 67.2 in³; 1 US liq. gal = 231 in³ (≈3.44 dry qt).
+              </p>
             </div>
           </div>
         </div>
@@ -274,14 +303,14 @@ export const PottingSoilCalc: React.FC<PottingSoilCalcProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <CalcKpiCard
           primary
-          label="Total Dry Quarts"
-          value={`${res.dryQuarts.toFixed(1)} qt`}
+          label="Total US Dry Quarts"
+          value={`${res.dryQuarts.toFixed(1)} dry qt`}
           sublabel={`${res.liters.toFixed(1)} L · ${res.totalCuFt.toFixed(2)} cu ft`}
         />
         <CalcKpiCard
-          label="Container Gallons"
-          value={`${res.gallons.toFixed(1)} gal`}
-          sublabel={`Across ${potCount} container${potCount > 1 ? 's' : ''}`}
+          label="US Liquid Gallons"
+          value={`${res.gallons.toFixed(1)} liq gal`}
+          sublabel={`Across ${potCount} container${potCount > 1 ? 's' : ''} (231 in³/gal)`}
         />
         <CalcKpiCard
           label="32-Qt Potting Bags"

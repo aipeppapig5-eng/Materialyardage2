@@ -37,32 +37,51 @@ export function calculateMulch(
   areaSqFt: number,
   depthInches: number,
   tonsPerCuYd: number = 0.40,
-  wasteOrCompactionPercent: number = 5
+  wasteOrCompactionPercent: number = 5,
+  options?: {
+    bag40lbCuFt?: number;
+    useShrinkageFormula?: boolean;
+  }
 ): MulchResult {
-  const depthFeet = depthInches / 12;
-  const rawVolumeCuFt = areaSqFt * depthFeet;
-  const factor = 1 + (wasteOrCompactionPercent || 0) / 100;
+  const safeArea = Math.max(0, areaSqFt);
+  const safeDepth = Math.max(0, depthInches);
+  const safeDensity = Math.max(0, tonsPerCuYd);
+  const safePct = Math.max(0, Math.min(80, wasteOrCompactionPercent || 0));
+  const depthFeet = safeDepth / 12;
+  const rawVolumeCuFt = safeArea * depthFeet;
+  const rawVolumeCuYd = rawVolumeCuFt / 27;
+
+  // For compacted fill dirt where target depth is finished compacted depth and loose soil shrinks by s = safePct/100:
+  // Loose volume required = Compacted Volume / (1 - s). Otherwise apply standard additive overage (1 + s).
+  const factor = options?.useShrinkageFormula
+    ? 1 / (1 - safePct / 100)
+    : 1 + safePct / 100;
+
   const volumeCuFt = rawVolumeCuFt * factor;
   const volumeCuYd = volumeCuFt / 27;
 
   // Metric equivalents
-  const areaSqM = areaSqFt * 0.092903;
+  const areaSqM = safeArea * 0.092903;
   const volumeCuM = volumeCuYd * 0.764555;
 
-  const weightTons = volumeCuYd * tonsPerCuYd;
+  // Tonnage uses loose delivered bulk density times loose delivered volume (never applies compaction % twice)
+  const weightTons = volumeCuYd * safeDensity;
   const weightTonnes = weightTons * 0.907185;
+
+  const bag40lbCuFt = Math.max(0.25, options?.bag40lbCuFt || 0.75);
 
   // Retail bags rounded up to nearest whole bag
   const bags1CuFt = Math.ceil(volumeCuFt / 1.0);
   const bags1_5CuFt = Math.ceil(volumeCuFt / 1.5);
   const bags2CuFt = Math.ceil(volumeCuFt / 2.0);
   const bags3CuFt = Math.ceil(volumeCuFt / 3.0);
-  // 40-lb retail topsoil / compost bags (~0.75 cu ft each)
-  const bags40lb = Math.ceil(volumeCuFt / 0.75);
+  const bags40lb = Math.ceil(volumeCuFt / bag40lbCuFt);
 
   return {
-    areaSqFt,
+    areaSqFt: safeArea,
     areaSqM,
+    rawVolumeCuFt,
+    rawVolumeCuYd,
     volumeCuFt,
     volumeCuYd,
     volumeCuM,
@@ -73,6 +92,7 @@ export function calculateMulch(
     bags2CuFt,
     bags3CuFt,
     bags40lb,
+    effectiveFactor: factor,
   };
 }
 
@@ -102,23 +122,31 @@ export function calculateAggregate(
   tonsPerCuYd: number = 1.40,
   compactionPercent: number = 10
 ): AggregateResult {
-  const depthFeet = depthInches / 12;
-  const factor = 1 + (compactionPercent || 0) / 100;
-  const volumeCuFt = areaSqFt * depthFeet * factor;
+  const safeArea = Math.max(0, areaSqFt);
+  const safeDepth = Math.max(0, depthInches);
+  const safeDensity = Math.max(0, tonsPerCuYd);
+  const safePct = Math.max(0, compactionPercent || 0);
+  const depthFeet = safeDepth / 12;
+  const rawVolumeCuFt = safeArea * depthFeet;
+  const rawVolumeCuYd = rawVolumeCuFt / 27;
+  const factor = 1 + safePct / 100;
+  const volumeCuFt = rawVolumeCuFt * factor;
   const volumeCuYd = volumeCuFt / 27;
   const volumeCuM = volumeCuYd * 0.764555;
 
-  const weightTons = volumeCuYd * tonsPerCuYd;
+  const weightTons = volumeCuYd * safeDensity;
   const weightTonnes = weightTons * 0.907185;
 
-  // 50 lb retail bags: 1 ton = 2000 lbs = 40 bags of 50 lb
+  // 50 lb retail bags: 1 US short ton = 2,000 lbs = 40 bags of 50 lb
   const totalLbs = weightTons * 2000;
   const bags50lb = Math.ceil(totalLbs / 50);
 
-  // Standard tandem dump truck carries ~10 cubic yards
-  const truckLoads10Yd = Math.ceil(volumeCuYd / 10 * 10) / 10;
+  // Typical tandem dump truck capacity (~10 cubic yards)
+  const truckLoads10Yd = Math.ceil((volumeCuYd / 10) * 10) / 10;
 
   return {
+    rawVolumeCuFt,
+    rawVolumeCuYd,
     volumeCuYd,
     volumeCuM,
     volumeCuFt,
@@ -174,30 +202,27 @@ export function calculateConcrete(p: ConcreteParams): ConcreteResult {
     rawVolumeCuFt = sumStepAreas * p.stepWidthFt;
   }
 
-  const factor = 1 + (p.spillageWastePercent || 0) / 100;
+  const rawVolumeCuYd = rawVolumeCuFt / 27;
+  const factor = 1 + Math.max(0, p.spillageWastePercent || 0) / 100;
   const volumeCuFt = rawVolumeCuFt * factor;
   const volumeCuYd = volumeCuFt / 27;
 
-  // Bag yields:
-  // 40 lb bag yields ~0.30 cu ft
-  // 60 lb bag yields ~0.45 cu ft
-  // 80 lb bag yields ~0.60 cu ft
+  // Reference bag yields (typical manufacturer TDS values; e.g., Quikrete standard concrete mix):
+  // 40 lb bag ≈ 0.30 cu ft · 60 lb bag ≈ 0.45 cu ft · 80 lb bag ≈ 0.60 cu ft
   const bags40lb = Math.ceil(volumeCuFt / 0.30);
   const bags60lb = Math.ceil(volumeCuFt / 0.45);
   const bags80lb = Math.ceil(volumeCuFt / 0.60);
 
-  // 1:2:4 Volumetric Mix (Cement : Sand : Coarse Stone)
-  // Per 1 cubic yard (27 cu ft):
-  // ~5.5 bags (94 lb each) Portland cement
-  // ~14 cu ft sand
-  // ~21 cu ft stone
-  // ~30 gallons water
+  // Approximate 1:2:4 volumetric batch mix (Cement : Sand : Coarse Stone)
+  // Per 1 cubic yard (27 cu ft): ~5.5 bags (94 lb) Portland cement, ~14 cu ft sand, ~21 cu ft stone, ~30 gal water
   const portlandBags94lb = Math.ceil(volumeCuYd * 5.5);
   const sandCuFt = Math.round(volumeCuYd * 14 * 10) / 10;
   const gravelCuFt = Math.round(volumeCuYd * 21 * 10) / 10;
   const waterGallons = Math.round(volumeCuYd * 30);
 
   return {
+    rawVolumeCuFt,
+    rawVolumeCuYd,
     volumeCuYd,
     volumeCuM: volumeCuYd * 0.764555,
     volumeCuFt,
@@ -270,10 +295,10 @@ export function calculateMasonry(
       mortarBags80lb,
     };
   } else {
-    // Standard nominal 8x8x16 CMU block: ~1.125 blocks per sq ft
+    // Standard nominal 8x8x16 CMU block: ~1.125 blocks per sq ft (w/ 3/8" mortar joint)
     const blocksNeeded = Math.ceil(wallAreaSqFt * 1.125 * (1 + wastePercent / 100));
-    // Mortar: ~3 bags (80 lb) per 100 blocks
-    const mortarBags80lb = Math.ceil((blocksNeeded / 100) * 3);
+    // Mortar (face-shell bedding): ~12-13 standard 8x8x16 CMU blocks per 80-lb bag (~8 bags per 100 blocks)
+    const mortarBags80lb = Math.ceil(blocksNeeded / 12.5);
     return {
       wallAreaSqFt,
       unitCount: blocksNeeded,
@@ -423,7 +448,7 @@ export function calculateRetainingWall(
 /**
  * Raised Garden Bed Soil & Blend calculation
  */
-export type RaisedBedMixPreset = 'garden_50_30_20' | 'mels_mix' | 'loam_compost_60_40';
+export type RaisedBedMixPreset = 'garden_50_30_20' | 'mels_mix' | 'loam_compost_60_40' | 'custom';
 
 export function calculateRaisedBedSoil(
   lengthFt: number,
@@ -431,12 +456,13 @@ export function calculateRaisedBedSoil(
   depthInches: number,
   bedCount: number = 1,
   mixPreset: RaisedBedMixPreset = 'garden_50_30_20',
-  settlementPercent: number = 5
+  settlementPercent: number = 5,
+  customPercents?: { topsoil: number; compost: number; aeration: number }
 ) {
   const singleBedSqFt = Math.max(0, lengthFt * widthFt);
   const totalSqFt = singleBedSqFt * Math.max(1, bedCount);
-  const rawCuFt = totalSqFt * (depthInches / 12);
-  const volumeCuFt = rawCuFt * (1 + settlementPercent / 100);
+  const rawCuFt = totalSqFt * (Math.max(0, depthInches) / 12);
+  const volumeCuFt = rawCuFt * (1 + Math.max(0, settlementPercent) / 100);
   const volumeCuYd = volumeCuFt / 27;
   const volumeCuM = volumeCuYd * 0.764555;
 
@@ -451,6 +477,11 @@ export function calculateRaisedBedSoil(
     topsoilRatio = 0.60;
     compostRatio = 0.40;
     aerationRatio = 0;
+  } else if (mixPreset === 'custom' && customPercents) {
+    const sum = Math.max(1, customPercents.topsoil + customPercents.compost + customPercents.aeration);
+    topsoilRatio = Math.max(0, customPercents.topsoil) / sum;
+    compostRatio = Math.max(0, customPercents.compost) / sum;
+    aerationRatio = Math.max(0, customPercents.aeration) / sum;
   }
 
   const topsoilCuFt = volumeCuFt * topsoilRatio;
@@ -464,12 +495,17 @@ export function calculateRaisedBedSoil(
   return {
     singleBedSqFt,
     totalSqFt,
+    rawCuFt,
+    rawCuYd: rawCuFt / 27,
     volumeCuFt,
     volumeCuYd,
     volumeCuM,
     topsoilCuFt,
     compostCuFt,
     aerationCuFt,
+    topsoilRatio,
+    compostRatio,
+    aerationRatio,
     bags1_5CuFt,
     bags2CuFt,
     estimatedWeightTons,
@@ -535,20 +571,23 @@ export function calculatePineStraw(
   areaSqFt: number,
   depthInches: number = 3,
   baleType: PineStrawBaleType = 'standard_square',
-  wastePercent: number = 10
+  wastePercent: number = 10,
+  customCoverageAt3In?: number
 ) {
   // Base coverage at 3" settled depth: Standard square bale (~14"x18"x36") covers ~38 sq ft;
   // Longleaf Jumbo bale / roll covers ~65 sq ft. Scales inversely with target depth.
-  const baseCoverageAt3In = baleType === 'standard_square' ? 38 : 65;
+  const defaultCoverage = baleType === 'standard_square' ? 38 : 65;
+  const baseCoverageAt3In = Math.max(10, customCoverageAt3In || defaultCoverage);
   const depthAdjustedCoverage = baseCoverageAt3In * (3 / Math.max(1.5, depthInches));
-  const rawBales = areaSqFt / depthAdjustedCoverage;
-  const totalBales = Math.ceil(rawBales * (1 + wastePercent / 100));
+  const rawBales = Math.max(0, areaSqFt) / depthAdjustedCoverage;
+  const totalBales = Math.ceil(rawBales * (1 + Math.max(0, wastePercent) / 100));
   const baleWeightLbs = baleType === 'standard_square' ? 20 : 34;
   const totalWeightLbs = totalBales * baleWeightLbs;
 
   return {
-    areaSqFt,
+    areaSqFt: Math.max(0, areaSqFt),
     coveragePerBaleSqFt: depthAdjustedCoverage,
+    rawBales,
     totalBales,
     totalWeightLbs,
   };
@@ -596,28 +635,41 @@ export function calculateFenceProject(
   picketGapInches: number = 0.25,
   holeDiameterInches: number = 10,
   holeDepthInches: number = 30,
-  extraEndCornerPosts: number = 2
+  extraEndCornerPosts: number = 2,
+  options?: {
+    postActualSizeIn?: number; // 3.5" for nominal 4x4, 5.5" for nominal 6x6
+    bag50YieldCuFt?: number;   // default 0.375 cu ft (varies by brand/mix)
+    bag60YieldCuFt?: number;   // default 0.45 cu ft
+    bag80YieldCuFt?: number;   // default 0.60 cu ft
+  }
 ) {
-  const sectionsCount = Math.max(1, Math.ceil(linearFeet / Math.max(4, postSpacingFt)));
+  const safeLinearFeet = Math.max(0, linearFeet);
+  const sectionsCount = Math.max(1, Math.ceil(safeLinearFeet / Math.max(4, postSpacingFt)));
   const totalPosts = sectionsCount + 1 + Math.max(0, extraEndCornerPosts);
   const totalRails = sectionsCount * railsPerSection;
 
-  const effectivePicketStepInches = picketWidthInches + picketGapInches;
-  const totalPickets = Math.ceil(((linearFeet * 12) / effectivePicketStepInches) * 1.05);
+  const effectivePicketStepInches = Math.max(0.5, picketWidthInches + picketGapInches);
+  const totalPickets = Math.ceil(((safeLinearFeet * 12) / effectivePicketStepInches) * 1.05);
 
-  // Cylindrical post hole volume minus displaced 4x4 wood post (3.5" x 3.5")
-  const holeRadiusIn = holeDiameterInches / 2;
-  const holeVolumeCuIn = Math.PI * holeRadiusIn * holeRadiusIn * holeDepthInches;
-  const postDisplacementCuIn = 3.5 * 3.5 * Math.max(0, holeDepthInches - 4); // assume 4" gravel at bottom
+  // Cylindrical post hole volume minus displaced wood post (default 3.5" x 3.5" for nominal 4x4)
+  const postActual = Math.max(1, options?.postActualSizeIn || 3.5);
+  const holeRadiusIn = Math.max(1, holeDiameterInches) / 2;
+  const holeVolumeCuIn = Math.PI * holeRadiusIn * holeRadiusIn * Math.max(0, holeDepthInches);
+  const postDisplacementCuIn = postActual * postActual * Math.max(0, holeDepthInches - 4); // assume 4" gravel at bottom
   const concreteCuInPerHole = Math.max(0, holeVolumeCuIn - postDisplacementCuIn);
   const concreteCuFtPerHole = concreteCuInPerHole / 1728;
-  const totalConcreteCuFt = concreteCuFtPerHole * totalPosts * 1.08; // 8% waste
+  const rawConcreteCuFt = concreteCuFtPerHole * totalPosts;
+  const totalConcreteCuFt = rawConcreteCuFt * 1.08; // 8% spillage allowance
   const totalConcreteCuYd = totalConcreteCuFt / 27;
 
-  const bags50lbPerPost = Math.ceil((concreteCuFtPerHole / 0.375) * 10) / 10;
-  const bags50lbTotal = Math.ceil(totalConcreteCuFt / 0.375);
-  const bags60lbTotal = Math.ceil(totalConcreteCuFt / 0.45);
-  const bags80lbTotal = Math.ceil(totalConcreteCuFt / 0.60);
+  const y50 = Math.max(0.2, options?.bag50YieldCuFt || 0.375);
+  const y60 = Math.max(0.25, options?.bag60YieldCuFt || 0.45);
+  const y80 = Math.max(0.35, options?.bag80YieldCuFt || 0.60);
+
+  const bags50lbPerPost = Math.ceil((concreteCuFtPerHole / y50) * 10) / 10;
+  const bags50lbTotal = Math.ceil(totalConcreteCuFt / y50);
+  const bags60lbTotal = Math.ceil(totalConcreteCuFt / y60);
+  const bags80lbTotal = Math.ceil(totalConcreteCuFt / y80);
 
   // 4" crushed gravel drainage pocket per post hole
   const gravelPerHoleCuFt = (Math.PI * holeRadiusIn * holeRadiusIn * 4) / 1728;
@@ -630,6 +682,7 @@ export function calculateFenceProject(
     totalPickets,
     fenceHeightFt,
     concreteCuFtPerHole,
+    rawConcreteCuFt,
     totalConcreteCuFt,
     totalConcreteCuYd,
     bags50lbPerPost,

@@ -12,6 +12,8 @@ import {
   CALC_SECONDARY_BTN_CLASS,
   CurrencyInput,
   CalcKpiCard,
+  CalcResetButton,
+  CalcValidationNotice,
 } from './CalcUI';
 
 interface ConcreteCalcProps {
@@ -65,6 +67,31 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
   };
 
   const res = useMemo(() => calculateConcrete(params), [params]);
+
+  const validationMsg =
+    concreteType === 'slab' && (slabLength <= 0 || slabWidth <= 0 || slabThickness <= 0)
+      ? 'Slab length, width, and thickness must be greater than 0.'
+      : concreteType === 'column' && (colDiameter <= 0 || colDepth <= 0 || colCount <= 0)
+      ? 'Column diameter, depth, and count must be greater than 0.'
+      : concreteType === 'steps' && (stepCount <= 0 || stepWidth <= 0 || treadInches <= 0 || riserInches <= 0)
+      ? 'Step dimensions and count must be greater than 0.'
+      : null;
+
+  const handleReset = () => {
+    setConcreteType('slab');
+    setSlabLength(20);
+    setSlabWidth(10);
+    setSlabThickness(4);
+    setColDiameter(12);
+    setColDepth(48);
+    setColCount(6);
+    setStepCount(3);
+    setStepWidth(4);
+    setTreadInches(12);
+    setRiserInches(7);
+    setSpillageWaste(10);
+    setPricePerCuYd(145);
+  };
 
   const resolvedCanonicalPath = routePath
     ? `/${routePath.replace(/^\/+|\/+$/g, '')}`
@@ -183,9 +210,12 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-5 flex flex-col justify-between">
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900 tracking-tight">
-                Concrete Pour Structure
-              </h2>
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-base font-bold text-slate-900 tracking-tight">
+                  Concrete Pour Structure
+                </h2>
+                <CalcResetButton onClick={handleReset} />
+              </div>
               <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
                 {[
                   { id: 'slab', label: 'Flat Slab / Patio' },
@@ -207,6 +237,8 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
                 ))}
               </div>
             </div>
+
+            <CalcValidationNotice message={validationMsg} />
 
             {/* Slab Form */}
             {concreteType === 'slab' && (
@@ -499,17 +531,17 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <CalcKpiCard
           primary
-          label="Ready-Mix Volume"
+          label={`Order Volume (+${spillageWaste}%)`}
           value={`${res.volumeCuYd.toFixed(2)} yd³`}
-          sublabel={`${res.volumeCuM.toFixed(2)} m³ · ${res.volumeCuFt.toFixed(1)} ft³`}
+          sublabel={`Raw: ${(res.rawVolumeCuYd ?? res.volumeCuYd).toFixed(2)} yd³ · ${res.volumeCuM.toFixed(2)} m³`}
         />
         <CalcKpiCard
           label="80 lb Pre-Mix Bags"
           value={`${res.bags80lb} bags`}
-          sublabel={`Or ${res.bags60lb} bags of 60 lb`}
+          sublabel={`Or ${res.bags60lb} (60-lb) / ${res.bags40lb} (40-lb)`}
         />
         <CalcKpiCard
-          label="1:2:4 On-Site Mix"
+          label="1:2:4 Nominal Batch"
           value={`${res.portlandBags94lb} bags cement`}
           sublabel={<span className="font-mono">+{res.sandCuFt} ft³ sand, {res.gravelCuFt} ft³ stone</span>}
         />
@@ -519,6 +551,9 @@ export const ConcreteCalc: React.FC<ConcreteCalcProps> = ({
           sublabel={`@ $${pricePerCuYd}/yd³ delivered`}
         />
       </div>
+      <p className="text-[11px] text-slate-500 leading-relaxed -mt-2">
+        <strong>Bag Yield Note:</strong> Bag counts use ordering volume ({res.volumeCuYd.toFixed(2)} yd³ w/ +{spillageWaste}% allowance) and typical manufacturer TDS yields (80-lb = 0.60 ft³, 60-lb = 0.45 ft³, 40-lb = 0.30 ft³). Ready-mix structural slabs may require slump/air specs per ACI standards.
+      </p>
     </div>
   );
 };

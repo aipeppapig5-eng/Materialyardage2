@@ -280,9 +280,9 @@ export const GrassSeedCalc: React.FC<GrassSeedCalcProps> = ({
           sublabel={`Or ${res.bags10lb} × 10-lb bags`}
         />
         <CalcKpiCard
-          label="Starter Fertilizer"
+          label="Starter Fertilizer (Optional)"
           value={`${res.starterFertilizerLbs} lbs`}
-          sublabel="Standard 3.5 lbs / 1,000 sq ft"
+          sublabel="Approx. 3.5 lb/1k — follow label & soil test"
         />
         <CalcKpiCard
           label="Seed Cost Estimate"
@@ -290,6 +290,9 @@ export const GrassSeedCalc: React.FC<GrassSeedCalcProps> = ({
           sublabel={`@ $${pricePerLb}/lb average`}
         />
       </div>
+      <p className="text-[11px] text-slate-500 leading-relaxed -mt-2">
+        <strong>Label-Rate Note:</strong> Preset seeding rates are representative averages; coated seed products and cultivar blends carry specific rates on the bag label. Starter fertilizer is optional and may be restricted locally unless supported by a soil test.
+      </p>
     </div>
   );
 };

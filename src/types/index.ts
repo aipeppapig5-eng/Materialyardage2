@@ -55,6 +55,8 @@ export type BedShape = 'rectangle' | 'circle' | 'ring' | 'triangle' | 'direct_ar
 export interface MulchResult {
   areaSqFt: number;
   areaSqM: number;
+  rawVolumeCuFt?: number;
+  rawVolumeCuYd?: number;
   volumeCuFt: number;
   volumeCuYd: number;
   volumeCuM: number;
@@ -65,9 +67,12 @@ export interface MulchResult {
   bags1_5CuFt: number;
   bags1CuFt: number;
   bags40lb: number;
+  effectiveFactor?: number;
 }
 
 export interface AggregateResult {
+  rawVolumeCuFt?: number;
+  rawVolumeCuYd?: number;
   volumeCuYd: number;
   volumeCuM: number;
   volumeCuFt: number;
@@ -78,6 +83,8 @@ export interface AggregateResult {
 }
 
 export interface ConcreteResult {
+  rawVolumeCuFt?: number;
+  rawVolumeCuYd?: number;
   volumeCuYd: number;
   volumeCuM: number;
   volumeCuFt: number;

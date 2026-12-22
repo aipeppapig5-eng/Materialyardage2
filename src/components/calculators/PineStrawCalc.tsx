@@ -13,6 +13,7 @@ import {
   CALC_PRIMARY_BTN_CLASS,
   CurrencyInput,
   CalcKpiCard,
+  CalcResetButton,
 } from './CalcUI';
 
 interface PineStrawCalcProps {
@@ -34,14 +35,29 @@ export const PineStrawCalc: React.FC<PineStrawCalcProps> = ({
   const [dim2, setDim2] = useState<number>(Number(initialParams.w || initialParams.width) || 12);
   const [depthInches, setDepthInches] = useState<number>(Number(initialParams.depth) || 3);
   const [baleType, setBaleType] = useState<PineStrawBaleType>('standard_square');
+  const [customCoverage3In, setCustomCoverage3In] = useState<number | null>(null);
   const [wastePercent, setWastePercent] = useState<number>(10);
   const [pricePerBale, setPricePerBale] = useState<number>(7.5);
 
+  const defaultCov = baleType === 'standard_square' ? 38 : 65;
+  const effectiveCov3In = customCoverage3In !== null && customCoverage3In > 0 ? customCoverage3In : defaultCov;
+
   const areaSqFt = useMemo(() => calculateAreaSqFt(shape, dim1, dim2), [shape, dim1, dim2]);
   const res = useMemo(
-    () => calculatePineStraw(areaSqFt, depthInches, baleType, wastePercent),
-    [areaSqFt, depthInches, baleType, wastePercent]
+    () => calculatePineStraw(areaSqFt, depthInches, baleType, wastePercent, effectiveCov3In),
+    [areaSqFt, depthInches, baleType, wastePercent, effectiveCov3In]
   );
+
+  const handleReset = () => {
+    setShape('rectangle');
+    setDim1(30);
+    setDim2(12);
+    setDepthInches(3);
+    setBaleType('standard_square');
+    setCustomCoverage3In(null);
+    setWastePercent(10);
+    setPricePerBale(7.5);
+  };
 
   const presets = [
     {
@@ -118,9 +134,12 @@ export const PineStrawCalc: React.FC<PineStrawCalcProps> = ({
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-5 flex flex-col justify-between">
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900 tracking-tight">
-                Bed Dimensions &amp; Pine Straw Bale Type
-              </h2>
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-base font-bold text-slate-900 tracking-tight">
+                  Bed Dimensions &amp; Pine Straw Bale Type
+                </h2>
+                <CalcResetButton onClick={handleReset} />
+              </div>
               <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
                 {[
                   { id: 'rectangle', label: 'Rectangle' },
@@ -247,12 +266,28 @@ export const PineStrawCalc: React.FC<PineStrawCalcProps> = ({
               <label className="block text-xs font-medium text-slate-700 mb-1">Bale Format</label>
               <select
                 value={baleType}
-                onChange={e => setBaleType(e.target.value as PineStrawBaleType)}
+                onChange={e => {
+                  setBaleType(e.target.value as PineStrawBaleType);
+                  setCustomCoverage3In(null);
+                }}
                 className={CALC_SELECT_CLASS}
               >
                 <option value="standard_square">Standard Square Bale (~35–40 sq ft @ 3" depth)</option>
                 <option value="longleaf_jumbo">Longleaf Jumbo Bale / Roll (~65 sq ft @ 3" depth)</option>
               </select>
+              <div className="flex items-center gap-1.5 mt-2">
+                <span className="text-[11px] text-slate-500">Supplier yield @ 3":</span>
+                <input
+                  type="number"
+                  min="15"
+                  max="120"
+                  step="1"
+                  value={effectiveCov3In}
+                  onChange={e => setCustomCoverage3In(Math.max(10, Number(e.target.value)))}
+                  className="w-16 px-1.5 py-0.5 text-[11px] bg-white border border-slate-300 rounded font-mono tabular-nums text-center focus:border-emerald-700 focus:outline-hidden"
+                />
+                <span className="text-[11px] text-slate-500">sq ft/bale</span>
+              </div>
             </div>
 
             <div>

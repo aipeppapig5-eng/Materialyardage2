@@ -224,12 +224,12 @@ export const SodTurfCalc: React.FC<SodTurfCalcProps> = ({
                 </div>
                 <div className="flex justify-between p-3">
                   <span className="text-slate-600">Pallets (Rounded Up):</span>
-                  <strong className="font-mono tabular-nums text-emerald-800">{res.wholePallets} pallets ({res.palletsNeeded.toFixed(1)} exact)</strong>
+                  <strong className="font-mono tabular-nums text-emerald-800">{res.wholePallets} pallets ({res.palletsNeeded.toFixed(1)} unrounded)</strong>
                 </div>
               </div>
             </ProjectPhotoPreview>
             <p className="text-[11px] text-slate-500">
-              Sod must be installed within 24–48 hours of delivery to prevent root drying and heating damage.
+              Pallet coverage is supplier-specific (commonly 400–500 sq ft)—verify whether partial pallets or individual rolls are sold. Install sod promptly (typically within 24–48 hours).
             </p>
           </div>
 
@@ -252,7 +252,7 @@ export const SodTurfCalc: React.FC<SodTurfCalcProps> = ({
           primary
           label="Whole Pallets to Order"
           value={`${res.wholePallets} pallets`}
-          sublabel={`Exact: ${res.palletsNeeded.toFixed(1)} pallets`}
+          sublabel={`Unrounded: ${res.palletsNeeded.toFixed(1)} pallets`}
         />
         <CalcKpiCard
           label="Individual Rolls (2' × 5')"

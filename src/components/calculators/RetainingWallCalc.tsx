@@ -527,6 +527,9 @@ export const RetainingWallCalc: React.FC<RetainingWallCalcProps> = ({
           sublabel={`@ $${blockPrice.toFixed(2)}/block (${result.drainPipeLinearFt}' drain pipe)`}
         />
       </div>
+      <p className="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 leading-relaxed">
+        <strong>Estimator Notice:</strong> This tool provides a preliminary material quantity estimate only—not structural engineering design. Buried course depth, wall setback, drainage, geogrid reinforcement, and permits depend on wall height, soil conditions, slope/surcharge loads, manufacturer specs, and local building codes.
+      </p>
 
       {/* 2D Architectural Cross-Section Elevation Schematic */}
       <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-3">

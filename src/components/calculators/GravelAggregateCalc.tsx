@@ -14,6 +14,8 @@ import {
   CALC_COMPARE_BTN_CLASS,
   CurrencyInput,
   CalcKpiCard,
+  CalcResetButton,
+  CalcValidationNotice,
 } from './CalcUI';
 
 interface GravelAggregateCalcProps {
@@ -71,6 +73,7 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
     initialParams.mat || defaultMaterialFromSubType
   );
   const [compactionPercent, setCompactionPercent] = useState<number>(defaultCompactionFromSubType);
+  const [customDensity, setCustomDensity] = useState<number | null>(null);
   const [pricePerTon, setPricePerTon] = useState<number>(45);
 
   const aggregates = useMemo(() => {
@@ -81,13 +84,31 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
     return aggregates.find(m => m.id === selectedMaterialId) || aggregates[0];
   }, [aggregates, selectedMaterialId]);
 
+  const effectiveDensity = customDensity !== null && customDensity > 0 ? customDensity : activeMaterial.tonsPerCuYd;
+
   const areaSqFt = useMemo(() => {
     return calculateAreaSqFt(shape, dim1, dim2);
   }, [shape, dim1, dim2]);
 
   const res = useMemo(() => {
-    return calculateAggregate(areaSqFt, depthInches, activeMaterial.tonsPerCuYd, compactionPercent);
-  }, [areaSqFt, depthInches, activeMaterial, compactionPercent]);
+    return calculateAggregate(areaSqFt, depthInches, effectiveDensity, compactionPercent);
+  }, [areaSqFt, depthInches, effectiveDensity, compactionPercent]);
+
+  const validationMsg =
+    dim1 <= 0 || ((shape === 'rectangle' || shape === 'triangle') && dim2 <= 0) || depthInches <= 0
+      ? 'Enter positive dimensions and depth greater than 0.'
+      : null;
+
+  const handleReset = () => {
+    setShape('rectangle');
+    setDim1(30);
+    setDim2(10);
+    setDepthInches(defaultDepthFromSubType);
+    setSelectedMaterialId(defaultMaterialFromSubType);
+    setCompactionPercent(defaultCompactionFromSubType);
+    setCustomDensity(null);
+    setPricePerTon(45);
+  };
 
   const subTypeConfig = useMemo(() => {
     switch (initialSubType) {
@@ -242,9 +263,12 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
         <div className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-2xs space-y-5 flex flex-col justify-between">
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
-              <h2 className="text-base font-bold text-slate-900 tracking-tight">
-                {subTypeConfig.geometryTitle}
-              </h2>
+              <div className="flex items-center gap-2.5">
+                <h2 className="text-base font-bold text-slate-900 tracking-tight">
+                  {subTypeConfig.geometryTitle}
+                </h2>
+                <CalcResetButton onClick={handleReset} />
+              </div>
               <div className="flex flex-wrap items-center gap-1 bg-slate-100 p-1 rounded-lg border border-slate-200">
                 {[
                   { id: 'rectangle', label: 'Rectangle' },
@@ -267,6 +291,8 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
                 ))}
               </div>
             </div>
+
+            <CalcValidationNotice message={validationMsg} />
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {shape === 'rectangle' && (
@@ -405,7 +431,10 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
               </label>
               <select
                 value={selectedMaterialId}
-                onChange={e => setSelectedMaterialId(e.target.value)}
+                onChange={e => {
+                  setSelectedMaterialId(e.target.value);
+                  setCustomDensity(null);
+                }}
                 className={CALC_SELECT_CLASS}
               >
                 {aggregates.map(m => (
@@ -415,6 +444,19 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
                 ))}
               </select>
               <p className="text-[11px] text-slate-500 mt-1.5">{activeMaterial.description}</p>
+              <div className="flex items-center gap-1.5 mt-2">
+                <span className="text-[11px] text-slate-500">Loose bulk density:</span>
+                <input
+                  type="number"
+                  min="0.5"
+                  max="2.5"
+                  step="0.05"
+                  value={effectiveDensity}
+                  onChange={e => setCustomDensity(Math.max(0.1, Number(e.target.value)))}
+                  className="w-16 px-1.5 py-0.5 text-[11px] bg-white border border-slate-300 rounded font-mono tabular-nums text-center focus:border-emerald-700 focus:outline-hidden"
+                />
+                <span className="text-[11px] text-slate-500">tons/yd³ (varies by moisture &amp; grading)</span>
+              </div>
             </div>
 
             <div>
@@ -529,14 +571,14 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
           sublabel={`${res.weightTonnes.toFixed(2)} metric tonnes`}
         />
         <CalcKpiCard
-          label="Bulk Volume Required"
+          label={`Bulk Volume (+${compactionPercent}%)`}
           value={`${res.volumeCuYd.toFixed(2)} yd³`}
-          sublabel={<span className="font-mono">{res.volumeCuM.toFixed(2)} m³ · {res.volumeCuFt.toFixed(0)} ft³</span>}
+          sublabel={<span className="font-mono">Raw: {(res.rawVolumeCuYd ?? res.volumeCuYd).toFixed(2)} yd³ · {res.volumeCuM.toFixed(2)} m³</span>}
         />
         <CalcKpiCard
           label="50 lb Bags (Retail)"
           value={`${res.bags50lb} bags`}
-          sublabel="For small DIY pickup"
+          sublabel="Approx. weight equivalent (40 bags/ton)"
         />
         <CalcKpiCard
           label="Estimated Material Cost"
@@ -544,6 +586,9 @@ export const GravelAggregateCalc: React.FC<GravelAggregateCalcProps> = ({
           sublabel={`@ $${pricePerTon}/ton quote`}
         />
       </div>
+      <p className="text-[11px] text-slate-500 leading-relaxed -mt-2">
+        <strong>Material &amp; Compaction Note:</strong> Clean #57 stone (~1.40 tons/yd³) drains freely and compacts minimally; dense-graded crusher-run base (~1.60 tons/yd³) and decomposed granite (~1.50 tons/yd³) contain fines that compact substantially. Default density is loose bulk basis.
+      </p>
     </div>
   );
 };

@@ -91,8 +91,8 @@ export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
   const resolvedSeoKey =
     initialSubType === 'paver_base'
       ? 'paver_base'
-      : activeTab === 'masonry'
-      ? 'paver_masonry'
+      : activeTab === 'masonry' && masonryType === 'cmu'
+      ? 'cmu_block'
       : 'paver_masonry';
 
   const dynamicSEO = useDynamicCalculatorSEO(
@@ -448,6 +448,9 @@ export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
               sublabel={`@ $${paverCostPerUnit}/paver`}
             />
           </div>
+          <p className="text-[11px] text-slate-500 leading-relaxed -mt-2">
+            <strong>Assumption Note:</strong> Paver counts use module dimensions + joint gap (verify actual vs. nominal size). Diagonal/herringbone layouts and borders typically need 12%–20% waste. Conventional 1" bedding sand does not apply to permeable or mortar-set systems; polymeric sand yield (~60 sq ft/50-lb bag) varies with joint width and paver thickness.
+          </p>
         </div>
       ) : (
         /* Masonry Tab */
@@ -591,6 +594,9 @@ export const PaverMasonryCalc: React.FC<PaverMasonryCalcProps> = ({
               sublabel={`${wallLength}' long × ${wallHeight}' high`}
             />
           </div>
+          <p className="text-[11px] text-slate-500 leading-relaxed -mt-2">
+            <strong>Masonry Note:</strong> Standard nominal 8"×8"×16" CMU assumes 1.125 blocks/sq ft (3/8" joint) and ~12.5 blocks per 80-lb mortar bag (face-shell bedding; ~8 bags per 100 blocks). Core grout, rebar, bond beams, and openings are not deducted/included automatically.
+          </p>
         </div>
       )}
     </div>

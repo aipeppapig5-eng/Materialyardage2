@@ -222,6 +222,58 @@ export const SEOGuideSection: React.FC<SEOGuideSectionProps> = ({
         </div>
       </div>
 
+      {/* Assumptions, Limitations & Reference Sources */}
+      {(seo.assumptions?.length || seo.limitations?.length || seo.sources?.length) ? (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {seo.assumptions && seo.assumptions.length > 0 && (
+            <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+              <h3 className="text-xs font-bold text-slate-900">Key Assumptions</h3>
+              <ul className="space-y-1.5 text-xs text-slate-600 list-disc list-inside leading-relaxed">
+                {seo.assumptions.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {seo.limitations && seo.limitations.length > 0 && (
+            <div className="bg-amber-50/60 border border-amber-200/80 rounded-xl p-4 space-y-2">
+              <h3 className="text-xs font-bold text-amber-950">Limitations &amp; Field Checks</h3>
+              <ul className="space-y-1.5 text-xs text-amber-900/90 list-disc list-inside leading-relaxed">
+                {seo.limitations.map((item, idx) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {seo.sources && seo.sources.length > 0 && (
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+              <h3 className="text-xs font-bold text-slate-900">Reference Sources</h3>
+              <ul className="space-y-2 text-xs text-slate-600 leading-relaxed">
+                {seo.sources.map((src, idx) => (
+                  <li key={idx}>
+                    <strong className="text-slate-800">{src.label}:</strong>{' '}
+                    <span>{src.detail}</span>
+                    {src.url && (
+                      <>
+                        {' '}
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-emerald-800 hover:underline font-medium"
+                        >
+                          Source
+                        </a>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      ) : null}
+
       {/* Matching Step-by-Step Field Guides */}
       {matchingGuides.length > 0 && (
         <div className="space-y-3 pt-2">

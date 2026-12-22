@@ -115,7 +115,7 @@ export const RelatedCalculators: React.FC<RelatedCalculatorsProps> = ({
             Commonly Paired Calculators for Your Project
           </h3>
           <p className="text-xs text-slate-600 mt-1 max-w-2xl">
-            Combine quantities across our full suite of 28 calculators into one consolidated Bill of Materials (BOM) with accurate delivery weights and zero waste.
+            Combine quantities across our full suite of 28 calculators into one consolidated Bill of Materials (BOM) with estimated delivery weights and transparent ordering allowances.
           </p>
         </div>
 
