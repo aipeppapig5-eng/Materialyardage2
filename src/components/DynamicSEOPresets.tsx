@@ -25,17 +25,42 @@ export const DynamicSEOPresets: React.FC<DynamicSEOPresetsProps> = ({
   currentSummary,
   onOpenPrintSheet,
 }) => {
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
 
   const handleCopyLink = async () => {
+    const liveSearch = typeof window !== 'undefined' && window.location.search ? window.location.search : '';
+    const queryPart = currentQuery ? `?${currentQuery.replace(/^\?/, '')}` : liveSearch;
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://www.materialyardage.com';
+    const fullUrl = `${origin}${canonicalPath}${queryPart}`;
+
+    let ok = false;
     try {
-      const fullUrl = `${window.location.origin}${canonicalPath}${currentQuery ? `?${currentQuery}` : ''}`;
-      await navigator.clipboard.writeText(fullUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(fullUrl);
+        ok = true;
+      }
     } catch {
-      // Fallback if clipboard API not permitted
+      ok = false;
     }
+
+    if (!ok && typeof document !== 'undefined') {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = fullUrl;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+      } catch {
+        ok = false;
+      }
+    }
+
+    setCopyState(ok ? 'copied' : 'error');
+    setTimeout(() => setCopyState('idle'), 2500);
   };
 
   return (
@@ -74,17 +99,19 @@ export const DynamicSEOPresets: React.FC<DynamicSEOPresetsProps> = ({
             type="button"
             onClick={handleCopyLink}
             className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
-            title="Copy direct shareable link to this exact calculation"
+            title="Copy direct shareable link with your current saved inputs"
           >
-            {copied ? (
+            {copyState === 'copied' ? (
               <>
                 <Check className="w-3.5 h-3.5 text-emerald-700" />
                 <span className="text-emerald-800 font-semibold">Link Copied</span>
               </>
+            ) : copyState === 'error' ? (
+              <span className="text-amber-700 font-semibold">Copy Unavailable</span>
             ) : (
               <>
                 <Share2 className="w-3.5 h-3.5 text-slate-500" />
-                <span>Share Size</span>
+                <span>Copy Share Link</span>
               </>
             )}
           </button>

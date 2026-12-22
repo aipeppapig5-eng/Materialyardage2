@@ -1,51 +1,56 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { MeasurementSystem, CategoryMode, BOMItem } from './types';
 import { Header } from './components/Header';
-import { FabricYardageCalc } from './components/calculators/FabricYardageCalc';
-import { CurtainDraperyCalc } from './components/calculators/CurtainDraperyCalc';
-import { QuiltBackingCalc } from './components/calculators/QuiltBackingCalc';
-import { UpholsteryCalc } from './components/calculators/UpholsteryCalc';
-import { MulchSoilCalc } from './components/calculators/MulchSoilCalc';
-import { GravelAggregateCalc } from './components/calculators/GravelAggregateCalc';
-import { ConcreteCalc } from './components/calculators/ConcreteCalc';
-import { PaverMasonryCalc } from './components/calculators/PaverMasonryCalc';
-import { SodTurfCalc } from './components/calculators/SodTurfCalc';
-import { RetainingWallCalc } from './components/calculators/RetainingWallCalc';
-import { WallpaperCalc } from './components/calculators/WallpaperCalc';
-import { RaisedBedSoilCalc } from './components/calculators/RaisedBedSoilCalc';
-import { PottingSoilCalc } from './components/calculators/PottingSoilCalc';
-import { PineStrawCalc } from './components/calculators/PineStrawCalc';
-import { GrassSeedCalc } from './components/calculators/GrassSeedCalc';
-import { FencePostCalc } from './components/calculators/FencePostCalc';
-import { ProjectBOMModal } from './components/ProjectBOMModal';
-import { ProjectManagerModal, SavedProject } from './components/ProjectManagerModal';
-import { UnitConverterModal } from './components/UnitConverterModal';
-import { ReferenceGuidesModal } from './components/ReferenceGuidesModal';
-import { PrintJobSheetModal } from './components/PrintJobSheetModal';
-import { MaterialComparisonModal } from './components/MaterialComparisonModal';
+import type { SavedProject } from './components/ProjectManagerModal';
 import { CalculatorSkeleton } from './components/CalculatorSkeleton';
-import { SEOGuideSection } from './components/SEOGuideSection';
-import { RelatedCalculators } from './components/RelatedCalculators';
 import { AdSlot } from './components/AdSlot';
-import { PrivacyPolicyPage } from './components/pages/PrivacyPolicyPage';
-import { TermsOfServicePage } from './components/pages/TermsOfServicePage';
-import { DisclaimerPage } from './components/pages/DisclaimerPage';
-import { AboutPage } from './components/pages/AboutPage';
-import { ContactPage } from './components/pages/ContactPage';
-import { GuidesHubPage } from './components/pages/GuidesHubPage';
-import { GuideDetailPage } from './components/pages/GuideDetailPage';
 import { CookieConsentBanner } from './components/CookieConsentBanner';
-import { GUIDES_DATA } from './data/guidesData';
 import { SEO_PAGES } from './data/seoData';
 import { CALCULATOR_IMAGES } from './data/uiImages';
 import { GSC_INDEXED_ROUTES, resolveGSCPath, GSCIndexedRoute } from './data/gscIndexedRoutes';
 import { updateDocumentSEO } from './utils/useSEO';
-import { DimensionLookupMatrix } from './components/DimensionLookupMatrix';
-import { MATRIX_DATA } from './data/dimensionMatrixData';
 import { CALCULATOR_GROUPS, ALL_DIRECTORY_CALCULATORS } from './data/calculatorsDirectory';
-import { EmbedWidgetModal } from './components/EmbedWidgetModal';
-import { HomePage } from './components/pages/HomePage';
 import { getInitialMeasurementSystem } from './utils/localeDetection';
+
+// Lazy-loaded calculators (code-split per tool)
+const FabricYardageCalc = lazy(() => import('./components/calculators/FabricYardageCalc').then(m => ({ default: m.FabricYardageCalc })));
+const CurtainDraperyCalc = lazy(() => import('./components/calculators/CurtainDraperyCalc').then(m => ({ default: m.CurtainDraperyCalc })));
+const QuiltBackingCalc = lazy(() => import('./components/calculators/QuiltBackingCalc').then(m => ({ default: m.QuiltBackingCalc })));
+const UpholsteryCalc = lazy(() => import('./components/calculators/UpholsteryCalc').then(m => ({ default: m.UpholsteryCalc })));
+const MulchSoilCalc = lazy(() => import('./components/calculators/MulchSoilCalc').then(m => ({ default: m.MulchSoilCalc })));
+const GravelAggregateCalc = lazy(() => import('./components/calculators/GravelAggregateCalc').then(m => ({ default: m.GravelAggregateCalc })));
+const ConcreteCalc = lazy(() => import('./components/calculators/ConcreteCalc').then(m => ({ default: m.ConcreteCalc })));
+const PaverMasonryCalc = lazy(() => import('./components/calculators/PaverMasonryCalc').then(m => ({ default: m.PaverMasonryCalc })));
+const SodTurfCalc = lazy(() => import('./components/calculators/SodTurfCalc').then(m => ({ default: m.SodTurfCalc })));
+const RetainingWallCalc = lazy(() => import('./components/calculators/RetainingWallCalc').then(m => ({ default: m.RetainingWallCalc })));
+const WallpaperCalc = lazy(() => import('./components/calculators/WallpaperCalc').then(m => ({ default: m.WallpaperCalc })));
+const RaisedBedSoilCalc = lazy(() => import('./components/calculators/RaisedBedSoilCalc').then(m => ({ default: m.RaisedBedSoilCalc })));
+const PottingSoilCalc = lazy(() => import('./components/calculators/PottingSoilCalc').then(m => ({ default: m.PottingSoilCalc })));
+const PineStrawCalc = lazy(() => import('./components/calculators/PineStrawCalc').then(m => ({ default: m.PineStrawCalc })));
+const GrassSeedCalc = lazy(() => import('./components/calculators/GrassSeedCalc').then(m => ({ default: m.GrassSeedCalc })));
+const FencePostCalc = lazy(() => import('./components/calculators/FencePostCalc').then(m => ({ default: m.FencePostCalc })));
+
+// Lazy-loaded pages & heavy below-the-fold sections (isolates guidesData & dimensionMatrixData)
+const HomePage = lazy(() => import('./components/pages/HomePage').then(m => ({ default: m.HomePage })));
+const PrivacyPolicyPage = lazy(() => import('./components/pages/PrivacyPolicyPage').then(m => ({ default: m.PrivacyPolicyPage })));
+const TermsOfServicePage = lazy(() => import('./components/pages/TermsOfServicePage').then(m => ({ default: m.TermsOfServicePage })));
+const DisclaimerPage = lazy(() => import('./components/pages/DisclaimerPage').then(m => ({ default: m.DisclaimerPage })));
+const AboutPage = lazy(() => import('./components/pages/AboutPage').then(m => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./components/pages/ContactPage').then(m => ({ default: m.ContactPage })));
+const GuidesHubPage = lazy(() => import('./components/pages/GuidesHubPage').then(m => ({ default: m.GuidesHubPage })));
+const GuideDetailPage = lazy(() => import('./components/pages/GuideDetailPage').then(m => ({ default: m.GuideDetailPage })));
+const SEOGuideSection = lazy(() => import('./components/SEOGuideSection').then(m => ({ default: m.SEOGuideSection })));
+const RelatedCalculators = lazy(() => import('./components/RelatedCalculators').then(m => ({ default: m.RelatedCalculators })));
+const DimensionLookupMatrix = lazy(() => import('./components/DimensionLookupMatrix').then(m => ({ default: m.DimensionLookupMatrix })));
+
+// Lazy-loaded modals (mounted on demand so jspdf/html2canvas never load upfront)
+const ProjectBOMModal = lazy(() => import('./components/ProjectBOMModal').then(m => ({ default: m.ProjectBOMModal })));
+const ProjectManagerModal = lazy(() => import('./components/ProjectManagerModal').then(m => ({ default: m.ProjectManagerModal })));
+const UnitConverterModal = lazy(() => import('./components/UnitConverterModal').then(m => ({ default: m.UnitConverterModal })));
+const ReferenceGuidesModal = lazy(() => import('./components/ReferenceGuidesModal').then(m => ({ default: m.ReferenceGuidesModal })));
+const PrintJobSheetModal = lazy(() => import('./components/PrintJobSheetModal').then(m => ({ default: m.PrintJobSheetModal })));
+const MaterialComparisonModal = lazy(() => import('./components/MaterialComparisonModal').then(m => ({ default: m.MaterialComparisonModal })));
+const EmbedWidgetModal = lazy(() => import('./components/EmbedWidgetModal').then(m => ({ default: m.EmbedWidgetModal })));
 import {
   Scissors,
   TreePine,
@@ -311,13 +316,8 @@ export default function App() {
         setActiveGuideSlug(null);
       } else if (currentRoute.startsWith('guides/')) {
         const slug = currentRoute.replace(/^guides\//, '');
-        if (GUIDES_DATA[slug]) {
-          setActiveCalculator('guide_detail');
-          setActiveGuideSlug(slug);
-        } else {
-          setActiveCalculator('guides');
-          setActiveGuideSlug(null);
-        }
+        setActiveCalculator('guide_detail');
+        setActiveGuideSlug(slug);
       } else {
         setActiveGuideSlug(null);
         // Find calculator by slug or id
@@ -355,19 +355,52 @@ export default function App() {
 
   // Update document title, meta tags, OpenGraph, and Schema JSON-LD with clean URL
   useEffect(() => {
+    let cancelled = false;
     let targetPath = '/';
+
+    const trackPageView = (path: string) => {
+      try {
+        const win = window as unknown as { gtag?: (...args: unknown[]) => void };
+        if (typeof win.gtag === 'function') {
+          win.gtag('event', 'page_view', {
+            page_title: document.title,
+            page_location: window.location.href,
+            page_path: path,
+          });
+        }
+      } catch {
+        // Ignore background analytics errors
+      }
+    };
+
+    const syncHistory = (path: string) => {
+      if (window.location.pathname !== path || window.location.hash) {
+        window.history.replaceState(null, '', `${path}${window.location.search}`);
+      }
+    };
+
     if (activeGSCRoute) {
-      if (activeGSCRoute.targetCalculator === 'guide_detail' && activeGSCRoute.guideSlug && GUIDES_DATA[activeGSCRoute.guideSlug]) {
-        const guide = GUIDES_DATA[activeGSCRoute.guideSlug];
-        updateDocumentSEO({
-          title: activeGSCRoute.title || guide.metaTitle,
-          metaDescription: activeGSCRoute.metaDescription || guide.metaDescription,
-          keywords: [guide.primaryKeyword, ...guide.secondaryKeywords],
-          h1: activeGSCRoute.h1 || guide.title,
-          schemaType: 'Article',
-          faqs: guide.faq,
-          breadcrumbs: activeGSCRoute.breadcrumbs,
-        }, activeGSCRoute.fullUrl);
+      targetPath = activeGSCRoute.path ? `/${activeGSCRoute.path}` : '/';
+      if (activeGSCRoute.targetCalculator === 'guide_detail' && activeGSCRoute.guideSlug) {
+        const guideSlug = activeGSCRoute.guideSlug;
+        import('./data/guidesData').then(({ GUIDES_DATA }) => {
+          if (cancelled) return;
+          const guide = GUIDES_DATA[guideSlug];
+          if (guide) {
+            updateDocumentSEO({
+              title: activeGSCRoute.title || guide.metaTitle,
+              metaDescription: activeGSCRoute.metaDescription || guide.metaDescription,
+              keywords: [guide.primaryKeyword, ...guide.secondaryKeywords],
+              h1: activeGSCRoute.h1 || guide.title,
+              schemaType: 'Article',
+              faqs: guide.faq,
+              breadcrumbs: activeGSCRoute.breadcrumbs,
+            }, activeGSCRoute.fullUrl);
+            syncHistory(targetPath);
+            trackPageView(targetPath);
+          }
+        });
+        return () => { cancelled = true; };
       } else {
         const seoBase = activeGSCRoute.seoKey && SEO_PAGES[activeGSCRoute.seoKey]
           ? SEO_PAGES[activeGSCRoute.seoKey]
@@ -377,7 +410,6 @@ export default function App() {
           : activeGSCRoute;
         updateDocumentSEO(mergedSeo, activeGSCRoute.fullUrl);
       }
-      targetPath = activeGSCRoute.path ? `/${activeGSCRoute.path}` : '/';
     } else if (activeCalculator === 'home') {
       const homeGsc = GSC_INDEXED_ROUTES[''];
       if (homeGsc) updateDocumentSEO(homeGsc, homeGsc.fullUrl);
@@ -424,22 +456,34 @@ export default function App() {
         h1: 'Material & Fabric Calculation Guides Library',
       }, 'https://www.materialyardage.com/guides');
       targetPath = '/guides';
-    } else if (activeCalculator === 'guide_detail' && activeGuideSlug && GUIDES_DATA[activeGuideSlug]) {
-      const guide = GUIDES_DATA[activeGuideSlug];
-      updateDocumentSEO({
-        title: guide.metaTitle,
-        metaDescription: guide.metaDescription,
-        keywords: [guide.primaryKeyword, ...guide.secondaryKeywords],
-        h1: guide.title,
-        schemaType: 'Article',
-        faqs: guide.faq,
-        breadcrumbs: [
-          { name: 'Home', url: '/' },
-          { name: 'Guides Library', url: '/guides' },
-          { name: guide.title, url: `/guides/${guide.slug}` },
-        ],
-      }, `https://www.materialyardage.com/guides/${guide.slug}`);
-      targetPath = `/guides/${guide.slug}`;
+    } else if (activeCalculator === 'guide_detail' && activeGuideSlug) {
+      const slug = activeGuideSlug;
+      import('./data/guidesData').then(({ GUIDES_DATA }) => {
+        if (cancelled) return;
+        const guide = GUIDES_DATA[slug];
+        if (!guide) {
+          setActiveCalculator('guides');
+          setActiveGuideSlug(null);
+          return;
+        }
+        updateDocumentSEO({
+          title: guide.metaTitle,
+          metaDescription: guide.metaDescription,
+          keywords: [guide.primaryKeyword, ...guide.secondaryKeywords],
+          h1: guide.title,
+          schemaType: 'Article',
+          faqs: guide.faq,
+          breadcrumbs: [
+            { name: 'Home', url: '/' },
+            { name: 'Guides Library', url: '/guides' },
+            { name: guide.title, url: `/guides/${guide.slug}` },
+          ],
+        }, `https://www.materialyardage.com/guides/${guide.slug}`);
+        const guidePath = `/guides/${guide.slug}`;
+        syncHistory(guidePath);
+        trackPageView(guidePath);
+      });
+      return () => { cancelled = true; };
     } else {
       const currentSeo = SEO_PAGES[activeCalculator];
       if (currentSeo) {
@@ -448,24 +492,15 @@ export default function App() {
       }
     }
 
-    // Upgrade URL to clean path without '#'
-    if (window.location.pathname !== targetPath || window.location.hash) {
-      window.history.replaceState(null, '', targetPath);
-    }
+    // Upgrade URL to clean path without '#' while preserving shared query params
+    syncHistory(targetPath);
 
     // Background Google Analytics page view tracking (strictly non-visual)
-    try {
-      const win = window as unknown as { gtag?: (...args: unknown[]) => void };
-      if (typeof win.gtag === 'function') {
-        win.gtag('event', 'page_view', {
-          page_title: document.title,
-          page_location: window.location.href,
-          page_path: targetPath,
-        });
-      }
-    } catch {
-      // Ignore background analytics errors
-    }
+    trackPageView(targetPath);
+
+    return () => {
+      cancelled = true;
+    };
   }, [activeCalculator, activeGuideSlug, activeGSCRoute]);
 
   const handleAddToBOM = (item: Omit<BOMItem, 'id' | 'timestamp'>) => {
@@ -699,10 +734,7 @@ export default function App() {
       ? ''
       : activeSeo?.slug || activeCalculator);
 
-  const resolvedMatrixKey =
-    (activeGSCRoute?.seoKey && MATRIX_DATA[activeGSCRoute.seoKey] && activeGSCRoute.seoKey) ||
-    (resolvedSubSeoKey && MATRIX_DATA[resolvedSubSeoKey] && resolvedSubSeoKey) ||
-    activeCalculator;
+  const resolvedMatrixKey = activeGSCRoute?.seoKey || resolvedSubSeoKey || activeCalculator;
 
   return (
     <div className="min-h-screen bg-slate-50/70 text-slate-900 flex flex-col font-sans">
@@ -727,45 +759,49 @@ export default function App() {
 
       {/* Clean Home Directory Page */}
       {activeCalculator === 'home' && (
-        <HomePage
-          onSelectCalculator={handleSelectTab}
-          onSelectGuide={handleSelectGuide}
-          onOpenConverter={() => setIsConverterOpen(true)}
-          onOpenReference={() => setIsGuidesOpen(true)}
-          onOpenComparison={() => handleOpenComparison()}
-          onOpenPrintSheet={() => setIsPrintModalOpen(true)}
-          onOpenBOM={() => setIsBOMOpen(true)}
-          onOpenProjectManager={() => setIsProjectManagerOpen(true)}
-          onOpenEmbed={() => setIsEmbedModalOpen(true)}
-          bomCount={bomItems.length}
-          projectsCount={projects.length}
-          activeProjectName={activeProject.name}
-          homeFilterResetKey={homeFilterResetKey}
-        />
+        <Suspense fallback={<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"><CalculatorSkeleton /></div>}>
+          <HomePage
+            onSelectCalculator={handleSelectTab}
+            onSelectGuide={handleSelectGuide}
+            onOpenConverter={() => setIsConverterOpen(true)}
+            onOpenReference={() => setIsGuidesOpen(true)}
+            onOpenComparison={() => handleOpenComparison()}
+            onOpenPrintSheet={() => setIsPrintModalOpen(true)}
+            onOpenBOM={() => setIsBOMOpen(true)}
+            onOpenProjectManager={() => setIsProjectManagerOpen(true)}
+            onOpenEmbed={() => setIsEmbedModalOpen(true)}
+            bomCount={bomItems.length}
+            projectsCount={projects.length}
+            activeProjectName={activeProject.name}
+            homeFilterResetKey={homeFilterResetKey}
+          />
+        </Suspense>
       )}
 
       {/* Render Dedicated Legal / Company Pages */}
-      {activeCalculator === 'privacy' && <PrivacyPolicyPage onNavigate={handleSelectTab} />}
-      {activeCalculator === 'terms' && <TermsOfServicePage onNavigate={handleSelectTab} />}
-      {activeCalculator === 'disclaimer' && <DisclaimerPage onNavigate={handleSelectTab} />}
-      {activeCalculator === 'about' && <AboutPage onNavigate={handleSelectTab} />}
-      {activeCalculator === 'contact' && <ContactPage onNavigate={handleSelectTab} />}
+      <Suspense fallback={<div className="max-w-5xl mx-auto px-4 py-10"><CalculatorSkeleton /></div>}>
+        {activeCalculator === 'privacy' && <PrivacyPolicyPage onNavigate={handleSelectTab} />}
+        {activeCalculator === 'terms' && <TermsOfServicePage onNavigate={handleSelectTab} />}
+        {activeCalculator === 'disclaimer' && <DisclaimerPage onNavigate={handleSelectTab} />}
+        {activeCalculator === 'about' && <AboutPage onNavigate={handleSelectTab} />}
+        {activeCalculator === 'contact' && <ContactPage onNavigate={handleSelectTab} />}
 
-      {/* Render Guides Hub & Individual Guide Pages */}
-      {activeCalculator === 'guides' && (
-        <GuidesHubPage
-          onSelectGuide={handleSelectGuide}
-          onSelectCalculator={handleSelectTab}
-        />
-      )}
-      {activeCalculator === 'guide_detail' && activeGuideSlug && GUIDES_DATA[activeGuideSlug] && (
-        <GuideDetailPage
-          guide={GUIDES_DATA[activeGuideSlug]}
-          onBackToGuides={() => handleSelectTab('guides')}
-          onOpenCalculator={handleSelectTab}
-          onSelectGuide={handleSelectGuide}
-        />
-      )}
+        {/* Render Guides Hub & Individual Guide Pages */}
+        {activeCalculator === 'guides' && (
+          <GuidesHubPage
+            onSelectGuide={handleSelectGuide}
+            onSelectCalculator={handleSelectTab}
+          />
+        )}
+        {activeCalculator === 'guide_detail' && activeGuideSlug && (
+          <GuideDetailPage
+            guideSlug={activeGuideSlug}
+            onBackToGuides={() => handleSelectTab('guides')}
+            onOpenCalculator={handleSelectTab}
+            onSelectGuide={handleSelectGuide}
+          />
+        )}
+      </Suspense>
 
       {/* Main Calculator Workspace */}
       {activeCalculator !== 'home' &&
@@ -807,7 +843,7 @@ export default function App() {
                     {activeGSCRoute?.h1 || activeSeo?.h1 || 'Material & Fabric Yardage Calculator'}
                   </h1>
                   <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
-                    {activeGSCRoute?.metaDescription || activeSeo?.lead || 'Real-time quantity estimation with interactive 2D cutting diagrams, exact material bulk densities, and integrated multi-zone project billing.'}
+                    {activeGSCRoute?.metaDescription || activeSeo?.lead || 'Real-time quantity estimation with interactive 2D cutting diagrams, typical material bulk densities, and integrated multi-zone project billing.'}
                   </p>
                 </div>
 
@@ -977,121 +1013,130 @@ export default function App() {
             {isCalculatorLoading ? (
               <CalculatorSkeleton />
             ) : (
-              <div key={`${activeCalculator}-${activeSubType || 'default'}-${presetVersion}`}>
-                {activeCalculator === 'fabric_cut' && (
-                  <FabricYardageCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+              <Suspense fallback={<CalculatorSkeleton />}>
+                <div key={`${activeCalculator}-${activeSubType || 'default'}-${presetVersion}`}>
+                  {activeCalculator === 'fabric_cut' && (
+                    <FabricYardageCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'curtains_drapery' && (
-                  <CurtainDraperyCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+                  {activeCalculator === 'curtains_drapery' && (
+                    <CurtainDraperyCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'quilt_backing' && (
-                  <QuiltBackingCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+                  {activeCalculator === 'quilt_backing' && (
+                    <QuiltBackingCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'upholstery_cushions' && (
-                  <UpholsteryCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+                  {activeCalculator === 'upholstery_cushions' && (
+                    <UpholsteryCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'wallpaper_calc' && (
-                  <WallpaperCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+                  {activeCalculator === 'wallpaper_calc' && (
+                    <WallpaperCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'mulch_soil' && (
-                  <MulchSoilCalc
-                    system={system}
-                    onAddToBOM={handleAddToBOM}
-                    initialSubType={activeSubType}
-                    routePath={currentRoutePath}
-                  />
-                )}
+                  {activeCalculator === 'mulch_soil' && (
+                    <MulchSoilCalc
+                      system={system}
+                      onAddToBOM={handleAddToBOM}
+                      initialSubType={activeSubType}
+                      routePath={currentRoutePath}
+                    />
+                  )}
 
-                {activeCalculator === 'gravel_aggregate' && (
-                  <GravelAggregateCalc
-                    system={system}
-                    onAddToBOM={handleAddToBOM}
-                    initialSubType={activeSubType}
-                    routePath={currentRoutePath}
-                  />
-                )}
+                  {activeCalculator === 'gravel_aggregate' && (
+                    <GravelAggregateCalc
+                      system={system}
+                      onAddToBOM={handleAddToBOM}
+                      initialSubType={activeSubType}
+                      routePath={currentRoutePath}
+                    />
+                  )}
 
-                {activeCalculator === 'raised_bed_soil' && (
-                  <RaisedBedSoilCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+                  {activeCalculator === 'raised_bed_soil' && (
+                    <RaisedBedSoilCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'potting_soil' && (
-                  <PottingSoilCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+                  {activeCalculator === 'potting_soil' && (
+                    <PottingSoilCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'pine_straw' && (
-                  <PineStrawCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+                  {activeCalculator === 'pine_straw' && (
+                    <PineStrawCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'grass_seed' && (
-                  <GrassSeedCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+                  {activeCalculator === 'grass_seed' && (
+                    <GrassSeedCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'fence_post' && (
-                  <FencePostCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+                  {activeCalculator === 'fence_post' && (
+                    <FencePostCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'concrete_calc' && (
-                  <ConcreteCalc
-                    system={system}
-                    onAddToBOM={handleAddToBOM}
-                    routePath={currentRoutePath}
-                  />
-                )}
+                  {activeCalculator === 'concrete_calc' && (
+                    <ConcreteCalc
+                      system={system}
+                      onAddToBOM={handleAddToBOM}
+                      routePath={currentRoutePath}
+                    />
+                  )}
 
-                {activeCalculator === 'paver_masonry' && (
-                  <PaverMasonryCalc
-                    system={system}
-                    onAddToBOM={handleAddToBOM}
-                    initialSubType={activeSubType}
-                    routePath={currentRoutePath}
-                  />
-                )}
+                  {activeCalculator === 'paver_masonry' && (
+                    <PaverMasonryCalc
+                      system={system}
+                      onAddToBOM={handleAddToBOM}
+                      initialSubType={activeSubType}
+                      routePath={currentRoutePath}
+                    />
+                  )}
 
-                {activeCalculator === 'retaining_wall' && (
-                  <RetainingWallCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
+                  {activeCalculator === 'retaining_wall' && (
+                    <RetainingWallCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
 
-                {activeCalculator === 'sod_turf' && (
-                  <SodTurfCalc system={system} onAddToBOM={handleAddToBOM} />
-                )}
-              </div>
+                  {activeCalculator === 'sod_turf' && (
+                    <SodTurfCalc system={system} onAddToBOM={handleAddToBOM} />
+                  )}
+                </div>
+              </Suspense>
             )}
 
             {/* Below-calculator Ad Slot so primary tool remains above the fold */}
             <AdSlot format="auto" label="Advertisement" />
 
             {/* Common Dimensions & Quantity Lookup Matrix */}
-            <DimensionLookupMatrix
-              calculatorId={resolvedMatrixKey}
-              onApplyPreset={handleApplyMatrixPreset}
-              system={system}
-            />
+            <Suspense fallback={null}>
+              <DimensionLookupMatrix
+                calculatorId={resolvedMatrixKey}
+                fallbackCalculatorId={activeCalculator}
+                onApplyPreset={handleApplyMatrixPreset}
+                system={system}
+              />
+            </Suspense>
 
             {/* On-Page SEO Guide, Formulas, Worked Example, and Rich FAQ Accordion */}
             {activeSeo && (
-              <SEOGuideSection
-                seo={activeSeo}
-                calculatorId={activeCalculator}
-                seoKey={resolvedSeoKey}
-                subType={activeSubType}
-                onSelectGuide={handleSelectGuide}
-                onNavigate={handleSelectTab}
-              />
+              <Suspense fallback={null}>
+                <SEOGuideSection
+                  seo={activeSeo}
+                  calculatorId={activeCalculator}
+                  seoKey={resolvedSeoKey}
+                  subType={activeSubType}
+                  onSelectGuide={handleSelectGuide}
+                  onNavigate={handleSelectTab}
+                />
+              </Suspense>
             )}
 
             {/* Up Next & Related Calculators + Full 28-Tool Directory */}
-            <RelatedCalculators
-              currentId={activeCalculator}
-              currentRoutePath={currentRoutePath}
-              onSelectCalculator={handleSelectTab}
-              onOpenConverter={() => setIsConverterOpen(true)}
-            />
+            <Suspense fallback={null}>
+              <RelatedCalculators
+                currentId={activeCalculator}
+                currentRoutePath={currentRoutePath}
+                onSelectCalculator={handleSelectTab}
+                onOpenConverter={() => setIsConverterOpen(true)}
+              />
+            </Suspense>
           </main>
 
           {/* Engineering Highlights Strip */}
@@ -1343,61 +1388,77 @@ export default function App() {
         }}
       />
 
-      {/* Modals */}
-      <ProjectBOMModal
-        isOpen={isBOMOpen}
-        onClose={() => setIsBOMOpen(false)}
-        items={bomItems}
-        onRemoveItem={handleRemoveBOMItem}
-        onClearAll={handleClearBOM}
-        onUpdateItemPrice={handleUpdateItemPrice}
-        onReplaceItem={handleReplaceBOMItem}
-        onOpenComparisonModal={handleOpenComparison}
-        onOpenProjectManager={() => setIsProjectManagerOpen(true)}
-      />
+      {/* On-Demand Modals (loaded only when opened) */}
+      <Suspense fallback={null}>
+        {isBOMOpen && (
+          <ProjectBOMModal
+            isOpen={isBOMOpen}
+            onClose={() => setIsBOMOpen(false)}
+            items={bomItems}
+            onRemoveItem={handleRemoveBOMItem}
+            onClearAll={handleClearBOM}
+            onUpdateItemPrice={handleUpdateItemPrice}
+            onReplaceItem={handleReplaceBOMItem}
+            onOpenComparisonModal={handleOpenComparison}
+            onOpenProjectManager={() => setIsProjectManagerOpen(true)}
+          />
+        )}
 
-      <ProjectManagerModal
-        isOpen={isProjectManagerOpen}
-        onClose={() => setIsProjectManagerOpen(false)}
-        projects={projects}
-        activeProjectId={activeProjectId}
-        onSelectProject={id => setActiveProjectId(id)}
-        onCreateProject={handleCreateProject}
-        onDuplicateProject={handleDuplicateProject}
-        onDeleteProject={handleDeleteProject}
-        onRenameProject={handleRenameProject}
-        onImportProjects={handleImportProjects}
-      />
+        {isProjectManagerOpen && (
+          <ProjectManagerModal
+            isOpen={isProjectManagerOpen}
+            onClose={() => setIsProjectManagerOpen(false)}
+            projects={projects}
+            activeProjectId={activeProjectId}
+            onSelectProject={id => setActiveProjectId(id)}
+            onCreateProject={handleCreateProject}
+            onDuplicateProject={handleDuplicateProject}
+            onDeleteProject={handleDeleteProject}
+            onRenameProject={handleRenameProject}
+            onImportProjects={handleImportProjects}
+          />
+        )}
 
-      <MaterialComparisonModal
-        isOpen={isComparisonModalOpen}
-        onClose={() => setIsComparisonModalOpen(false)}
-        onAddToBOM={handleAddToBOM}
-        targetBOMItem={comparisonTargetItem}
-        onReplaceBOMItem={handleReplaceBOMItem}
-      />
+        {isComparisonModalOpen && (
+          <MaterialComparisonModal
+            isOpen={isComparisonModalOpen}
+            onClose={() => setIsComparisonModalOpen(false)}
+            onAddToBOM={handleAddToBOM}
+            targetBOMItem={comparisonTargetItem}
+            onReplaceBOMItem={handleReplaceBOMItem}
+          />
+        )}
 
-      <UnitConverterModal
-        isOpen={isConverterOpen}
-        onClose={() => setIsConverterOpen(false)}
-      />
+        {isConverterOpen && (
+          <UnitConverterModal
+            isOpen={isConverterOpen}
+            onClose={() => setIsConverterOpen(false)}
+          />
+        )}
 
-      <ReferenceGuidesModal
-        isOpen={isGuidesOpen}
-        onClose={() => setIsGuidesOpen(false)}
-      />
+        {isGuidesOpen && (
+          <ReferenceGuidesModal
+            isOpen={isGuidesOpen}
+            onClose={() => setIsGuidesOpen(false)}
+          />
+        )}
 
-      <PrintJobSheetModal
-        isOpen={isPrintModalOpen}
-        onClose={() => setIsPrintModalOpen(false)}
-        system={system}
-      />
+        {isPrintModalOpen && (
+          <PrintJobSheetModal
+            isOpen={isPrintModalOpen}
+            onClose={() => setIsPrintModalOpen(false)}
+            system={system}
+          />
+        )}
 
-      <EmbedWidgetModal
-        isOpen={isEmbedModalOpen}
-        onClose={() => setIsEmbedModalOpen(false)}
-        defaultCalculator={activeCalculator}
-      />
+        {isEmbedModalOpen && (
+          <EmbedWidgetModal
+            isOpen={isEmbedModalOpen}
+            onClose={() => setIsEmbedModalOpen(false)}
+            defaultCalculator={activeCalculator}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

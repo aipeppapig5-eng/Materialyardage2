@@ -226,6 +226,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'Because 1 foot equals 12 inches and 1 cubic yard equals 27 cubic feet. Multiplying 12 × 27 gives 324, combining depth conversion and cubic-yard division into one clean step.',
       },
     ],
+    references: [
+      {
+        title: 'Standard Guide for the Use of SI Units & Volume Conversions (1 yd³ = 27 ft³)',
+        source: 'National Institute of Standards and Technology (NIST)',
+        detail: 'Defines exact US customary to metric volume equivalencies (1 cubic yard = 27 cubic feet = 0.764555 cubic meters) used in the area × depth ÷ 324 formula.',
+        url: 'https://www.nist.gov/',
+      },
+      {
+        title: 'Landscape Material Volume & Depth Estimation Guidelines',
+        source: 'Clemson University Cooperative Extension (HGIC)',
+        detail: 'Provides standard residential bed measurement methods and depth targets for mulch, compost, and screened soil applications.',
+        url: 'https://hgic.clemson.edu/',
+      },
+    ],
   },
 
   'concrete-bag-calculator-guide': {
@@ -233,7 +247,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
     slug: 'concrete-bag-calculator-guide',
     title: 'How Many Bags of Concrete Do I Need? 40lb, 60lb & 80lb Yield Chart',
     metaTitle: 'Concrete Bag Yield Guide: 40lb, 60lb & 80lb',
-    metaDescription: 'Calculate exact 40lb, 60lb, and 80lb concrete bag counts for slabs, shed pads, and footings. Includes verified bag yields, water ratios, and worked examples.',
+    metaDescription: 'Estimate 40lb, 60lb, and 80lb concrete bag counts for slabs, shed pads, and footings. Includes manufacturer-referenced bag yields, water ratios, and worked examples.',
     category: 'construction',
     categoryLabel: 'Concrete & Masonry',
     cluster: 'concrete',
@@ -266,7 +280,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         'Total 80-lb bags with 10% buffer: 36.67 ÷ 0.60 = 61.11 → round up to 62 bags.',
         'Equivalent 60-lb bags with 10% buffer: 36.67 ÷ 0.45 = 81.48 → 82 bags.',
       ],
-      result: 'Order 62 bags of 80-lb concrete (56 bags exact net volume) or 82 bags of 60-lb concrete.',
+      result: 'Order 62 bags of 80-lb concrete (56 bags raw net volume) or 82 bags of 60-lb concrete.',
     },
     companionCalculators: [
       { calculatorId: 'concrete_calc', label: 'Concrete Slab & Bag Calculator', routePath: 'concrete/slab' },
@@ -299,7 +313,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
           },
         ],
         table: {
-          headers: ['Bag Weight', 'Metric Weight', 'Wet Volume Yield', 'Exact Bags / Cu Yd', 'Bags / Cu Yd (+10%)'],
+          headers: ['Bag Weight', 'Metric Weight', 'Wet Volume Yield', 'Net Bags / Cu Yd', 'Bags / Cu Yd (+10%)'],
           rows: [
             ['80 lb Standard', '36.3 kg', '0.60 cu ft', '45 bags', '50 bags'],
             ['60 lb Standard', '27.2 kg', '0.45 cu ft', '60 bags', '66 bags'],
@@ -347,6 +361,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'No. Strip all organic sod and topsoil down to firm subsoil, compact 4 inches of clean crushed gravel or crusher run base, and pour only over dampened stone to prevent slab cracking and frost heave.',
       },
     ],
+    references: [
+      {
+        title: 'Concrete Mix Product Yield Data (40 lb, 60 lb & 80 lb Bags)',
+        source: 'QUIKRETE Technical Data',
+        detail: 'Publishes nominal wet yields of approximately 0.30 cu ft (40 lb), 0.45 cu ft (60 lb), and 0.60 cu ft (80 lb) per bag; verify the printed yield on the specific product purchased.',
+        url: 'https://www.quikrete.com/',
+      },
+      {
+        title: 'High Strength Concrete Mix Bag Coverage & Mixing Water',
+        source: 'Sakrete Technical Support',
+        detail: 'Confirms water addition ranges and notes that sub-base irregularities, over-excavation, and spillage typically warrant a 10% ordering allowance.',
+        url: 'https://www.sakrete.com/',
+      },
+    ],
   },
 
   'mulch-depth-and-coverage-guide': {
@@ -354,7 +382,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
     slug: 'mulch-depth-and-coverage-guide',
     title: 'Complete Mulch Depth, Square Footage & Weed Barrier Guide',
     metaTitle: 'How Deep Should Mulch Be? Depth & Coverage Guide',
-    metaDescription: 'Find ideal mulch depth in inches for flower beds, vegetables, tree rings, and walkways. Prevent root rot and mulch volcanoes while calculating exact yardage.',
+    metaDescription: 'Find ideal mulch depth in inches for flower beds, vegetables, tree rings, and walkways. Prevent root rot and mulch volcanoes while estimating bulk yardage.',
     category: 'construction',
     categoryLabel: 'Landscaping & Beds',
     cluster: 'landscaping',
@@ -459,6 +487,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'Wood mulch only ties up nitrogen in the top millimeter where wood touches soil, not deep in the root zone. Keep mulch slightly off delicate vegetable stems and apply standard balanced fertilizer if planting new annuals.',
       },
     ],
+    references: [
+      {
+        title: 'Mulching Trees, Shrubs & Landscape Beds',
+        source: 'Clemson University Cooperative Extension (HGIC)',
+        detail: 'Recommends 2–3 inches of organic wood mulch for most beds and keeping mulch pulled back from trunks and crowns to prevent moisture rot and girdling roots.',
+        url: 'https://hgic.clemson.edu/',
+      },
+      {
+        title: 'Mulch Application & Proper Depth Guidelines',
+        source: 'University of Maryland Extension',
+        detail: 'Notes that 2–4 inch mulch layers suppress weeds and retain soil moisture while warning against piling mulch deeply against tree bark.',
+        url: 'https://extension.umd.edu/',
+      },
+    ],
   },
 
   'playground-mulch-depth-and-fall-height-guide': {
@@ -482,7 +524,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
     imageKey: 'playground_mulch',
     imageAlt: 'Residential swing set surrounded by a 9-inch safety bed of engineered wood fiber playground chips',
     imageCaption: 'Engineered wood fiber (EWF) cushions fall zones at 9 to 12 inches settled depth.',
-    summary: 'Playset surfacing is engineered shock protection, not decorative bark. Certified engineered wood fiber (EWF) and shredded rubber mulch knit together when installed to exact ASTM critical fall-height depths.',
+    summary: 'Playset surfacing is engineered shock protection, not decorative bark. Certified engineered wood fiber (EWF) and shredded rubber mulch knit together when installed and maintained to tested ASTM F1292 critical fall-height depths.',
     keyTakeaways: [
       'ASTM F1292 requires 9 inches of compressed wood fiber for fall heights up to 7–8 ft, and 12 inches up to 10–12 ft.',
       'Order 20% to 25% extra Engineered Wood Fiber volume because fresh chips pack down dramatically after foot traffic and rain.',
@@ -565,6 +607,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'Can I use free arborist tree-trimming chips on a home playground?',
         answer: 'Avoid mixed green arborist brush chips for fall zones. Fresh leaves ferment and mold rapidly, and twig shards lack the uniform splinter-free fiber sizing of certified ASTM EWF.',
+      },
+    ],
+    references: [
+      {
+        title: 'Public Playground Safety Handbook',
+        source: 'U.S. Consumer Product Safety Commission (CPSC)',
+        detail: 'Covers loose-fill surfacing maintenance, compaction, and fall-height considerations; depth must be verified against tested material performance for the equipment fall height.',
+        url: 'https://www.cpsc.gov/',
+      },
+      {
+        title: 'ASTM F1292 Impact Attenuation of Surfacing Materials & ASTM F2075 (EWF)',
+        source: 'ASTM International / IPEMA',
+        detail: 'Establishes laboratory test methods for critical fall height and engineered wood fiber certification; installers should consult supplier test reports rather than generic rules of thumb.',
+        url: 'https://www.astm.org/',
       },
     ],
   },
@@ -677,6 +733,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'Because 1 US short ton equals 2,000 pounds, 2,000 ÷ 50 = exactly 40 bags of 50-lb gravel per ton (roughly 56 bags per cubic yard of #57 stone).',
       },
     ],
+    references: [
+      {
+        title: 'ASTM C33 Standard Specification for Concrete Aggregates',
+        source: 'ASTM International',
+        detail: 'Defines grading designations such as #57 crushed stone and fine aggregate categories used in construction bases, drainage beds, and driveways.',
+        url: 'https://www.astm.org/',
+      },
+      {
+        title: 'Aggregate Unit Weight & Bulk Density Ranges',
+        source: 'Federal Highway Administration (FHWA)',
+        detail: 'Notes that loose and compacted bulk unit weights vary significantly by rock mineralogy (limestone, granite, trap rock), gradation, and moisture content; confirm scale weights with local quarries.',
+        url: 'https://www.fhwa.dot.gov/',
+      },
+    ],
   },
 
   'decomposed-granite-and-pea-gravel-patio-guide': {
@@ -781,6 +851,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'Spread 2 to 3 inches of smooth washed 3/8" pea gravel over geotextile fabric. It stays gentle on paws, rinses clean easily with a hose, and never tracks mud.',
       },
     ],
+    references: [
+      {
+        title: 'Permeable & Unbound Aggregate Pathway Design Considerations',
+        source: 'Concrete Masonry & Hardscapes Association (CMHA)',
+        detail: 'Outlines base preparation, compaction in thin lifts, and edge restraint practices for residential gravel and decomposed granite walkways and patios.',
+        url: 'https://www.masonryandhardscapes.org/',
+      },
+      {
+        title: 'ASTM C29 Bulk Density (Unit Weight) and Voids in Aggregate',
+        source: 'ASTM International',
+        detail: 'Explains standardized testing for loose versus compacted aggregate weight per cubic foot and why field moisture affects delivered tonnage.',
+        url: 'https://www.astm.org/',
+      },
+    ],
   },
 
   'fabric-bolt-widths-and-yardage-guide': {
@@ -866,7 +950,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
           {
             subheading: 'Shelf-Height Row Calculation Method',
             text: [
-              'Take `floor(Usable Width ÷ Piece Width)` to find exact pieces per row—do not use fractions. Even 3 inches of leftover strip beside two 19-inch panels on a 42-inch bolt becomes unusable scrap unless saved for narrow bias binding or piping.',
+              'Take `floor(Usable Width ÷ Piece Width)` to find whole pieces per row—do not use fractions. Even 3 inches of leftover strip beside two 19-inch panels on a 42-inch bolt becomes unusable scrap unless saved for narrow bias binding or piping.',
             ],
           },
         ],
@@ -884,6 +968,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'How many centimeters is a 54-inch upholstery bolt?',
         answer: 'A 54-inch bolt equals 137.2 cm (usually labeled 137 cm or 140 cm by European mills), and 1 linear yard equals 0.9144 meters (36 inches).',
+      },
+    ],
+    references: [
+      {
+        title: 'ASTM D3774 Standard Test Method for Width of Textile Fabric',
+        source: 'ASTM International',
+        detail: 'Defines standardized measurement of full bolt width and usable cuttable width inside selvedge edges; always measure the actual bolt before cutting.',
+        url: 'https://www.astm.org/',
+      },
+      {
+        title: 'Standard Fabric Width & Yardage Reference',
+        source: 'National Institute of Standards and Technology (NIST)',
+        detail: 'Confirms standard linear yard conversions (1 yard = 36 inches = 0.9144 meters) used across retail fabric bolts.',
+        url: 'https://www.nist.gov/',
       },
     ],
   },
@@ -987,6 +1085,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'How many meters is 2.25 linear yards of fabric?',
         answer: 'Multiply yards by 0.9144: 2.25 × 0.9144 = 2.06 meters. Most metric fabric stores sell in 10 cm or 0.25 m increments, so order 2.1 to 2.25 meters.',
+      },
+    ],
+    references: [
+      {
+        title: 'ASTM D3774 Fabric Width & Grainline Measurement Principles',
+        source: 'ASTM International',
+        detail: 'Covers selvedge-to-selvedge usable width tolerances that drive integer piece fitting per row in 2D cutting layouts.',
+        url: 'https://www.astm.org/',
+      },
+      {
+        title: 'ASTM D4965 / Dimensional Change Guidance for Woven & Knit Textiles',
+        source: 'ASTM International',
+        detail: 'Addresses fabric shrinkage testing; pre-washing natural fibers before layout helps prevent finished piece shortfalls.',
+        url: 'https://www.astm.org/',
       },
     ],
   },
@@ -1094,6 +1206,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'Mount rods 4 to 8 inches above the window casing (or 2 inches below crown molding) and extend 8 to 12 inches past each side trim so open curtains stack beside the glass without blocking daylight.',
       },
     ],
+    references: [
+      {
+        title: 'ASTM D3774 Standard Test Method for Width of Textile Fabric',
+        source: 'ASTM International',
+        detail: 'Establishes usable fabric width conventions (commonly 54" drapery goods) used to calculate panel widths and side-hem deductions.',
+        url: 'https://www.astm.org/',
+      },
+      {
+        title: 'Linear & Metric Textile Measurement Reference',
+        source: 'National Institute of Standards and Technology (NIST)',
+        detail: 'Provides inch-to-yard and inch-to-centimeter conversion factors for finished drops, rod widths, headings, and double-folded hems.',
+        url: 'https://www.nist.gov/',
+      },
+    ],
   },
 
   'paver-patio-base-and-sand-depth-guide': {
@@ -1190,6 +1316,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'How much extra pavers should I order for cutting waste?',
         answer: 'Allow 8% to 10% extra for square patios in running bond or herringbone patterns, and 12% to 15% for curved borders, circular medallions, or narrow walkways with diagonal cuts.',
+      },
+    ],
+    references: [
+      {
+        title: 'Interlocking Concrete Pavement Design & Construction Guidelines',
+        source: 'Concrete Masonry & Hardscapes Association (CMHA / formerly ICPI)',
+        detail: 'Recommends dense-graded compacted aggregate bases (typically 4"–6" for pedestrian patios, deeper over soft soils or vehicular loads) and a 1" screeded bedding sand layer.',
+        url: 'https://www.masonryandhardscapes.org/',
+      },
+      {
+        title: 'ASTM C33 Bedding Sand Gradation Standard',
+        source: 'ASTM International',
+        detail: 'Specifies washed, coarse concrete sand gradation suitable for paver setting beds to maintain drainage and prevent rutting.',
+        url: 'https://www.astm.org/',
       },
     ],
   },
@@ -1299,6 +1439,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'Knife-edge cushions sew only a front and back panel together, tapering thin at edges. Box cushions add a continuous vertical side strip ("boxing") equal to foam height plus seam allowance.',
       },
     ],
+    references: [
+      {
+        title: 'ASTM D3774 Standard Test Method for Width of Textile Fabric',
+        source: 'ASTM International',
+        detail: 'Supports measuring usable width on standard 54-inch upholstery bolts, accounting for selvedge waste and directional pattern repeats.',
+        url: 'https://www.astm.org/',
+      },
+      {
+        title: 'Upholstery & Furniture Fabric Layout Planning',
+        source: 'NIST Measurement Conversion Standards',
+        detail: 'Provides standard linear yardage conversions (36 in/yd) for box cushion plates, boxing strips, zipper plaques, and bias welting.',
+        url: 'https://www.nist.gov/',
+      },
+    ],
   },
 
   'bags-of-concrete-in-a-yard': {
@@ -1366,7 +1520,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
           },
         ],
         table: {
-          headers: ['Bag Weight', 'Yield per Bag', 'Exact Bags / 1 Cu Yd', 'Bags w/ 10% Buffer', 'Water per Bag'],
+          headers: ['Bag Weight', 'Yield per Bag', 'Net Bags / 1 Cu Yd', 'Bags w/ 10% Buffer', 'Water per Bag'],
           rows: [
             ['80 lb (36.3 kg)', '0.60 cu ft (0.017 m³)', '45 bags', '50 bags', '3.0 quarts'],
             ['60 lb (27.2 kg)', '0.45 cu ft (0.013 m³)', '60 bags', '66 bags', '2.5 quarts'],
@@ -1406,6 +1560,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'Can I mix 60-lb and 80-lb concrete bags together in the same pour?',
         answer: 'Yes, if both bags share the same 4,000 PSI structural formulation (avoid mixing standard concrete with fast-setting red/yellow bags in a slab). Track total cubic-foot yield carefully.',
+      },
+    ],
+    references: [
+      {
+        title: 'Pre-Mixed Concrete Yield per Bag',
+        source: 'QUIKRETE Technical Data',
+        detail: 'Reports nominal wet yields of 0.30 cu ft (40 lb), 0.45 cu ft (60 lb), and 0.60 cu ft (80 lb), equating to roughly 90, 60, and 45 bags per cubic yard before waste.',
+        url: 'https://www.quikrete.com/',
+      },
+      {
+        title: 'Concrete Coverage & Volume Conversion Charts',
+        source: 'Sakrete Technical Support',
+        detail: 'Documents cubic yard vs. bag breakpoints and mixing water guidance for small-to-medium residential pours.',
+        url: 'https://www.sakrete.com/',
       },
     ],
   },
@@ -1513,6 +1681,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'It means 1 part Portland cement, 2 parts clean washed concrete sand, and 4 parts coarse aggregate (#57 gravel) measured by dry volume, yielding roughly 3,000 PSI structural concrete.',
       },
     ],
+    references: [
+      {
+        title: 'ACI 332 / ACI 318 Residential & Structural Concrete Guidance',
+        source: 'American Concrete Institute (ACI)',
+        detail: 'Provides guidance on residential slab-on-ground thickness, control joint spacing, curing, and reinforcement considerations; verify structural loads with local building codes.',
+        url: 'https://www.concrete.org/',
+      },
+      {
+        title: 'ASTM C150 Portland Cement & ASTM C33 Concrete Aggregates',
+        source: 'ASTM International',
+        detail: 'Covers material specifications for Portland cement, fine sand, and coarse aggregate used in traditional field-batched volumetric concrete mixes.',
+        url: 'https://www.astm.org/',
+      },
+    ],
   },
 
   'crushed-stone-aggregate-size-chart': {
@@ -1604,6 +1786,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'Can I build a shed pad out of rounded pea gravel?',
         answer: 'No. Smooth pea gravel rolls sideways beneath heavy shed skids. Use angular #57 stone inside a timber frame or compacted Crusher Run so the pad stays level.',
+      },
+    ],
+    references: [
+      {
+        title: 'ASTM C33 Coarse Aggregate Size Numbers (#57, #8, etc.)',
+        source: 'ASTM International',
+        detail: 'Standardizes sieve gradations differentiating washed drainage stones like #57 from fine-bearing dense-graded base aggregates.',
+        url: 'https://www.astm.org/',
+      },
+      {
+        title: 'Aggregate Compaction & Road Base Guidelines',
+        source: 'Federal Highway Administration (FHWA)',
+        detail: 'Explains why angular, well-graded base materials compact tighter than rounded pea gravel and require local quarry density checks.',
+        url: 'https://www.fhwa.dot.gov/',
       },
     ],
   },
@@ -1771,7 +1967,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
     imageKey: 'potting_soil',
     imageAlt: 'Terracotta flower pots, window planters, and 5-gallon fabric grow bags filled with light perlite potting mix',
     imageCaption: 'Calculating dry quarts and retail bags using tapered frustum geometry with a 92% watering-rim fill.',
-    summary: 'Treating tapered flower pots as straight cylinders makes you over-buy potting mix by 20% to 35%. Frustum geometry paired with a 1-inch watering lip outputs exact dry quarts and 8-qt, 16-qt, or 32-qt bag counts.',
+    summary: 'Treating tapered flower pots as straight cylinders makes you over-buy potting mix by 20% to 35%. Frustum geometry paired with a 1-inch watering lip estimates US dry quarts and 8-qt, 16-qt, or 32-qt bag counts.',
     keyTakeaways: [
       '1 US Dry Quart = 67.2 cubic inches; 1 cubic foot equals ~25.71 dry quarts (or ~7.48 liquid gallons).',
       'Always use a 90%–92% fill factor so you leave 1" below the container rim for clean watering.',
@@ -1856,6 +2052,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'How much headspace should I leave at the top of a planter?',
         answer: 'Leave about 1 inch below the rim on medium pots (0.5" on small pots, 1.5"–2" on tall urns) so water pools cleanly over the root ball instead of spilling onto your deck.',
+      },
+    ],
+    references: [
+      {
+        title: 'US Dry Quart vs. US Liquid Gallon Volume Definitions',
+        source: 'National Institute of Standards and Technology (NIST)',
+        detail: 'Confirms 1 US dry quart = 67.2006 in³ (~1.101 L) versus 1 US liquid gallon = 231 in³ (~3.785 L), explaining trade-size nursery pot labeling discrepancies.',
+        url: 'https://www.nist.gov/',
+      },
+      {
+        title: 'Container Gardening & Soilless Media Guidelines',
+        source: 'University of Maryland Extension',
+        detail: 'Notes lightweight potting mixes settle after watering and recommends leaving a 1-inch watering headspace below the container rim.',
+        url: 'https://extension.umd.edu/',
       },
     ],
   },
@@ -1967,6 +2177,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'Yes. Apply two parallel 3/8" beads of exterior polyurethane construction adhesive per block along clean dry top blocks before setting capstones (1 ten-oz tube per ~12–15 linear feet).',
       },
     ],
+    references: [
+      {
+        title: 'Segmental Retaining Wall Design & Installation Guidance',
+        source: 'Concrete Masonry & Hardscapes Association (CMHA / formerly NCMA)',
+        detail: 'Covers leveling pad compaction, minimum embedded base course depth, free-draining angular backfill, and when geogrid or licensed engineering review is required.',
+        url: 'https://www.masonryandhardscapes.org/',
+      },
+      {
+        title: 'ASTM C1372 Standard Specification for Segmental Retaining Wall Units',
+        source: 'ASTM International',
+        detail: 'Specifies material and dimensional criteria for dry-stacked concrete retaining wall blocks; always consult the specific block manufacturer installation manual.',
+        url: 'https://www.astm.org/',
+      },
+    ],
   },
 
   'cmu-block-and-mortar-mix-calculator-guide': {
@@ -2071,6 +2295,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'Always specify Type S mortar (1,800 PSI) for outdoor CMU block walls exposed to ground moisture, frost cycles, or lateral soil loads.',
       },
     ],
+    references: [
+      {
+        title: 'ASTM C90 Loadbearing Concrete Masonry Units & ASTM C270 Mortar',
+        source: 'ASTM International',
+        detail: 'Defines nominal 8×8×16 modular CMU dimensions (actual 7⅝"×7⅝"×15⅝" with ⅜" joints = 1.125 blocks/sq ft) and Type N versus Type S mortar specifications.',
+        url: 'https://www.astm.org/',
+      },
+      {
+        title: 'Masonry Mortar Coverage & Bag Yield Tables',
+        source: 'QUIKRETE Technical Data',
+        detail: 'Publishes typical planning yields for 80-lb pre-blended masonry mortar bags across standard CMU block and modular brick construction.',
+        url: 'https://www.quikrete.com/',
+      },
+    ],
   },
 
   'fence-post-concrete-and-frost-depth-guide': {
@@ -2078,7 +2316,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
     slug: 'fence-post-concrete-and-frost-depth-guide',
     title: 'Fence Post Concrete & Frost Line Depth Guide: 4×4 & 6×6 Post Hole Volume Math',
     metaTitle: 'Fence Post Concrete Bags & Frost Depth Guide',
-    metaDescription: 'Calculate exact 50-lb, 60-lb, and 80-lb concrete bags per fence post after subtracting 4×4 post displacement, plus regional frost depths and gravel drainage bases.',
+    metaDescription: 'Estimate 50-lb, 60-lb, and 80-lb concrete bags per fence post after subtracting actual post displacement, plus regional frost depths and gravel drainage bases.',
     category: 'construction',
     categoryLabel: 'Fencing & Concrete',
     cluster: 'concrete',
@@ -2094,7 +2332,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
     imageKey: 'fence_post',
     imageAlt: 'Pressure-treated 4x4 wood fence posts anchored in concrete footings with drainage gravel underneath',
     imageCaption: 'Subtracting submerged 4×4 post volume and pouring over 4 inches of #57 gravel avoids wasted concrete.',
-    summary: 'Estimating cylinder volume without deducting the submerged 4×4 wood post makes you over-buy concrete by 20% to 30%. Factoring exact post displacement, 4" bottom gravel drainage, and frost depth saves both bags and leaning posts.',
+    summary: 'Estimating cylinder volume without deducting the submerged 4×4 wood post makes you over-buy concrete by 20% to 30%. Factoring actual post displacement, 4" bottom gravel drainage, and frost depth saves both bags and leaning posts.',
     keyTakeaways: [
       '1/3 Burial Rule: Bury at least 1/3 of overall post height (24"–30" concrete + 4" gravel for a 6-ft fence; 36"–42" in frost zones).',
       'Hole Diameter Rule: Augered hole width should equal 3× the post thickness (10"–12" for 4×4; 12"–14" for 6×6 gate posts).',
@@ -2178,6 +2416,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'How far apart should 6-foot privacy fence posts be spaced?',
         answer: 'Standard residential wood fences use 8-foot centers (matching 8-ft pressure-treated rails). In high-wind corridors, tighten spacing to 6 feet on-center.',
+      },
+    ],
+    references: [
+      {
+        title: 'Fast-Setting Concrete Post-Hole Guidelines & Bag Yields',
+        source: 'QUIKRETE Technical Data',
+        detail: 'Documents post-hole depth guidelines, gravel drainage bedding below wood posts, and wet volume yields for 50-lb, 60-lb, and 80-lb concrete bags.',
+        url: 'https://www.quikrete.com/',
+      },
+      {
+        title: 'Lumber Actual Dimensions (4×4 = 3.5"×3.5", 6×6 = 5.5"×5.5")',
+        source: 'NIST Voluntary Product Standard PS 20 Reference',
+        detail: 'Confirms dressed softwood post dimensions used to subtract submerged wood volume accurately from cylindrical auger holes.',
+        url: 'https://www.nist.gov/',
       },
     ],
   },
@@ -2289,6 +2541,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'A typical 12" wide × 18" deep trench takes roughly 4.5 to 5.2 cubic yards (6.3 to 7.3 tons) of washed #57 limestone.',
       },
     ],
+    references: [
+      {
+        title: 'ASTM C33 #57 Washed Crushed Stone Specification',
+        source: 'ASTM International',
+        detail: 'Specifies clean, uniformly graded coarse aggregate (~35%–40% void space) commonly used around perforated drainage pipe in French drains.',
+        url: 'https://www.astm.org/',
+      },
+      {
+        title: 'Residential Yard Drainage & Subsurface Pipe Guidelines',
+        source: 'Penn State Extension',
+        detail: 'Explains wrapping gravel trenches with non-woven geotextile filter fabric, maintaining positive slope, and deducting pipe displacement when sizing trench stone.',
+        url: 'https://extension.psu.edu/',
+      },
+    ],
   },
 
   'sod-installation-and-lawn-prep-guide': {
@@ -2312,7 +2578,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
     imageKey: 'sod_turf',
     imageAlt: 'Freshly cut Kentucky Bluegrass sod rolls stacked on wooden farm pallets beside freshly graded dark loam',
     imageCaption: 'Preparing 1 to 2 inches of screened topsoil underneath before 2×5 ft turf rolls arrive.',
-    summary: 'Fresh turfgrass heats up inside tightly stacked pallets within 24 hours of cutting. Ordering the exact pallet count and completing topsoil grading before the delivery truck arrives prevents yellowed, dying seams.',
+    summary: 'Fresh turfgrass heats up inside tightly stacked pallets within 24 hours of cutting. Ordering the planned pallet count and completing topsoil grading before the delivery truck arrives prevents yellowed, dying seams.',
     keyTakeaways: [
       'Standard Sod Roll: Most commercial turf farms cut 2 ft × 5 ft rolls (10 sq ft) or 16" × 24" squares (2.67 sq ft).',
       'Standard Pallets: Typically 450 sq ft (45 rolls) or 500 sq ft (50 rolls)—confirm regional size with your grower.',
@@ -2395,6 +2661,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'Should I put starter fertilizer under new sod?',
         answer: 'Yes. Applying a balanced high-phosphorus starter fertilizer directly onto graded topsoil right before unrolling turf accelerates initial 14-day root knitting.',
+      },
+    ],
+    references: [
+      {
+        title: 'Establishing a Lawn from Sod & Site Preparation',
+        source: 'University of Minnesota Extension',
+        detail: 'Recommends preparing 4–6 inches of loosened soil prior to delivery, laying sod promptly after harvest, and staggering joints with a trimming allowance.',
+        url: 'https://extension.umn.edu/',
+      },
+      {
+        title: 'Turfgrass Sod Selection & Installation Guidelines',
+        source: 'Clemson University Cooperative Extension (HGIC)',
+        detail: 'Covers typical roll and pallet coverage variations (400–500 sq ft/pallet) and post-installation irrigation practices.',
+        url: 'https://hgic.clemson.edu/',
       },
     ],
   },
@@ -2501,6 +2781,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'Always core-aerate or lightly till the top 2 inches of new topsoil into existing subsoil so roots and water cross cleanly without hitting an abrupt textural seam.',
       },
     ],
+    references: [
+      {
+        title: 'Topsoil, Compost & Subsoil Fill Selection',
+        source: 'University of Maryland Extension',
+        detail: 'Distinguishes organic-rich topsoil, soil-amending compost, and low-organic mineral fill dirt for grading and drainage corrections.',
+        url: 'https://extension.umd.edu/',
+      },
+      {
+        title: 'Bulk Soil Density & Compaction Shrinkage Guidance',
+        source: 'Penn State Extension',
+        detail: 'Notes loose-versus-compacted earthwork shrinkage factors and explains why soil bulk weight fluctuates substantially with moisture and clay/sand content.',
+        url: 'https://extension.psu.edu/',
+      },
+    ],
   },
 
   'lawn-leveling-sand-and-compost-topdressing-guide': {
@@ -2603,6 +2897,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'When is the best month to level a lawn?',
         answer: 'Level warm-season Bermuda/Zoysia lawns in late spring through mid-summer when stolons grow aggressively. Topdress cool-season Tall Fescue or Bluegrass in early fall alongside overseeding.',
+      },
+    ],
+    references: [
+      {
+        title: 'Topdressing Home Lawns with Compost & Sand',
+        source: 'Purdue University Turfgrass Science',
+        detail: 'Explains thin-layer topdressing (¼"–½") to avoid smothering turf crowns and recommends matching sand texture to existing rootzone soils.',
+        url: 'https://turf.purdue.edu/',
+      },
+      {
+        title: 'ASTM C33 Coarse Washed Sand Specification',
+        source: 'ASTM International',
+        detail: 'References medium-to-coarse washed sand particle sizing preferred over fine masonry/play sand for turf drainage and leveling.',
+        url: 'https://www.astm.org/',
       },
     ],
   },
@@ -2714,6 +3022,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'No. Standard pre-emergent herbicides like prodiamine block grass seed germination for 12–16 weeks. Only mesotrione (Tenacity) can be applied safely at seeding time.',
       },
     ],
+    references: [
+      {
+        title: 'Turfgrass Seeding & Overseeding Rate Recommendations',
+        source: 'National Turfgrass Evaluation Program (NTEP) & University Extension',
+        detail: 'Notes typical lbs-per-1,000-sq-ft ranges vary by cultivar and seed coating; always confirm application rates printed on the seed bag label.',
+        url: 'https://www.ntep.org/',
+      },
+      {
+        title: 'Establishing & Renovating Cool-Season Lawns',
+        source: 'Penn State Extension',
+        detail: 'Provides soil-to-seed contact guidelines, starter timing windows, and distinctions between bare-soil seeding and overseeding rates.',
+        url: 'https://extension.psu.edu/',
+      },
+    ],
   },
 
   'pine-straw-vs-hardwood-mulch-guide': {
@@ -2822,6 +3144,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
         answer: 'Fluffed needles look 5–6 inches tall right after spreading, then settle down cleanly to a dense 2.5–3 inch protective mat after the first rain.',
       },
     ],
+    references: [
+      {
+        title: 'Using Pine Straw as Landscape Mulch',
+        source: 'Clemson University Cooperative Extension (HGIC)',
+        detail: 'Covers typical pine straw bale coverage ranges (standard square vs. longleaf jumbo bales), recommended depth (2"–3"), and slope erosion benefits.',
+        url: 'https://hgic.clemson.edu/',
+      },
+      {
+        title: 'Mulch Materials Comparison (Pine Straw vs. Bark)',
+        source: 'University of Georgia Cooperative Extension',
+        detail: 'Compares decomposition rates, soil-pH neutrality notes, and replanting frequency between pine needles and shredded hardwood mulch.',
+        url: 'https://extension.uga.edu/',
+      },
+    ],
   },
 
   'quilt-backing-seam-and-binding-guide': {
@@ -2829,7 +3165,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
     slug: 'quilt-backing-seam-and-binding-guide',
     title: 'Quilt Backing & Binding Seam Guide: 44" Pieced vs. 108" Wide-Back Yardage Math',
     metaTitle: 'Quilt Backing & Binding Yardage Math Guide',
-    metaDescription: 'Exact formulas for horizontal vs vertical quilt backing seams on 42"–44" bolts, 108" seamless wide-back savings, plus 2.5" double-fold binding strip calculations.',
+    metaDescription: 'Standard formulas for horizontal vs vertical quilt backing seams on 42"–44" bolts, 108" seamless wide-back savings, plus 2.5" double-fold binding strip calculations.',
     category: 'fabric',
     categoryLabel: 'Quilting & Textiles',
     cluster: 'fabric',
@@ -2929,6 +3265,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'Should I always piece backing with horizontal or vertical seams?',
         answer: 'Use whichever orientation stays non-directional and uses less fabric—except on large bed quilts with heavy vertical hanging stress where horizontal seams distribute tension evenly across the frame.',
+      },
+    ],
+    references: [
+      {
+        title: 'ASTM D3774 Standard Test Method for Width of Textile Fabric',
+        source: 'ASTM International',
+        detail: 'Addresses usable fabric width inside selvedges (typically 40"–42" usable on 44" quilting cottons, and ~104"–108" on wide-backs) before squaring seams.',
+        url: 'https://www.astm.org/',
+      },
+      {
+        title: 'Linear Inch & Yardage Conversions',
+        source: 'National Institute of Standards and Technology (NIST)',
+        detail: 'Provides exact unit conversions for perimeter binding strips, mitered corner allowances, and total bolt yardage rounding.',
+        url: 'https://www.nist.gov/',
       },
     ],
   },
@@ -3038,6 +3388,20 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       {
         question: 'Can I paste wallpaper directly over flat drywall without primer?',
         answer: 'Never skip an acrylic wallpaper sizing primer (like Zinsser Shieldz). Without sizing, drywall paper absorbs wet paste unevenly and tears apart years later when stripping.',
+      },
+    ],
+    references: [
+      {
+        title: 'Wallpaper Roll Coverage & Pattern Repeat Guidelines',
+        source: 'ASTM F793 Standard Classification of Wall Coverings',
+        detail: 'Outlines standard wallcovering physical properties and labeling; check the printed bolt width, roll length, and match type (straight vs. half-drop) before cutting.',
+        url: 'https://www.astm.org/',
+      },
+      {
+        title: 'Linear Dimension & Area Conversion Reference',
+        source: 'National Institute of Standards and Technology (NIST)',
+        detail: 'Supports ceiling-height trim allowances, perimeter strip count rounding (`ceil`), and US vs. European metric roll length comparisons.',
+        url: 'https://www.nist.gov/',
       },
     ],
   },

@@ -17,20 +17,27 @@ import { AdSlot } from '../AdSlot';
 import { CALCULATOR_IMAGES } from '../../data/uiImages';
 
 interface GuideDetailPageProps {
-  guide: GuideArticle;
+  guide?: GuideArticle;
+  guideSlug?: string;
   onBackToGuides: () => void;
   onOpenCalculator: (calculatorId: string, slug?: string, subType?: string) => void;
   onSelectGuide?: (slug: string) => void;
 }
 
 export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
-  guide,
+  guide: guideProp,
+  guideSlug,
   onBackToGuides,
   onOpenCalculator,
   onSelectGuide,
 }) => {
+  const guide = guideProp || (guideSlug ? GUIDES_DATA[guideSlug] : undefined);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
+
+  if (!guide) {
+    return null;
+  }
 
   const handleShare = () => {
     if (navigator.clipboard) {
@@ -193,7 +200,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
                 <span>Interactive Companion Tool</span>
               </div>
               <div className="text-sm font-bold text-white">
-                Calculate exact quantities with the {guide.calculatorName}
+                Estimate quantities with the {guide.calculatorName}
               </div>
             </div>
             <a
@@ -438,7 +445,7 @@ export const GuideDetailPage: React.FC<GuideDetailPageProps> = ({
               Ready to calculate your project?
             </h3>
             <p className="text-xs text-slate-600">
-              Open the {guide.calculatorName} to enter your exact project dimensions and waste allowance.
+              Open the {guide.calculatorName} to enter your project dimensions and waste allowance.
             </p>
           </div>
           <a

@@ -6,18 +6,20 @@ export type { DimensionPreset };
 
 interface DimensionLookupMatrixProps {
   calculatorId: string;
+  fallbackCalculatorId?: string;
   onApplyPreset?: (params: Record<string, string | number>) => void;
   system?: 'imperial' | 'metric';
 }
 
 export const DimensionLookupMatrix: React.FC<DimensionLookupMatrixProps> = ({
   calculatorId,
+  fallbackCalculatorId,
   onApplyPreset,
   system = 'imperial',
 }) => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const presets = MATRIX_DATA[calculatorId];
+  const presets = MATRIX_DATA[calculatorId] || (fallbackCalculatorId ? MATRIX_DATA[fallbackCalculatorId] : undefined);
   if (!presets || presets.length === 0) return null;
 
   const handleCopyLink = async (preset: DimensionPreset) => {
