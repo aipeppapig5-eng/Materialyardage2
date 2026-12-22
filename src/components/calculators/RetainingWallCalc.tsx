@@ -527,9 +527,23 @@ export const RetainingWallCalc: React.FC<RetainingWallCalcProps> = ({
           sublabel={`@ $${blockPrice.toFixed(2)}/block (${result.drainPipeLinearFt}' drain pipe)`}
         />
       </div>
-      <p className="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 leading-relaxed">
-        <strong>Estimator Notice:</strong> This tool provides a preliminary material quantity estimate only—not structural engineering design. Buried course depth, wall setback, drainage, geogrid reinforcement, and permits depend on wall height, soil conditions, slope/surcharge loads, manufacturer specs, and local building codes.
-      </p>
+      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2 text-xs text-amber-950">
+        <div className="flex items-start gap-2">
+          <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+          <p className="font-bold text-amber-950">
+            When a Gravity-Wall Material Estimate Is Insufficient (Engineered Design Required)
+          </p>
+        </div>
+        <p className="leading-relaxed text-amber-900">
+          This calculator provides preliminary block, cap, and aggregate quantities only—it does <strong>not</strong> verify sliding, overturning, bearing capacity, or global slope stability. Consult a licensed civil/geotechnical engineer and your local building department whenever any of the following apply:
+        </p>
+        <ul className="list-disc pl-5 space-y-1 text-amber-900 leading-relaxed">
+          <li><strong>Wall height over local code limit:</strong> Many jurisdictions require stamped plans and permits for walls exceeding <strong>3–4 ft</strong> (measured from the bottom of the footing/buried course, not just exposed height).</li>
+          <li><strong>Surcharge loads:</strong> Driveways, parked vehicles, buildings, decks, pools, or heavy fences sitting within ~2× the wall height behind the wall face.</li>
+          <li><strong>Sloped backfill or toe:</strong> Steep terrain rising above the top of the wall or dropping away in front of the buried base course.</li>
+          <li><strong>Poor soils, water, or tiers:</strong> Expansive clay, uncompacted fill, high groundwater/seepage, freeze-thaw exposure, or tiered walls spaced closer than 2× the lower wall height.</li>
+        </ul>
+      </div>
 
       {/* 2D Architectural Cross-Section Elevation Schematic */}
       <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-3">

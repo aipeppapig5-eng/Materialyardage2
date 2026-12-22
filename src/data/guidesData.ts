@@ -3033,7 +3033,7 @@ export const GUIDES_DATA: Record<string, GuideArticle> = {
       },
       {
         question: 'How many double rolls do I need for a 12×12 bedroom with 8-ft ceilings?',
-        answer: 'A 12×12 room has 48 ft perimeter (~28 strips of 20.5" paper). With 8-ft ceilings and no repeat, a 33-ft double roll yields 3–4 strips, requiring 8 double rolls (or 9–10 double rolls with a 24" repeat).',
+        answer: 'A 12×12 room has a 48 ft perimeter (ceil(576" ÷ 20.5") = 29 strips continuous, or 32 strips if starting fresh on each 12-ft wall). With 8-ft ceilings + 4" trim (100" cut drop), a 33-ft (396") double roll yields 3 full strips—even with a 24" straight repeat (120" drop)—requiring 10 gross double rolls before waste/spare (or ~9 rolls after deducting a door and two windows).',
       },
       {
         question: 'Can I paste wallpaper directly over flat drywall without primer?',

@@ -440,11 +440,11 @@ export const SEO_PAGES: Record<string, PageSEO> = {
       steps: [
         'Effective paver footprint: (4.125" × 8.125") ÷ 144 = 0.233 sq ft/paver.',
         'Raw paver count: 300 ÷ 0.233 = 1,289 pavers.',
-        'With 10% cutting waste: ceil(1,289 × 1.10) = 1,418 pavers (vs. 1,485 using 4.5/sq ft with 0" joint).',
+        'With 10% cutting waste (1/8" joint): ceil(1,289 × 1.10) = 1,418 pavers. (Note: a 0" joint uses 300 × 144 ÷ 32 = 1,350 raw → 1,418 at 5% waste or 1,485 at 10% waste.)',
         '1" Bedding sand: 300 × (1 ÷ 12) ÷ 27 = 0.93 yd³ × 1.30 tons/yd³ = 1.20 US tons.',
         'Polymeric sand (@ ~60 sq ft per 50-lb bag reference): ceil(300 ÷ 60) = 5 bags.',
       ],
-      result: 'Estimate: 1,418 Pavers (+10% w/ 1/8" joint), 1.20 Tons Bedding Sand, and ~5 Bags Polymeric Sand.',
+      result: 'Estimate: 1,418 Pavers (+10% waste, 1/8" joint), 1.20 Tons Bedding Sand, and ~5 Bags Polymeric Sand.',
     },
     assumptions: [
       'Paver dimensions vary between actual manufactured size and nominal module size—always check the manufacturer pallet coverage table.',

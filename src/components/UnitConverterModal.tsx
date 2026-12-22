@@ -30,9 +30,11 @@ export const UnitConverterModal: React.FC<UnitConverterModalProps> = ({
         cuin: 1 / 1728,
         cuft: 1,
         cuyard: 27,
-        cumeter: 35.3147,
-        gallon: 0.133681,
-        liter: 0.0353147,
+        cumeter: 35.3146667,
+        gallon: 231 / 1728,        // US Liquid Gallon (231 in³)
+        impgal: 277.419433 / 1728, // Imperial (UK) Gallon (4.54609 L)
+        dryqt: 67.200625 / 1728,   // US Dry Quart (67.2006 in³, soil bags)
+        liter: 0.0353146667,
       };
       const baseVal = value * (toBase[from] || 1);
       return baseVal / (toBase[to] || 1);
@@ -87,7 +89,9 @@ export const UnitConverterModal: React.FC<UnitConverterModalProps> = ({
       { id: 'cuyard', label: 'Cubic Yards (yd³)' },
       { id: 'cuft', label: 'Cubic Feet (ft³)' },
       { id: 'cumeter', label: 'Cubic Meters (m³)' },
-      { id: 'gallon', label: 'US Gallons (gal)' },
+      { id: 'gallon', label: 'US Liquid Gallons (231 in³)' },
+      { id: 'dryqt', label: 'US Dry Quarts (67.2 in³)' },
+      { id: 'impgal', label: 'Imperial (UK) Gallons (277.4 in³)' },
       { id: 'liter', label: 'Liters (L)' },
       { id: 'cuin', label: 'Cubic Inches (in³)' },
     ],

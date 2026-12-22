@@ -159,7 +159,7 @@ export const WallpaperCalc: React.FC<WallpaperCalcProps> = ({
   const presets = [
     {
       label: "Accent Wall 14' × 9'",
-      sublabel: '126 sq ft · 3 Double Rolls',
+      sublabel: '9 strips · 3 base rolls',
       active: wallMode === 'single' && singleWidth === 14 && singleHeight === 9,
       onClick: () => {
         setWallMode('single');
@@ -169,7 +169,7 @@ export const WallpaperCalc: React.FC<WallpaperCalcProps> = ({
     },
     {
       label: "Dining Room 14' × 12'",
-      sublabel: '4 Walls · 468 sq ft · 10 Rolls',
+      sublabel: '34 strips · 12 base rolls',
       active: wallMode === 'room' && roomLength === 14 && roomWidth === 12,
       onClick: () => {
         setWallMode('room');
@@ -180,7 +180,7 @@ export const WallpaperCalc: React.FC<WallpaperCalcProps> = ({
     },
     {
       label: "Powder Room 6' × 5'",
-      sublabel: 'Feature Space · 4 Rolls',
+      sublabel: '14 strips · 5 base rolls',
       active: wallMode === 'room' && roomLength === 6 && roomWidth === 5,
       onClick: () => {
         setWallMode('room');
